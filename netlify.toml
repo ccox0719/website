@@ -151,3 +151,8 @@
   from = "/contact-us"
   to = "/contact"
   status = 301
+
+[[redirects]]
+  from = "/api/event-ratings"
+  to = "https://cyp-admin.netlify.app/.netlify/functions/public-event-ratings"
+  status = 200

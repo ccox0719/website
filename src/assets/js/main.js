@@ -691,6 +691,9 @@ const renderEventCard = (event, variant = 'upcoming') => {
     }
   }
 
+  const ratingSlot = variant === 'completed' && event.adminId
+    ? `<p class="text-sm text-slate-600" data-event-rating="${escapeEventHtml(event.adminId)}" hidden></p>`
+    : '';
   const wrapperAccent = variant !== 'completed'
     ? `${event.featured ? ' ring-2 ring-secondary/60 shadow-lg' : ''}${eventFull ? ' shadow-none' : ''}`
     : '';
@@ -715,6 +718,7 @@ const renderEventCard = (event, variant = 'upcoming') => {
               : ''
           }
           ${event.location ? `<p class="${locationClass}">${escapeEventHtml(event.location)}</p>` : ''}
+          ${ratingSlot}
           ${
             variant === 'completed'
               ? '<p class="text-sm text-slate-600 leading-relaxed">Thanks to all who joined us.</p>'
@@ -767,6 +771,28 @@ const updateEventStructuredData = (events) => {
   });
 };
 
+async function loadPastEventRatings(target) {
+  const slots = [...target.querySelectorAll('[data-event-rating]')];
+  const ids = [...new Set(slots.map((slot) => slot.dataset.eventRating.toLowerCase()))];
+  for (let index = 0; index < ids.length; index += 50) {
+    const batch = ids.slice(index, index + 50);
+    try {
+      const query = new URLSearchParams({ ids: batch.join(',') });
+      const response = await fetch(`/api/event-ratings?${query}`);
+      if (!response.ok) continue;
+      const { ratings } = await response.json();
+      for (const slot of slots) {
+        const rating = ratings?.[slot.dataset.eventRating.toLowerCase()];
+        if (!Number.isFinite(rating?.average) || !Number.isInteger(rating.count) || rating.count < 1) continue;
+        slot.textContent = `Would recommend: ${rating.average.toFixed(1)}/10 · ${rating.count} ${rating.count === 1 ? 'response' : 'responses'}`;
+        slot.hidden = false;
+      }
+    } catch {
+      // Event cards still work when ratings are temporarily unavailable.
+    }
+  }
+}
+
 async function renderEvents() {
   const upcomingTarget = document.getElementById('eventsList');
   if (!upcomingTarget) return;
@@ -791,9 +817,16 @@ async function renderEvents() {
     const pastTarget = document.getElementById('pastEventsList');
     if (pastTarget) {
       const pastEvents = [...eventList.filter((event) => (event.endDate || event.date) < today), ...(data.lastYearEvents || [])];
-      const uniquePastEvents = [...new Map(pastEvents.map((event) => [`${event.date}-${event.title}`, event])).values()];
+      const pastByDateAndTitle = new Map();
+      for (const event of pastEvents) {
+        const key = `${event.date}-${event.title}`;
+        const previous = pastByDateAndTitle.get(key);
+        pastByDateAndTitle.set(key, { ...event, adminId: event.adminId || previous?.adminId });
+      }
+      const uniquePastEvents = [...pastByDateAndTitle.values()];
       pastTarget.innerHTML = sortEventsByDate(uniquePastEvents, 'desc').map((event) => renderEventCard(event, 'completed')).join('');
       scrollReveal.init(pastTarget);
+      void loadPastEventRatings(pastTarget);
     }
 
     upcomingTarget.innerHTML = upcomingEvents.length
