@@ -924,6 +924,7 @@ function shipRemnant() {
 function endRun() {
   S.hull = 0;
   S.lostShip = shipRemnant();
+  S.piracy.heat = 0;
   save();
   title();
   restartPrompt();
