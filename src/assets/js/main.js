@@ -809,12 +809,17 @@ async function loadEventRatings(upcomingTarget, pastTarget, pastEvents) {
   function showRating(slot, rating, previousEvent, historical = false) {
     slot.querySelector('[data-rating-stars]').style.width = `${rating.average * 10}%`;
     slot.querySelector('[data-rating-score]').textContent = `${rating.average.toFixed(1)}/10`;
-    slot.querySelector('[data-rating-count]').textContent = `from ${rating.count} ${rating.count === 1 ? 'response' : 'responses'}`;
+    const staffReported = rating.source === 'staff_reported';
+    const unit = staffReported
+      ? (rating.count === 1 ? 'family' : 'families')
+      : (rating.count === 1 ? 'response' : 'responses');
+    slot.querySelector('[data-rating-count]').textContent = `from ${rating.count} ${unit}`;
     const source = slot.querySelector('[data-rating-source]');
     const sourceLabel = previousEvent
       ? `From ${normalizeEventTitle(previousEvent.title)} · ${previousEvent.date.slice(0, 4)}`
       : '';
-    source.textContent = [sourceLabel || 'Recommendation score', historical ? 'Survey matched by response date' : ''].filter(Boolean).join(' · ');
+    const sourceNote = staffReported ? 'Family feedback reported by CYP staff' : historical ? 'Survey matched by response date' : '';
+    source.textContent = [sourceLabel || 'Recommendation score', sourceNote].filter(Boolean).join(' · ');
     source.hidden = false;
     slot.hidden = false;
   }

@@ -40,5 +40,12 @@
     "date": "2026-05-17",
     "average": 10,
     "count": 4
+  },
+  {
+    "title": "MFE Cedar Falls",
+    "date": "2026-06-28",
+    "average": 10,
+    "count": 2,
+    "source": "staff_reported"
   }
 ]
