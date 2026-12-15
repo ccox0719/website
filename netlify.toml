@@ -13,40 +13,114 @@
 
 # Install support: the app manifest, and the address an installed app opens
 # first (it carries the family's access, since iPhone apps don't share Safari's cookies).
+[functions."arcade"]
+  included_files = ["netlify/private/arcade/*.webmanifest", "netlify/private/arcade/*.html"]
+
+[[redirects]]
+  from = "/hold-steady/"
+  to = "/arcade/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/mission-ready/"
+  to = "/arcade/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/arcade/game/manifest.webmanifest"
+  to = "/.netlify/functions/arcade?page=manifest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/arcade/game/app/:token/manifest.webmanifest"
+  to = "/.netlify/functions/arcade?page=manifest&app=:token"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/arcade/game/app/:token/"
+  to = "/.netlify/functions/arcade?page=app&app=:token"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/arcade/game/"
+  to = "/.netlify/functions/arcade"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/game/questions.html"
+  to = "/.netlify/functions/arcade?page=questions"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/game/worry-storm/"
+  to = "/.netlify/functions/arcade?page=worry-storm"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/game/brave-quest/"
+  to = "/.netlify/functions/arcade?page=brave-quest"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/game/hold-steady/"
+  to = "/.netlify/functions/arcade?page=hold-steady"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/game/mission-ready/"
+  to = "/.netlify/functions/arcade?page=mission-ready"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/game/outer-reach/"
+  to = "/.netlify/functions/arcade?page=outer-reach"
+  status = 200
+
+[[redirects]]
+  from = "/arcade/play"
+  to = "/.netlify/functions/arcade-play"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/hold-steady/game/manifest.webmanifest"
-  to = "/.netlify/functions/hold-steady?page=manifest"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/hold-steady/game/app/:token/manifest.webmanifest"
-  to = "/.netlify/functions/hold-steady?page=manifest&app=:token"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/hold-steady/game/app/:token/"
-  to = "/.netlify/functions/hold-steady?page=app&app=:token"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/mission-ready/game/manifest.webmanifest"
-  to = "/.netlify/functions/mission-ready?page=manifest"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/mission-ready/game/app/:token/manifest.webmanifest"
-  to = "/.netlify/functions/mission-ready?page=manifest&app=:token"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/mission-ready/game/app/:token/"
-  to = "/.netlify/functions/mission-ready?page=app&app=:token"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
   force = true
 
 [[redirects]]
@@ -74,18 +148,21 @@
 
 [[redirects]]
   from = "/hold-steady/game/"
-  to = "/.netlify/functions/hold-steady"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/mission-ready/game/"
-  to = "/.netlify/functions/mission-ready"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/mission-ready/game/handout.pdf"
-  to = "/.netlify/functions/mission-ready?page=handout"
-  status = 200
+  to = "/assets/files/mission-ready-family-handout.pdf"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/build-your-future/game/"
