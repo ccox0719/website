@@ -18,38 +18,38 @@
 # first (it carries the family's access, since iPhone apps don't share Safari's cookies).
 [[redirects]]
   from = "/hold-steady/game/manifest.webmanifest"
-  to = "/.netlify/functions/hold-steady?page=manifest"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/hold-steady/game/app/:token/manifest.webmanifest"
-  to = "/.netlify/functions/hold-steady?page=manifest&app=:token"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/hold-steady/game/app/:token/"
-  to = "/.netlify/functions/hold-steady?page=app&app=:token"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/mission-ready/game/manifest.webmanifest"
-  to = "/.netlify/functions/mission-ready?page=manifest"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/mission-ready/game/app/:token/manifest.webmanifest"
-  to = "/.netlify/functions/mission-ready?page=manifest&app=:token"
-  status = 200
+  to = "/arcade/game/manifest.webmanifest"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/mission-ready/game/app/:token/"
-  to = "/.netlify/functions/mission-ready?page=app&app=:token"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
   force = true
 
 [[redirects]]
@@ -68,6 +68,18 @@
   from = "/build-your-future/game/app/:token/"
   to = "/.netlify/functions/build-your-future?page=app&app=:token"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/hold-steady/"
+  to = "/arcade/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/mission-ready/"
+  to = "/arcade/"
+  status = 302
   force = true
 
 # CYP Arcade: install manifest, installed-app sign-in, the arcade screen, its games, and play records.
@@ -137,18 +149,21 @@
 
 [[redirects]]
   from = "/hold-steady/game/"
-  to = "/.netlify/functions/hold-steady"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/mission-ready/game/"
-  to = "/.netlify/functions/mission-ready"
-  status = 200
+  to = "/arcade/game/"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/mission-ready/game/handout.pdf"
-  to = "/.netlify/functions/mission-ready?page=handout"
-  status = 200
+  to = "/assets/files/mission-ready-family-handout.pdf"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/build-your-future/game/"

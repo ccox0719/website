@@ -17,7 +17,7 @@ One signup page, one installable app, and every CYP game inside it. All games sh
 | `src/arcade-app/` | Public static files, copied to `/arcade/game/`: `arcade-core.js`, `questions.js`, `sw.js`, the arcade icons, and each game's icons. |
 | `netlify.toml` | Routes for `/arcade/game/...` and `/arcade/play`. |
 
-Hold Steady and Mission READY in the arcade are copies. The live versions at `/hold-steady/` and `/mission-ready/` are unchanged.
+CYP Arcade is the entry point from Home, Resources, and the site navigation. The previous Hold Steady and Mission READY signup and game links redirect to the arcade. Build Your Future is linked from the signup page and inside the arcade.
 
 ## How a game joins the arcade
 
@@ -30,7 +30,27 @@ Hold Steady and Mission READY in the arcade are copies. The live versions at `/h
 
 Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `outerReach`.
 
+**Arcade names.** Inside the arcade the games use names chosen to appeal to kids and teens. File names, web addresses, game keys, and saved progress keep the original names, so nothing breaks and no progress is lost.
+
+| Arcade name | Was | Page / folder | Game key |
+| --- | --- | --- | --- |
+| Hold the Line | Hold Steady | `hold-steady` | `holdSteady` |
+| Pop Squad | Mission READY | `mission-ready` | `missionReady` |
+| Storm Breaker | Worry Storm | `worry-storm` | `worryStorm` |
+| Loot Legends | Brave Quest | `brave-quest` | `braveQuest` |
+| Outer Reach | (same) | `outer-reach` | `outerReach` |
+
 **Outer Reach** (`outer-reach.html`): open-world space RPG. Brave Questions appear as signal decoding at ports, lantern codes in the story, and some encounter choices. A play is recorded when a child starts flying, not when the title screen opens. Bonus Courage Coins: 25 per lantern (9 in all), 10 per outpost, 10 per 10 star systems found.
+
+**Art style.** Storm Breaker and Loot Legends are drawn for all ages: dark, lit scenes and no emoji. Both use the shared icon set in `src/arcade-app/icons.js` (`CYPIcons.html('sword')` in pages, `CYPIcons.draw(ctx, 'sword', x, y, size)` on canvas). Loot Legends' lettering is Cinzel (`src/arcade-app/fonts/`, open license). Its dungeon is darker for older players and brighter for ages 5–7; see `drawLight()` in `brave-quest.html`.
+
+**Enemy behavior.** Every special attack is marked before it lands, and younger age groups get slower, fewer specials.
+
+- Loot Legends: each monster changes its approach (rush, flank, hang back) and has one special. Bosses pick from a move list and add a move below half health. Tuning: `FOE_AGE`, `SPECIAL_RANGE`, `BOSS_MOVES` in `brave-quest.html`.
+- Outer Reach: drones change range and direction, and each type has a special (mines, lance, shells, star of lances). They are slow and about steering, not reflexes. Tuning: `spMax`, `spWarn`, `spCd` in `AGEM` in `outer-reach.html`.
+- Outer Reach piracy: pays more than trade, with the risk rising each time. Freighters carry bulk, parts or bonded cargo (`HAULS`). Wanted level raises the sale price (`HOT`), the fine, the patrol size and the odds of a decoy. Patrols jam the jump drive, and losing the ship loses every raided crate. Ages 5–7 get smaller patrols and a short jam.
+- Outer Reach events: distance flown triggers them, so there is no fixed place or time. Weights for mid-system and rim are in `EVENTS`, spacing is `nextRoam()`, and half of all systems hide a signal on the rim (`seedRim()`). Encounter text for them is in `ENC` under `drift` and `deep`.
+- Hold the Line: stressors dart, stall, and rush, and wave order shuffles after wave 3. Big stressors "rattle" a skill; tapping it in time braces it. Tuning: `RATTLE` and `setPace()` in `hold-steady.html`.
 
 ## Questions
 
@@ -38,7 +58,7 @@ Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `out
 
 ## Program reporting
 
-Each game counts as 1 hour of virtual programming for a month when it has signups, and play is recorded per child.
+Each arcade game counts as 1 hour of virtual programming in any month with at least one play record. The hour is per game, regardless of how many children played or how many sessions they logged.
 
 When a child opens a game, the arcade records it on the device. Then it posts new or changed rows to `/arcade/play`:
 
@@ -52,7 +72,7 @@ When a child opens a game, the arcade records it on the device. Then it posts ne
 - `child_id` is random and stays the same for a child on that device. The same child on two devices shows up as two child ids with the same name under one family.
 - Age groups: `little` (5–7), `middle` (8–11), `teen` (12+).
 
-## cyp-admin endpoint (to build)
+## cyp-admin endpoint
 
 `arcade-play.js` forwards to `ADMIN_ARCADE_PLAY_URL` (default `https://cyp-admin.netlify.app/.netlify/functions/public-arcade-play`).
 
@@ -74,21 +94,22 @@ When a child opens a game, the arcade records it on the device. Then it posts ne
 }
 ```
 
-**What it should do**
+**How records are saved**
 
 1. Verify the signature, and reject timestamps more than 5 minutes old.
 2. Upsert each record on `(family_id, child_id, game, month)`: keep the latest `child_name` and `age_group`, `sessions = max(old, new)`, `first_played = min`, `last_played = max`.
 3. Answer `{ "ok": true }`. Any other answer makes the browser try again later.
 
-**Suggested table**: `arcade_plays(family_id, child_id, child_name, age_group, game, month, sessions, first_played, last_played, updated_at)`, unique on `(family_id, child_id, game, month)`.
+**Play records table**: `arcade_plays(family_id, child_id, child_name, age_group, game, month, sessions, first_played, last_played, updated_at)`, unique on `(family_id, child_id, game, month)`.
 
-**Monthly report**: for the selected month, each game with at least one row counts 1 hour. The per-child list shows child name, age group, family (via `family_id` → contact), and the games played.
+**Monthly reporting**: use the service-only `v_arcade_monthly_programming` view for one row per active game per month. The service-only `arcade_plays` table holds the corresponding child profiles and sessions. CYP Admin’s existing EOM workbook still uses standalone signup data.
 
 ## Launch checklist
 
-- [ ] Build the cyp-admin endpoint above and set `ADMIN_ARCADE_PLAY_URL` if it differs from the default
+- [x] Implement the cyp-admin endpoint and monthly reporting view
+- [ ] Apply the cyp-admin database migration and deploy the endpoint. Set `ADMIN_ARCADE_PLAY_URL` if it differs from the default.
 - [ ] Review the 53 `new` questions
-- [ ] Add the arcade to the site (homepage games section, Resources) and to `docs/game-program-reporting.md`
-- [ ] Decide what happens to `/hold-steady/` and `/mission-ready/`: keep them as they are, or point them to the arcade. Families who signed up for those games would sign up once more for the arcade.
+- [x] Add the arcade to the homepage, Resources, and site navigation
+- [x] Redirect legacy Hold Steady and Mission READY entry points to the arcade. Families who only signed up for a standalone game need to sign up once for the arcade.
 - [ ] Deploy, then test on a phone: sign up, add two kids, play each game, install, and open the installed app
 - [ ] Leadership review links (`leadership-review.json`) aren't wired into the arcade yet. Add them if leadership needs a preview link.

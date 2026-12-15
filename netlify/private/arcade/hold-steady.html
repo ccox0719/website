@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hold Steady</title>
-<meta name="claude:search" content="Hold Steady is a neon vector tower defense game, in the style of Geometry Wars and Bloons, where coping skills like Breathe, Routine, Connect and Ask for Help defend home from stressors like Worry, Overwhelm and Lonely. Players pick upgrade paths, handle hidden, guarded and self-healing stressors across three maps, earn up to three stars each, and answer short quiz questions between waves for half-price upgrades.">
+<title>Hold the Line</title>
+<meta name="claude:search" content="Hold the Line is a neon vector tower defense game, in the style of Geometry Wars and Bloons, where coping skills like Breathe, Routine, Connect and Ask for Help defend home from stressors like Worry, Overwhelm and Lonely. Players pick upgrade paths, handle hidden, guarded and self-healing stressors across three maps, earn up to three stars each, and answer short quiz questions between waves for half-price upgrades.">
 <meta name="theme-color" content="#05060d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hold Steady">
+<meta name="apple-mobile-web-app-title" content="Hold the Line">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
 </style>
 <div id="app">
 <header class="top">
-  <div class="brand">Hold Steady<small id="sub">A tower defense game about getting through hard stuff</small></div>
+  <div class="brand">Hold the Line<small id="sub">A tower defense game about getting through hard stuff</small></div>
   <div class="stats">
     <span class="stat" title="Calm: how much you can take before it's too much"><svg viewBox="0 0 24 24"><path fill="#ff8fa8" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3 3.6 0 5.8 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="lab">Calm</span> <b id="calm">20</b></span>
     <span class="stat" title="Energy: spend it on skills"><svg viewBox="0 0 24 24"><path fill="#7ee0ff" d="M13.5 2 4 14h6.5L9 22l11-13h-6.8z"/></svg><span class="lab">Energy</span> <b id="energy">100</b></span>
@@ -462,16 +462,17 @@ const TARGETS=[['first','First'],['last','Last'],['strong','Strongest'],['close'
 
 /* ---------- stressors ---------- */
 const EN={
- worry:{name:'Worry',hp:28,speed:1.7,reward:3,hurt:1,r:.22,color:'#ffe600',game:'Small, fast, and shows up in bunches. Breathe hits it double. Slow skills (Move, Ask for Help) only do half.',real:'What-ifs stack up fast. Most of them never actually happen.'},
+ worry:{name:'Worry',hp:28,speed:1.7,reward:3,hurt:1,r:.22,color:'#ffe600',game:'Small, fast, and shows up in bunches. Darts ahead, then slows. Breathe hits it double. Slow skills (Move, Ask for Help) only do half.',real:'What-ifs stack up fast. Most of them never actually happen.'},
  overwhelm:{name:'Overwhelm',hp:120,speed:.6,reward:8,hurt:2,r:.4,color:'#9b5cff',game:'Slow, tough and always Guarded. Routine breaks the guard. On Standard and Challenge it breaks into 2 Worries.',real:'Too much at once. Smaller pieces are easier to handle, and that’s exactly what your skills are doing to it.'},
- lonely:{name:'Lonely',hp:55,speed:1.15,reward:6,hurt:1,r:.27,color:'#6fb6ff',game:'Always Hidden. Connect spots it and hits it double.',gameEasy:'Sneaks along quietly. Connect hits it double.',real:'Lonely creeps in quietly. A lot of the time a friend notices before you do.'},
- frustration:{name:'Frustration',hp:70,speed:1.1,reward:6,hurt:1,r:.3,color:'#ff3b3b',game:'Breaks into two Worries when you beat it. Move hits it double, and splashes the Worries too.',real:'Bottled-up frustration doesn’t just disappear. It turns into smaller stuff that’s still there.'},
+ lonely:{name:'Lonely',hp:55,speed:1.15,reward:6,hurt:1,r:.27,color:'#6fb6ff',game:'Always Hidden. Stops and starts, so it is hard to time. Connect spots it and hits it double.',gameEasy:'Sneaks along quietly. Connect hits it double.',real:'Lonely creeps in quietly. A lot of the time a friend notices before you do.'},
+ frustration:{name:'Frustration',hp:70,speed:1.1,reward:6,hurt:1,r:.3,color:'#ff3b3b',game:'Flares up, then rushes. Slowing it with Routine stops the rush. Breaks into two Worries when you beat it. Move hits it double, and splashes the Worries too.',real:'Bottled-up frustration doesn’t just disappear. It turns into smaller stuff that’s still there.'},
  boss:{name:'Big Change',hp:700,speed:.42,reward:40,hurt:5,r:.52,color:'#ff3bd6',game:'Moving Day, New School, Upside-Down Week. Huge and slow, costs 5 calm if it gets home. On Standard and Challenge it breaks into 2 Overwhelms. Ask for Help does double damage.',real:'Big changes come with a bunch of smaller stuff attached. Stack your skills.'}
 };
 const TRAITS=[
  {k:'hidden',name:'Hidden',col:'#a9c8ff',game:'Faded out. No skill can target it until Connect spots it. Group Chat’s top upgrade spots Hidden everywhere. Counselor strips it.',real:'Some stress doesn’t look like stress. It looks like being tired, or snapping at your brother.'},
  {k:'guard',name:'Guarded',col:'#dcd2ff',game:'Dashed ring. Every skill does half damage until Routine slows it. Deep Breath’s Reset ignores it. Counselor strips it.',real:'Some stuff won’t budge until you get some structure around it.'},
  {k:'rum',name:'Rumination',col:'#7cf0a0',game:'Green swirl. Heals itself if nothing hits it for 2 seconds. Keep the pressure on, or Routine’s Sunday Reset clears it.',real:'Replaying the same worry over and over. If you just let it sit, it grows back.'},
+ {k:'rattle',name:'Rattle',col:'#ff9b5c',game:'Big Changes (and Overwhelms, on Standard and Challenge) lock onto one of your skills. An orange ring closes around it. Tap that skill before the ring closes to brace it, or it stops working for a few seconds.',real:'Big stress can knock you off the things that help. Noticing it early makes it easier to hold on to them.'},
  {k:'layers',name:'Layers',col:'#ffcf6e',game:'Big Changes break into Overwhelms, and Overwhelms break into Worries (Standard and Challenge).',real:'A big change is really a pile of smaller changes. You handle them one at a time.'}
 ];
 const DIFF={
@@ -524,7 +525,7 @@ const QS_EASY=[
  {q:'A hobby is…',a:'Something you love to do',w:['A kind of chore','A type of vegetable'],why:'Hobbies help you recharge.'}
 ];
 const QST={order:null,i:0,key:''};
-// Questions come from the shared CYP Arcade bank. Hold Steady's own Skill Checks are in it too (src: holdSteady).
+// Questions come from the shared CYP Arcade bank. Hold the Line's own Skill Checks are in it too (src: holdSteady).
 const ARC = window.CYPArcade;
 ARC.markPlayed('holdSteady'); // monthly play record for program reporting
 const HS_AGE = { easy: 'little', standard: 'middle', challenge: 'teen' };
@@ -569,7 +570,7 @@ const REC=(()=>{const KEY='iowacyp-records-hold-steady';let d=null;try{d=JSON.pa
   return{d,
     add(k,n){if(!n)return;d.stats[k]=(d.stats[k]||0)+n;keep()},
     max(k,v){if(v>(d.best[k]||0)){d.best[k]=v;keep()}},
-    score(e){e.at=Date.now();d.scores.push(e);d.scores.sort((a,b)=>b.s-a.s);d.scores=d.scores.slice(0,5);keep();return d.scores.indexOf(e)},
+    score(e){e.at=Date.now();if(e.profiled&&!Array.isArray(d.legacyScores))d.legacyScores=d.scores.filter(row=>row&&!row.profiled);d.scores.push(e);d.scores.sort((a,b)=>b.s-a.s);d.scores=d.scores.slice(0,5);keep();return d.scores.indexOf(e)},
     earn(id){const a=ACH.find(x=>x[0]===id);if(d.ach[id]||!a)return false;d.ach[id]=Date.now();keep();if(S&&S.mode==='play')toast(`<span style="color:var(--warm)">★</span> Achievement unlocked: <b>${a[1]}</b>`,4);return true}}})();
 const achCount=()=>ACH.filter(a=>REC.d.ach[a[0]]).length;
 function recPlaced(type){REC.d.used[type]=1;REC.add('placed',1);if(ORDER.every(t=>REC.d.used[t]))REC.earn('every');if(S.towers.filter(t=>t.type==='hobby').length>=3)REC.earn('hobby3');}
@@ -638,11 +639,10 @@ function buildWave(n){
   const over=has('overwhelm')&&n>=3?Math.floor((n-1)/2.5):0;
   const lonely=n>=4?Math.floor((n-2)/2.5):0;
   const frus=has('frustration')&&n>=3?Math.floor((n-1)/2.5):0;
-  add('worry',Math.ceil(worries/2),.55);
-  add('overwhelm',over,1.1);
-  add('lonely',lonely,.9);
-  add('worry',Math.floor(worries/2),.5);
-  add('frustration',frus,1);
+  const groups=[['worry',Math.ceil(worries/2),.55],['overwhelm',over,1.1],['lonely',lonely,.9],['worry',Math.floor(worries/2),.5],['frustration',frus,1]];
+  if(n>3)for(let i=groups.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[groups[i],groups[j]]=[groups[j],groups[i]];} // same stressors, new order each time
+  for(const g of groups)add(...g);
+  if(n>3)for(const it of L)it.gap*=.8+Math.random()*.4;
   if(n===S.total)L.push({type:'boss',gap:2.2,boss:'Big Change'});
   else if(n%5===0)L.push({type:'boss',gap:2.2,boss:MAP.bosses[(n/5-1)%MAP.bosses.length]});
   return L;
@@ -675,7 +675,7 @@ function spawn(type,wave,boss,d=0,p,tr,kid){
   if(p===undefined)p=S.spawnN++%PATHS.length;
   tr=tr||traitsFor(type,wave);
   const e={id:++uid,type,wave,d,p,hp,max:hp,speed:B.speed*D.speed,reward:Math.max(1,Math.round(B.reward*(1+.05*(wave-1))*(kid?.5:1))),r:B.r,hidden:tr.hidden,guard:tr.guard,rum:tr.rum,revealed:true,slow:1,
-    name:boss||B.name,wob:Math.random()*6,hit:0,tagCd:0,markT:0,mark:0,pushCd:0,stun:0,exposed:0,lastHit:S.time,dead:false};
+    name:boss||B.name,wob:Math.random()*6,hit:0,tagCd:0,markT:0,mark:0,pushCd:0,stun:0,exposed:0,lastHit:S.time,dead:false,pace:1,paceT:.5+Math.random()*2,act:'',rat:5+Math.random()*4};
   e.pos=pointAt(p,Math.max(0,d));
   S.enemies.push(e);
   const key=boss||type;
@@ -747,16 +747,56 @@ function applyHit(e,sh){
   if(s.push&&e.type!=='boss'&&e.pushCd<=0){e.d=Math.max(0,e.d-s.push);e.pushCd=1.5;e.pos=pointAt(e.p,e.d);if(s.stun)e.stun=s.stun;S.fx.push({kind:'txt',x:e.pos.x,y:e.pos.y-.35,txt:'Ha!',col:TW.laugh.color,life:.7,max:.7});}
 }
 
+/* ---------- stressor behavior ---------- */
+// How each stressor moves. Every pattern averages close to its normal speed, so waves are less predictable, not harder to hold.
+const CALMER=()=>D.key==='easy'?.5:1;
+function setPace(e){
+  const k=CALMER(),r=Math.random();
+  if(e.type==='worry'){if(e.act==='dart'){e.act='';e.pace=1-.3*k;e.paceT=.5+r*.5;}else if(Math.random()<.4){e.act='dart';e.pace=1+.7*k;e.paceT=.35+r*.2;}else{e.act='';e.pace=1;e.paceT=.6+r*1.4;}}
+  else if(e.type==='lonely'){if(e.act==='wait'){e.act='slip';e.pace=1+.6*k;e.paceT=.7+r*.5;}else{e.act='wait';e.pace=1-.65*k;e.paceT=.5+r*.6;}}
+  else if(e.type==='frustration'){
+    if(e.act==='flare'){if(e.slow<1){e.act='';e.pace=1;e.paceT=2+r*2;S.fx.push({kind:'txt',x:e.pos.x,y:e.pos.y-.35,txt:'Settled',col:TW.routine.color,life:.9,max:.9});}else{e.act='rush';e.pace=1+1.1*k;e.paceT=.8;}}
+    else if(e.act==='rush'){e.act='';e.pace=.85;e.paceT=2+r*2.5;}
+    else{e.act='flare';e.pace=1-.7*k;e.paceT=.8;}}
+  else{e.pace=.9+r*.2;e.paceT=1+r*2;}
+}
+// Rattle: a closing ring around one skill. Tap the skill in time to brace it.
+const RATTLE={easy:{warn:4.5,jam:2,every:14},standard:{warn:3.2,jam:3.5,every:15},challenge:{warn:2.6,jam:4,every:13}};
+function tryRattle(e,dt){
+  if(e.type!=='boss'&&!(e.type==='overwhelm'&&D.key!=='easy'&&e.wave>=5))return;
+  e.rat-=dt;if(e.rat>0||S.time<(S.rattleAt||0))return;
+  const free=S.towers.filter(t=>!t.warn&&!(t.jam>0)&&!(t.brace>0)&&dist(t.c,t.r,e.pos.x,e.pos.y)<4);
+  if(S.towers.some(t=>t.warn)||S.towers.length<3||!free.length){e.rat=1+Math.random();return;}
+  const t=free[Math.floor(Math.random()*free.length)],R=RATTLE[D.key];
+  S.rattleAt=S.time+R.every;t.warn=R.warn;t.warnMax=R.warn;t.warnBy=e;e.rat=(e.type==='boss'?7:12)+Math.random()*5;
+  if(!S.seen.rattle){S.seen.rattle=1;toast(`<b>${e.name} is rattling a skill.</b> Tap the one with the orange ring before it closes.`,5);}
+}
+function brace(t){
+  t.warn=0;t.warnBy=null;t.brace=8;S.energy+=2;
+  S.fx.push({kind:'txt',x:t.c,y:t.r-.35,txt:'Braced! +2',col:'#7dffb0',big:1,life:1,max:1});S.fx.push({kind:'ring',x:t.c,y:t.r,r:.9,life:.4,max:.4,col:'#7dffb0'});hud();
+}
+function tickRattle(dt){
+  for(const t of S.towers){
+    if(t.brace>0)t.brace-=dt;if(t.jam>0)t.jam-=dt;
+    if(!t.warn)continue;
+    if(t.warnBy.dead){t.warn=0;t.warnBy=null;continue;}
+    t.warn-=dt/Math.max(1,S.speed);if(t.warn>0)continue; // same real time to react at 2x and 3x
+    t.warn=0;t.warnBy=null;t.jam=RATTLE[D.key].jam;S.fx.push({kind:'txt',x:t.c,y:t.r-.35,txt:'Rattled',col:'#ff9b5c',big:1,life:1.2,max:1.2});burst(t.c,t.r,'#ff9b5c',10);
+  }
+}
+
 /* ---------- update ---------- */
 function update(dt){
   S.time+=dt;
   while(S.queue.length&&S.queue[0].at<=S.time){const q=S.queue.shift();spawn(q.type,q.wave,q.boss);}
+  tickRattle(dt);
   let global=false;
-  for(const t of S.towers){t.boost=0;t.dmgUp=0;t.rangeUp=0;if(t.s.globalReveal)global=true;}
-  for(const t of S.towers){const s=t.s;if(!(s.boost||s.dmgAura||s.rangeAura))continue;const R=s.auraR||s.range;
+  for(const t of S.towers){t.boost=0;t.dmgUp=0;t.rangeUp=0;if(t.s.globalReveal&&!(t.jam>0))global=true;}
+  for(const t of S.towers){const s=t.s;if(t.jam>0||!(s.boost||s.dmgAura||s.rangeAura))continue;const R=s.auraR||s.range;
     for(const o of S.towers){if(o===t||dist(t.c,t.r,o.c,o.r)>R)continue;o.boost=Math.max(o.boost,s.boost);o.dmgUp=Math.max(o.dmgUp,s.dmgAura);o.rangeUp=Math.max(o.rangeUp,s.rangeAura);}}
   for(const e of S.enemies){e.slow=1;e.revealed=!e.hidden||global;e.exposed=0;}
   for(const t of S.towers){
+    if(t.jam>0)continue;
     if(t.type==='routine'){const s=eff(t);t.pulse=(t.pulse||0)+dt;
       for(const e of S.enemies){if(e.dead)continue;if(dist(t.c,t.r,e.pos.x,e.pos.y)<=s.range){e.slow=Math.min(e.slow,1-s.slow);if(s.expose)e.exposed=s.expose;if(s.stripR)e.rum=false;if(s.dps)hurt(e,s.dps*dt,t);}}}
     else if(t.type==='connect'){const s=eff(t);for(const e of S.enemies){if(dist(t.c,t.r,e.pos.x,e.pos.y)<=s.range)e.revealed=true;}}
@@ -765,13 +805,13 @@ function update(dt){
   for(const e of S.enemies){
     if(e.dead)continue;
     e.hit=Math.max(0,e.hit-dt);e.tagCd-=dt;e.markT-=dt;e.pushCd-=dt;
-    if(e.stun>0)e.stun-=dt;else e.d+=e.speed*e.slow*dt;
+    if(e.stun>0)e.stun-=dt;else{e.paceT-=dt;if(e.paceT<=0)setPace(e);e.d+=e.speed*e.slow*e.pace*dt;tryRattle(e,dt);}
     if(e.rum&&S.time-e.lastHit>2&&e.hp<e.max)e.hp=Math.min(e.max,e.hp+e.max*.08*dt);
     if(e.d>=PATHS[e.p].len){leak(e);if(S.mode!=='play')return;continue;}
     e.pos=pointAt(e.p,e.d);
   }
   for(const t of S.towers){
-    if(!SHOOTS(t.type))continue;
+    if(!SHOOTS(t.type)||t.jam>0)continue;
     t.cd=(t.cd||0)-dt;if(t.cd>0)continue;
     const s=eff(t);const tg=pickTargets(t,s);
     if(tg.length){t.ang=Math.atan2(tg[0].pos.y-t.r,tg[0].pos.x-t.c);for(const e of tg)S.shots.push({x:t.c,y:t.r,tg:e,tx:e.pos.x,ty:e.pos.y,s,sp:TW[t.type].speed,src:t});t.cd=1/s.rate;t.kick=.12;}
@@ -890,6 +930,9 @@ function drawTower(t){
   for(let i=0;i<t.a;i++){circ(ctx,x-11+i*4.5,y+16,1.6);glowFill(ctx,'#ffd84a',1);}
   for(let i=0;i<t.b;i++){circ(ctx,x+11-i*4.5,y+16,1.6);glowFill(ctx,'#3dfff0',1);}
   if(t.type==='routine'||t.type==='sleep'){const s=eff(t),p=(t.pulse||0)%1.6/1.6;circ(ctx,x,y,s.range*T*p);neon(ctx,b.color,1.2,.5*(1-p));}
+  if(t.jam>0){ctx.save();ctx.fillStyle='rgba(5,6,13,.6)';circ(ctx,x,y,22);ctx.fill();ctx.restore();for(let i=0;i<3;i++){const a=tm*7+i*2.094;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.35)*19,y+Math.sin(a+.35)*19);ctx.lineTo(x+Math.cos(a+.1)*25,y+Math.sin(a+.1)*25);neon(ctx,'#ff9b5c',1.6,.9);}}
+  if(t.warn>0){const p=t.warn/t.warnMax;circ(ctx,x,y,22);neon(ctx,'#ff9b5c',1.4,.6);circ(ctx,x,y,22+30*p);neon(ctx,'#ff9b5c',3,1);ctx.save();ctx.fillStyle='#ffd9bd';ctx.font=`800 13px ${FONT}`;ctx.textAlign='center';ctx.fillText('TAP',x,y<60?y+44:y-30);ctx.restore();}
+  else if(t.brace>0){circ(ctx,x,y,24);neon(ctx,'#7dffb0',1.2,.5);}
   if(t.type==='hobby'){const p=(t.pulse||0)%2/2;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8*(1-p);ctx.fillStyle=b.color;ctx.font=`700 11px ${FONT}`;ctx.textAlign='center';ctx.fillText('+'+t.s.income,x+15,y-20-p*10);ctx.restore();}
 }
 function drawEnemy(e,time){
@@ -907,6 +950,8 @@ function drawEnemy(e,time){
   else{poly(ctx,x,y,r*1.05,8,rot*.25);fillDark();neon(ctx,col,3,alpha);poly(ctx,x,y,r*.8,8,-rot*.4);neon(ctx,col,1.5,alpha);poly(ctx,x,y,r*.45,3,rot*1.2);neon(ctx,'#ffd84a',2,alpha);glowFill(ctx,col,.12);}
   if(e.guard&&e.slow>=1&&e.revealed){ctx.setLineDash([4,5]);poly(ctx,x,y,r*1.55,4,-rot*.4);neon(ctx,'#d8ccff',1.3,.9);ctx.setLineDash([]);}
   if(e.rum&&e.revealed){for(let i=0;i<3;i++){const a=time*4+i*2.094;circ(ctx,x+Math.cos(a)*(r+7),y+Math.sin(a)*(r+7),2.2);glowFill(ctx,'#5dff8a',1);}}
+  if(e.type==='frustration'&&e.act==='flare'&&e.revealed){const q=1-Math.max(0,e.paceT)/.8;circ(ctx,x,y,r*(2.4-q));neon(ctx,'#ff6a4a',1.6,.5+q*.5);}
+  if((e.act==='rush'||e.act==='dart'||e.act==='slip')&&e.revealed){const b=pointAt(e.p,Math.max(0,e.d-.55));ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(px(b.x),px(b.y));neon(ctx,col,e.act==='rush'?3:1.6,.45*alpha);}
   if(e.markT>0&&e.revealed){const s=r+6;ctx.beginPath();ctx.moveTo(x-s,y-s+5);ctx.lineTo(x-s,y-s);ctx.lineTo(x-s+5,y-s);ctx.moveTo(x+s,y+s-5);ctx.lineTo(x+s,y+s);ctx.lineTo(x+s-5,y+s);neon(ctx,TW.journal.color,1.4);}
   ctx.restore();
   if(e.revealed&&e.hp<e.max){const R=r+(e.type==='boss'?10:5);ctx.beginPath();ctx.arc(x,y,R,-1.5708,-1.5708+6.2832*Math.max(0,e.hp/e.max));neon(ctx,e.type==='boss'?'#ffd84a':'#7dffb0',1.3,.85);}
@@ -964,6 +1009,7 @@ cv.addEventListener('pointerdown',ev=>{
   if(!S||S.mode!=='play'||S.quiz)return;
   const {c,r}=cell(ev);S.hover={c,r};
   const t=S.towers.find(t=>t.c===c&&t.r===r);
+  if(t&&t.warn>0&&!S.paused){brace(t);return;}
   if(t){S.sel=t;S.build=null;renderBar();renderPanel();return;}
   if(S.build){
     if(!canBuild(c,r)){toast(OBS.some(o=>o.c===c&&o.r===r)?'Something’s already there. Pick an open spot.':blocked[r]&&blocked[r][c]?'Skills go on open ground, not the path.':'That spot is taken.',2);return;}
@@ -1145,7 +1191,7 @@ function closeOv(){ov.classList.add('hidden');}
 function showTitle(){
   openOv(`<div class="card">
     <div class="kick">Iowa National Guard Child &amp; Youth Program</div>
-    <h1>Hold Steady</h1>
+    <h1>Hold the Line</h1>
     <p><a class="btn" href="../" style="display:inline-flex;text-decoration:none">🏠 Back to the Arcade</a></p>
     <p class="lede">Stress shows up in waves: Worry, Overwhelm, Frustration, and the big changes that come with military life. Build up your skills along the path and keep it from getting all the way home.</p>
     <div class="diffs">${Object.values(DIFF).map(d=>{const ts=totalStars(d.key);return`<button class="dc" data-k="${d.key}"><span class="a">${d.name}</span><span class="b">${d.ages}</span><span class="d">${d.desc}</span>${ts?`<span class="best">★ ${ts} of 9 stars</span>`:''}</button>`}).join('')}</div>
@@ -1198,7 +1244,8 @@ function end(won){
   const score=Math.round((S.kills*10+held*100+(won?500+Math.round(S.calm/D.calm*1000):0))*({easy:1,standard:1.5,challenge:2}[k]||1));
   REC.add('games',1);REC.max('kills',S.kills);
   if(won){ARC.addCoins(ARC.COINS.finish,'holdSteady');REC.add('wins',1);REC.earn('win');if(stars===3)REC.earn('star3');if(S.calm>=D.calm)REC.earn('flawless');if(S.calm<=3)REC.earn('close');if(S.towers.length<=6)REC.earn('simple');if(k==='challenge')REC.earn('challenge');if(MAPS.every((m,i)=>pr.stars[i]>0))REC.earn('maps');if(totalStars(k)>=MAPS.length*3)REC.earn('allstars');}
-  const rank=REC.score({s:score,m:MI,k,w:won?1:0,v:won?S.total:S.wave});
+  const profiled=ARC.recordResult?.('holdSteady', score, MAP.name + ' · ' + D.name + ' · ' + (won ? 'Won' : 'Wave ' + S.wave));
+  const rank=REC.score({s:score,m:MI,k,w:won?1:0,v:won?S.total:S.wave,profiled});
   const gotAch=ACH.filter(a=>REC.d.ach[a[0]]>=(S.t0||t0));
   const tot=Object.values(S.dmgBy).reduce((a,b)=>a+b,0)||1;
   const rows=ORDER.map(t=>({t,v:S.dmgBy[t]})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
@@ -1254,14 +1301,14 @@ const canSW='serviceWorker' in navigator&&(location.protocol==='https:'||locatio
 function showInstallBtn(){return; // the CYP Arcade is the app families install
 if(deferredInstall||canSW||isIOS())$('btnInstall').hidden=false;}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;showInstallBtn();});
-addEventListener('appinstalled',()=>{deferredInstall=null;$('btnInstall').hidden=true;toast('<b>Installed!</b> Look for Hold Steady on your home screen.',4);});
+addEventListener('appinstalled',()=>{deferredInstall=null;$('btnInstall').hidden=true;toast('<b>Installed!</b> Look for Hold the Line on your home screen.',4);});
 $('btnInstall').onclick=async()=>{
   if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice;}catch(e){}deferredInstall=null;return;}
   const share='<svg class="ishare" viewBox="0 0 24 24" fill="none" stroke="#29e3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
-  openOv(`<div class="card"><h2>Put Hold Steady on your home screen</h2>
+  openOv(`<div class="card"><h2>Put Hold the Line on your home screen</h2>
     <p class="lede">It gets its own icon, opens full screen, and works without Wi‑Fi once it’s installed.</p>
     ${isIOS()?`<ol class="steps"><li>Tap the <b>Share</b> button ${share}. In newer Safari it’s inside the <b>⋯</b> menu.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.</li></ol>`
-    :`<ol class="steps"><li><b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>Computer (Chrome or Edge):</b> click the install icon at the right end of the address bar, or open the menu and choose <b>Install Hold Steady</b>.</li></ol>`}
+    :`<ol class="steps"><li><b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>Computer (Chrome or Edge):</b> click the install icon at the right end of the address bar, or open the menu and choose <b>Install Hold the Line</b>.</li></ol>`}
     <p class="inote">Progress, stars and records are saved on each device. On iPhone, the home-screen app keeps its own progress, separate from Safari.</p>
     <div class="row" style="margin-top:14px"><button class="go sm" id="instOk">Got it</button></div></div>`);
   $('instOk').onclick=()=>{if(!S||S.mode!=='play'){showTitle();return;}closeOv();if(S.paused)togglePause();};

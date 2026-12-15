@@ -17,11 +17,9 @@ mainClass: product-page
 {% set categoryOrder = ['Crisis & safety', 'Education & planning', 'Child care', 'Family support', 'Guard connection', 'Youth activities', 'Wellness'] %}
 {% set audienceLabels = { kids: 'Kids', teens: 'Teens', caregivers: 'Parents & caregivers' } %}
 {# Play & learn online, in display order, with button labels that name each destination. #}
-{% set onlineProgramIds = ['mission-ready', 'hold-steady', 'build-your-future', 'R009A'] %}
+{% set onlineProgramIds = ['arcade', 'R009A'] %}
 {% set onlineCtaLabels = {
-  'mission-ready': 'Sign up and play Mission READY',
-  'hold-steady': 'Sign up and play Hold Steady',
-  'build-your-future': 'Sign up and play Build Your Future',
+  'arcade': 'Open CYP Arcade',
   'R009A': 'Open the Lemonade Boss app'
 } %}
 {% set onlineFormatLabels = { game: 'Browser game', app: 'Web app' } %}
@@ -56,39 +54,7 @@ mainClass: product-page
   </div>
 </section>
 
-{% set gameShotIds = ['mission-ready', 'hold-steady', 'build-your-future'] %}
-{% set shotDelays = ['.25s', '.35s', '.45s'] %}
-{% set shotSpeeds = ['-0.06', '-0.14', '-0.03'] %}
-<section class="games-feature" aria-labelledby="resource-games-heading">
-  <div class="container grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-    <div>
-      <p class="games-feature__kicker" data-reveal>Free games</p>
-      <h2 id="resource-games-heading" class="games-feature__title" data-reveal style="--d:.08s">Free games for Guard kids</h2>
-      <p class="games-feature__tagline" data-reveal style="--d:.14s">Play in the browser or install on a phone.</p>
-      <p class="games-feature__body" data-reveal style="--d:.2s">Each game includes a family handout to keep the conversation going.</p>
-      <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:.26s">
-        <a class="hero-cta" href="#cyp-programs">Explore the games</a>
-        <a class="games-feature__story" href="/stories/three-free-games/">Read the story</a>
-      </div>
-    </div>
-    <div class="games-feature__stage" aria-hidden="true" data-speed-root>
-      <div class="games-feature__glow" data-speed="0.1"></div>
-      {% for shotId in gameShotIds %}
-        {% set gi = loop.index0 %}
-        {% for r in virtualItems %}
-          {% if r.id == shotId %}
-            <div class="games-feature__shot games-feature__shot--{{ gi + 1 }}" data-reveal style="--d:{{ shotDelays[gi] }}" data-speed="{{ shotSpeeds[gi] }}">
-              <img src="{{ r.image }}" alt="" {{ imageAttrs(r.image) }} decoding="async" loading="lazy">
-            </div>
-          {% endif %}
-        {% endfor %}
-      {% endfor %}
-      <div class="games-feature__chip games-feature__chip--a" data-reveal style="--d:.3s" data-speed="-0.22"><i></i>Plays right in the browser</div>
-      <div class="games-feature__chip games-feature__chip--b" data-reveal style="--d:.4s" data-speed="-0.05"><i></i>Installs on a phone</div>
-      <div class="games-feature__chip games-feature__chip--c" data-reveal style="--d:.5s" data-speed="-0.16"><i></i>A family handout with each game</div>
-    </div>
-  </div>
-</section>
+{% include "partials/arcade-feature.njk" %}
 
 <section id="top-resources" class="bg-white py-16 md:py-24" data-reveal>
   <div class="container space-y-8" data-resource-filter>

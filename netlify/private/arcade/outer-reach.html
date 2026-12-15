@@ -48,6 +48,15 @@ button:hover:not(:disabled){border-color:var(--mint)}button:disabled{opacity:.5;
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:2}
 #hud button{pointer-events:auto}body.full #hud{visibility:hidden}
+#edgePort{position:absolute;z-index:2;transform:translate(-50%,-50%);max-width:min(160px,42vw);min-height:44px;padding:5px 9px;background:#0b1016f2;border:1px solid var(--butter);color:var(--butter);font-size:13px;line-height:1.2;text-align:center}
+#hud #edgePort{position:absolute}
+#edgePort[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#wantedStatus{padding:5px 8px;font-size:13px;color:#ffbb9f;background:#251511ed;border:1px solid #a95946;border-radius:3px}
+#hud #hailFreighter{min-height:44px;background:#32251be8;color:var(--butter)}
+#sortieStatus{font-size:13px;color:var(--butter);background:#0b0d10d8;padding:5px 8px;border-radius:3px}
+#hud #sortieBtn{min-height:44px;background:#173a33;color:var(--mint);border-color:var(--mint)}
+#hud #autoPort{background:#0b1016e8;color:var(--mint);min-height:44px}
+@media(pointer:coarse){#autoPort kbd{display:none}}
 .tl0{position:absolute;left:calc(12px + var(--sl));top:calc(10px + var(--st));width:min(260px,48vw);display:grid;gap:6px}
 .bar{position:relative;height:20px;border-radius:2px;background:#07090bd0;border:1px solid #ffffff2e;overflow:hidden;font:600 13px/18px Oxanium,sans-serif}.bar i{position:absolute;inset:0 auto 0 0}.bar span{position:absolute;left:7px;top:0;text-shadow:0 1px 2px #000}
 #shB{background:#3d6f94}#hullB{background:#7b8791}#fuB{background:#8a6a3f}.bar.low{border-color:var(--coral)}
@@ -71,10 +80,13 @@ kbd{font:500 13px/1 Oxanium,sans-serif;color:inherit;opacity:.55;margin-left:8px
   <div class="tl0">
     <div class="bar"><i id="shB"></i><span>Shield</span></div><div class="bar"><i id="hullB"></i><span>Hull</span></div><div class="bar"><i id="fuB"></i><span id="fuT">Fuel</span></div>
     <div id="nav"></div><div id="goal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h13l-3 4 3 5H5"/></svg><span id="goalT"></span></div>
+    <div id="wantedStatus" hidden></div><button id="hailFreighter" data-a="hailFreighter" hidden>Hail freighter</button>
+    <div id="sortieStatus" hidden></div><button id="sortieBtn" class="go" data-a="sortie" hidden>Choose sortie upgrade</button>
   </div>
   <div class="tr0"><span><b id="crT">0</b> credits</span><span id="sysT"></span><canvas id="radar" width="236" height="236" aria-hidden="true"></canvas><span>Cargo <b id="cgT"></b></span><span title="Courage Coins">Coins <b id="coT"></b></span></div>
   <div id="banner" aria-live="polite"></div>
-  <div class="mid0"><div id="nvs"><b id="spdT"></b><span id="navT"></span></div><button id="hopB" data-a="hop" hidden><span id="hopT"></span><kbd>J</kbd></button><button id="useB" class="go" data-a="use" hidden><span id="useT"></span><kbd>E</kbd></button></div>
+  <button id="edgePort" type="button" data-a="edgePort" aria-pressed="false" hidden></button>
+  <div class="mid0"><button id="autoPort" type="button" data-a="autoPort" hidden><span id="autoPortT">Autopilot to port</span><kbd>P</kbd></button><div id="nvs"><b id="spdT"></b><span id="navT"></span></div><button id="hopB" data-a="hop" hidden><span id="hopT"></span><kbd>J</kbd></button><button id="useB" class="go" data-a="use" hidden><span id="useT"></span><kbd>E</kbd></button></div>
   <div class="foc" id="focus" role="group" aria-label="Send power to"><button data-a="focus" data-v="0">Engines<kbd>1</kbd></button><button data-a="focus" data-v="1">Shields<kbd>2</kbd></button><button data-a="focus" data-v="2">Guns<kbd>3</kbd></button></div>
   <div class="br0"><button id="orbB" data-a="goto">Go to<kbd>G</kbd></button><button id="brkB">Brake<kbd>X</kbd></button><button id="abB" data-a="ability"><span id="abT"></span><kbd>Q</kbd></button><button id="fireB">Fire<kbd>Space</kbd></button></div>
 </div>
@@ -88,7 +100,7 @@ kbd{font:500 13px/1 Oxanium,sans-serif;color:inherit;opacity:.55;margin-left:8px
 .body{padding:16px 18px 22px;display:grid;gap:14px;align-content:start}.body>*{max-width:100%}
 .scene{position:relative}.scene canvas#scn{display:block;width:100%;height:clamp(130px,25vh,230px);object-fit:cover}.scene.tall canvas#scn{height:clamp(170px,36vh,340px)}
 .cap{position:absolute;left:14px;bottom:12px;display:flex;gap:12px;align-items:center;background:#0b0d10e0;border-radius:3px;padding:8px 16px 8px 8px}.cap p{color:var(--butter);font-size:15px}.cap h2{font-size:22px}
-.face{border-radius:2px;border:1px solid #58636d;flex:none;display:block}
+.face{background:#14181c;border-radius:2px;border:1px solid #58636d;flex:none;display:block}
 .tabs{display:flex;background:#0c0f12}.tabs button{flex:1;border:0;border-radius:0;background:none;padding:10px 4px;position:relative;color:var(--sub);border-bottom:3px solid transparent}.tabs button[aria-selected=true]{color:var(--mint);border-color:var(--mint)}.tabs button span{margin-left:7px}.tabs i{position:absolute;top:9px;right:14%;width:7px;height:7px;background:var(--hot)}
 .strip{position:sticky;top:0;z-index:3;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#15191e;padding:8px 18px}.strip span{display:flex;gap:6px;align-items:center}.strip b{color:var(--butter);font-size:18px}.strip button{margin-left:auto}.strip u{text-decoration:none}.pathp .go{position:sticky;bottom:10px;box-shadow:0 0 0 12px var(--pan)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.lead{color:var(--sub)}.sec{margin-top:8px;color:var(--mint);font-size:20px}
@@ -309,7 +321,47 @@ const ENC = [
     { t: 'Stay on the line', r: { say: 'You talk about anything else until the call comes in. "Thank you," the Sylvar says, "for not telling me to be calm."', cr: 130, rep: 'fern', xp: 20 } } ] },
   { w: 'hail', f: 'brindle', t: 'Priority transfer notice', b: '"FINAL NOTICE: your docking license has been suspended. Transmit your ship\'s access key within ten minutes to avoid impound."', c: [
     { t: 'Cut the channel and report it', r: { say: 'Urgency, a threat, and a request for your key. Textbook. Patrol traces it and sends a bounty.', cr: 220, xp: 15 } },
-    { t: 'Check with the port authority directly', r: { say: 'Your license is fine. They\'ve had forty of these this week. "Glad you called us instead," the clerk says.', cr: 160, xp: 15 } } ] }
+    { t: 'Check with the port authority directly', r: { say: 'Your license is fine. They\'ve had forty of these this week. "Glad you called us instead," the clerk says.', cr: 160, xp: 15 } } ] },
+
+  // unknown signals met while flying through a system
+  { w: 'drift', f: 'human', t: 'Song on a dead channel', b: 'An old distress frequency, and someone singing on it. Badly. "Oh," says a voice when you answer. "I thought if anyone heard me they\'d come quicker to make it stop."', c: [
+    { t: 'Share 1 fuel and get them moving', need: { fuel: 1 }, r: { say: 'Their engine catches on the second try. They pay you, then sing you out of range.', fuel: -1, cr: 260, rep: 'human' } },
+    { t: 'Sing the second verse while the tug comes', r: { say: 'You don\'t know the words. Neither do they. It helps anyway.', cr: 110, rep: 'human', xp: 15 } } ] },
+  { w: 'drift', f: 'tock', t: 'Return to sender', b: 'A courier drone circles one empty point in space. The address on its parcel was a station that closed forty years ago. It has been trying to deliver ever since.', c: [
+    { t: 'Sign for the parcel', r: { say: 'The drone\'s lights go green for the first time in decades. Inside: spare parts, and a birthday card.', good: ['tech', 2], xp: 10, rep: 'tock' } },
+    { t: 'Look up the sender\'s new address', ask: true, r: { say: 'She\'s ninety-one. She cries, then laughs, then insists on a finder\'s fee.', cr: 380, rep: 'tock', xp: 20 }, f: { say: 'The trail goes cold two ports out. You log what you found so the next pilot can try.', cr: 110, xp: 10 } } ] },
+  { w: 'drift', f: 'brindle', t: 'Two ships, one wreck', b: 'Two salvagers have locked onto the same hull from opposite ends. Neither will let go. "We saw it first," say both channels at once.', c: [
+    { t: 'Split the hull down the middle and take a fee', p: .65, r: { say: 'Both grumble. Both sign. That\'s how you know it was fair.', cr: 320, rep: 'brindle' }, alt: { say: 'They decide they dislike you more than each other, and leave as friends. You keep a bent panel.', good: ['metal', 1], xp: 15 } },
+    { t: 'Leave them to it', r: { say: 'An hour later you hear they\'ve gone into business together.', xp: 8 } } ] },
+  { w: 'drift', f: 'plink', t: 'Something in the net', b: 'A Ythil trawler is dragging an ice net with a live drone tangled in it. "It is frightened," says the captain. "So are we. We do not know which of us to help first."', c: [
+    { t: 'Cut the net close in', p: .6, r: { say: 'The drone tumbles free, steadies, and leaves without firing. The captain sends over half the catch.', good: ['water', 4], cr: 200, rep: 'plink' }, alt: { say: 'It comes loose swinging. Your paint will need work, but the crew is safe.', hull: -14, cr: 240, rep: 'plink' } },
+    { t: 'Talk the crew through it from a distance', r: { say: 'Slowly, one line at a time. Your voice stays level, so theirs do too.', cr: 150, rep: 'plink', xp: 10 } } ] },
+  { w: 'drift', f: 'fern', t: 'A garden, unattended', b: 'A glass sphere the size of a house, full of green. No ship near it. A Sylvar recording plays on loop: "Please water it if you are passing. I will be back when I can."', c: [
+    { t: 'Give it 2 water', need: { good: 'water', n: 2 }, r: { say: 'Leaves turn toward the pipe as it fills. Under the valve someone left a thank-you for whoever stopped.', good: ['water', -2], cr: 320, rep: 'fern', xp: 10 } },
+    { t: 'Trim it back and pick what\'s ripe', r: { say: 'It was overdue. You leave it tidier, and lighter.', good: ['food', 4], rep: 'fern' } } ] },
+  { w: 'drift', f: 'human', t: 'Too good an offer', b: '"Congratulations, captain! You\'ve won a free cruiser! We only need your account code to cover delivery." There is a lot of background noise for a head office.', c: [
+    { t: 'Keep them talking while you trace it', ask: true, r: { say: 'Patrol picks up the whole call center. There was a reward, as it turns out. Just not that one.', cr: 420, xp: 15 }, f: { say: 'They hang up before the trace lands. You warn the next three ports.', cr: 90, xp: 12 } },
+    { t: 'Block it and warn the channel', r: { say: 'Two other ships thank you. One had already started typing.', cr: 130, xp: 12 } } ] },
+
+  // found only out on the rim
+  { w: 'deep', s: 'wreck', f: 'tock', t: 'The last survey ship', b: 'It sits right where the charts stop, nose pointed outward. The log ends mid-sentence: "We can see something past the edge, and it is"', c: [
+    { t: 'Recover the survey data', ask: true, r: { say: '"beautiful," reads the next file. With it come coordinates nobody has used in two centuries.', cr: 420, chart: 5, xp: 30 }, f: { say: 'Most of it is corrupted. One chart fragment comes through clean.', chart: 2, cr: 120, xp: 10 } },
+    { t: 'Take the instruments', r: { say: 'Old, heavy, and better made than anything new.', good: ['tech', 3] } } ] },
+  { w: 'deep', f: 'plink', t: 'Listening post', b: 'One Ythil, one antenna, eleven years. "I listen outward," it says. "Everyone else listens in. Would you like to hear?"', c: [
+    { t: 'Put on the headset', r: { say: 'Static. Static. Then something very far away that might be a rhythm. "Yes," it says, watching your face. "That."', xp: 40, chart: 3, rep: 'plink' } },
+    { t: 'Ask if it gets lonely', r: { say: '"I did," it says. "Then a pilot began stopping by each month. It is not much. It is enough." It gives you supplies to pass along.', good: ['meds', 2], rep: 'plink', xp: 20 } } ] },
+  { w: 'deep', f: 'brindle', t: 'Claim stake', b: 'A Varr prospector has fenced off a rock with blinking buoys. "Crystal. All the way through. I have one drill and it\'s broken, and I\'ve told nobody because I don\'t trust anybody." A pause. "So. Hello."', c: [
+    { t: 'Fix the drill for a share', ask: true, r: { say: 'It bites on the first pass. "Huh," he says. "Maybe two people can know."', good: ['crystal', 4], rep: 'brindle' }, f: { say: 'It runs, barely. He gives you a share anyway, for staying to try.', good: ['crystal', 1], rep: 'brindle' } },
+    { t: 'Buy the map for 400', need: { cr: 400 }, r: { say: 'He takes the money and looks ten years younger.', cr: -400, good: ['crystal', 5], rep: 'brindle' } } ] },
+  { w: 'deep', f: 'fern', t: 'Nobody out here', b: 'A Sylvar ship, drives cold, no damage. "I am not lost," the pilot says. "I wanted to be somewhere that nobody needed anything. I have been here for nine days. I think that may be too many."', c: [
+    { t: 'Fly back in alongside them', r: { say: 'They say very little. Near the lanes: "I will call my sister. Thank you for not making it a large thing."', cr: 220, rep: 'fern', xp: 30 } },
+    { t: 'Stay an hour. Then ask who they could call', r: { say: 'It takes them a while to answer. It\'s a good list, once they start.', cr: 160, rep: 'fern', xp: 35 } } ] },
+  { w: 'deep', s: 'wreck', f: 'human', t: 'Cold vault', b: 'A cargo pod the size of a chapel, tumbling end over end. Customs seals, four of them, all intact. The spin is bad. The contents might be worth it.', c: [
+    { t: 'Match the spin and dock', p: .55, r: { say: 'Hard, ugly flying, and then a soft click. Artifacts, packed by someone who cared.', good: ['relic', 4], cr: 250 }, alt: { say: 'It clips you on the third pass. You get one crate and a new respect for momentum.', good: ['relic', 1], hull: -22 } },
+    { t: 'Report it and take the finder\'s fee', r: { say: 'The customs office has been looking for that one since before you were born.', cr: 280, xp: 10 } } ] },
+  { w: 'deep', f: 'tock', t: 'End of the map', b: 'A Keeper marker, still lit, facing out into nothing. The plate reads: "Beyond this point we did not go. We regretted it." Beneath that is a blank plate, and a stylus.', c: [
+    { t: 'Write your ship\'s name', r: { say: 'The marker blinks twice and dumps two hundred years of star charts into your computer. It was waiting for someone to sign.', chart: 6, xp: 40 } },
+    { t: 'Siphon its power cell', r: { say: 'Full tank. The light goes out behind you, and you think about that for a while.', fuel: 6, cr: 150 } } ] }
 ];
 
 /* ---------- helpers ---------- */
@@ -393,13 +445,55 @@ function sysData(i) {
 
 /* ---------- save ---------- */
 const GAME = 'outerReach';
-const fresh = () => ({ v: 1, path: null, cr: 400, fuel: 6, hull: 70, sys: G.home, x: 0, y: 0, vis: {}, chart: {}, exp: {}, cargo: {}, cost: {}, ships: ['pip'], flag: 0, order: 'guard', assist: false, up: { eng: 0, shield: 0, cargo: 0, scan: 0, gun: 0, drill: 0, tank: 0 }, crew: [], rep: {}, miss: [], mid: 1, lan: 0, post: {}, step: 0, t: 0, press: {}, seen: {}, comm: {}, xp: 0, pxp: {}, focus: 1, done: false, stat: { trade: 0, profit: 0, reset: 0, mined: 0, rescue: 0, jobs: 0, jump: 0, enc: 0 }, log: [], boardT: {}, taken: {}, course: null });
+const RAID_RANGE = 310;
+const MAX_HEAT = 5;
+const freshPiracy = () => ({ heat: 0, cargo: 0, value: 0, raids: 0 });
+/* Piracy: the best pay in the Reach, and the easiest way to lose it all.
+   Worth per crate, how often the haul is escorted, and how it is described on comms.
+   Being wanted raises the sale price (hot goods), the fine, the patrol response and the odds of a decoy. */
+const HAULS = {
+  bulk:   { n: 'Bulk goods',    v: 135, guard: 0 },
+  parts:  { n: 'Ship parts',    v: 230, guard: .4 },
+  bonded: { n: 'Bonded cargo',  v: 390, guard: 1 }
+};
+const HOT = .13; // extra sale price per wanted level
+const raidedWorth = () => Math.round(S.piracy.value * (1 + S.piracy.heat * HOT));
+const decoyOdds = f => .04 + S.piracy.heat * .035 + (f.stray ? .08 : 0);
+const pickHaul = s => { const q = Math.random() + s.d * .06; return q > .95 ? 'bonded' : q > .55 ? 'parts' : 'bulk'; };
+const protectedPort = system => system.port && system.eco !== 'art';
+const fencePort = system => system.port && system.eco === 'art';
+const bountyFine = () => S.piracy.heat * (150 + S.piracy.heat * 50);
+const SORTIE_TIERS = [3, 7, 12, 18];
+const SORTIE_PERKS = {
+  capacitor: { name: 'Overcharged Cannons', description: '+25% cannon damage' },
+  screen: { name: 'Reserve Shield', description: '+35% shield capacity, with the extra shield charged now' },
+  thrusters: { name: 'Vector Thrusters', description: '+22% engine thrust and turn speed' },
+  recycler: { name: 'Shield Recycler', description: 'Disabling a drone restores 10% of your shields' },
+  scanner: { name: 'Salvage Scanner', description: '+50% bonus salvage from drones you disable' }
+};
+const freshSortie = () => ({ disabled: 0, salvage: 0, perks: [], seed: Math.floor(Math.random() * 0x7fffffff) });
+const hasSortiePerk = key => S.sortie.perks.includes(key);
+const fresh = () => ({ v: 1, path: null, cr: 400, fuel: 6, hull: 70, sys: G.home, x: 0, y: 0, vis: {}, chart: {}, exp: {}, cargo: {}, cost: {}, ships: ['pip'], flag: 0, order: 'guard', slow: true, nest: 1, sortie: freshSortie(), piracy: freshPiracy(), up: { eng: 0, shield: 0, cargo: 0, scan: 0, gun: 0, drill: 0, tank: 0 }, crew: [], rep: {}, miss: [], mid: 1, lan: 0, post: {}, step: 0, t: 0, press: {}, seen: {}, comm: {}, xp: 0, pxp: {}, focus: 1, done: false, stat: { trade: 0, profit: 0, reset: 0, mined: 0, rescue: 0, jobs: 0, jump: 0, enc: 0 }, log: [], boardT: {}, taken: {}, course: null });
 let S = fresh();
 const A = window.CYPArcade;
 const age = () => A.age() || 'middle';
-const AGEM = { little: { dmg: .4, hp: .7, pay: 1.35 }, middle: { dmg: .8, hp: 1, pay: 1.1 }, teen: { dmg: 1.7, hp: 1.2, pay: 1 } };
+const AGEM = {
+  little: { dmg: .4, hp: .55, pay: 1.35, lock: 1.9, lead: 0, spMax: 1, spWarn: 3.6, spCd: 1.6 },
+  middle: { dmg: .85, hp: 1, pay: 1.1, lock: 1.55, lead: .25, spMax: 2, spWarn: 2.9, spCd: 1.15 },
+  teen: { dmg: 1.55, hp: 1.4, pay: 1, lock: 1.25, lead: .43, spMax: 3, spWarn: 2.4, spCd: .9 }
+};
 function merge(base, o) { for (const k in o) if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) && o[k] && typeof o[k] === 'object') Object.assign(base[k], o[k]); else base[k] = o[k]; return base; }
-function loadState() { const o = A.get().games[GAME]; S = merge(fresh(), o || {}); S.ships = S.ships.filter(k => SHIPS[k]); if (!S.ships.length) S.ships = ['pip']; S.flag = clamp(S.flag, 0, S.ships.length - 1); S.crew = S.crew.filter(c => CREW.some(x => x.id === c)); if (!G.S[S.sys]) S.sys = G.home; calc(); }
+function loadState() { const o = A.get().games[GAME]; S = merge(fresh(), o || {});
+  S.piracy = {
+    heat: clamp(Math.floor(Number(S.piracy?.heat) || 0), 0, MAX_HEAT),
+    cargo: Math.max(0, Math.floor(Number(S.piracy?.cargo) || 0)),
+    raids: Math.max(0, Math.floor(Number(S.piracy?.raids) || 0)),
+    value: Math.max(0, Number(S.piracy?.value) || 0)
+  };
+  if (!S.piracy.cargo) S.piracy.value = 0; else if (!S.piracy.value) S.piracy.value = S.piracy.cargo * 105; // saves from before hauls had prices
+  if (!S.sortie || !Array.isArray(S.sortie.perks)) S.sortie = freshSortie();
+  S.sortie.perks = S.sortie.perks.filter(key => Object.hasOwn(SORTIE_PERKS, key));
+  S.ships = S.ships.filter(k => SHIPS[k]); if (!S.ships.length) S.ships = ['pip']; S.flag = clamp(S.flag, 0, S.ships.length - 1); S.crew = S.crew.filter(c => CREW.some(x => x.id === c)); if (!G.S[S.sys]) S.sys = G.home; calc(); }
 function save() { if (S.path) A.saveGame(GAME, S); }
 
 /* ---------- everything derived from ships, upgrades, crew and path ---------- */
@@ -411,12 +505,12 @@ function calc() {
   const f = SHIPS[S.ships[S.flag]], R = rank(), p = S.path, u = S.up, esc2 = S.ships.filter((_, i) => i !== S.flag).map(k => SHIPS[k]);
   C = {
     f, R,
-    hull: f.hull * (1 + R * .03), sh: f.sh * (1 + u.shield * .25),
-    sp: 290 * f.sp * (1 + u.eng * .1) * (has('pilot') ? 1.12 : 1) * (S.focus === 0 ? 1.22 : 1),
+    hull: f.hull * (1 + R * .03), sh: f.sh * (1 + u.shield * .25) * (hasSortiePerk('screen') ? 1.35 : 1),
+    sp: 290 * f.sp * (1 + u.eng * .1) * (has('pilot') ? 1.12 : 1) * (S.focus === 0 ? 1.22 : 1) * (hasSortiePerk('thrusters') ? 1.22 : 1),
     cargo: Math.floor((f.cargo + esc2.reduce((a, s) => a + s.cargo * .6, 0)) * (1 + u.cargo * .3)),
     crew: S.ships.reduce((a, k) => a + SHIPS[k].crew, 0),
     fuel: 6 + u.tank * 2 + (has('nav') ? 2 : 0),
-    dmg: 8 * (1 + u.gun * .3) * (has('gunner') ? 1.2 : 1) * (p === 'defender' ? 1 + R * .06 : 1) * (S.focus === 2 ? 1.35 : 1),
+    dmg: 8 * (1 + u.gun * .3) * (has('gunner') ? 1.2 : 1) * (p === 'defender' ? 1 + R * .06 : 1) * (S.focus === 2 ? 1.35 : 1) * (hasSortiePerk('capacitor') ? 1.25 : 1),
     drill: 10 * (1 + u.drill * .4) * (has('miner') ? 1.4 : 1) * (f.drill || 1),
     find: 1 + u.scan * .15 + (has('science') ? .3 : 0) + (p === 'explorer' ? R * .08 : 0),
     profit: (has('trader') ? .1 : 0) + (p === 'merchant' ? R * .04 : 0),
@@ -426,7 +520,7 @@ function calc() {
   };
   S.hull = clamp(S.hull, 1, C.hull); S.fuel = clamp(S.fuel, 0, C.fuel);
 }
-const used = () => GK.reduce((a, k) => a + (S.cargo[k] || 0), 0) + S.miss.reduce((a, m) => a + (m.crates || 0), 0);
+const used = () => S.piracy.cargo + GK.reduce((a, k) => a + (S.cargo[k] || 0), 0) + S.miss.reduce((a, m) => a + (m.crates || 0), 0);
 const room = () => Math.max(0, C.cargo - used());
 function give(g, n, cost = 0) { if (n > 0) { n = Math.min(n, room()); const h = S.cargo[g] || 0; if (!n) return 0; S.cost[g] = ((S.cost[g] || 0) * h + cost * n) / (h + n); S.cargo[g] = h + n; return n; } n = Math.min(-n, S.cargo[g] || 0); S.cargo[g] = (S.cargo[g] || 0) - n; return -n; }
 const discovered = () => Object.keys(S.vis).length;
@@ -580,25 +674,29 @@ float el(vec3 p,vec3 r){float k=length(p/r);return k*(k-1.)/length(p/(r*r));}flo
 float bx(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
 float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}float sx(float a,float b,float k){return -sm(-a,-b,k);}
 vec2 un(vec2 a,vec2 b){return a.x<b.x?a:b;}
-vec2 suit(vec3 p){p.y-=.2;p.xz*=.96;vec3 q=vec3(abs(p.x),p.yz);float d=el(q-vec3(0,-1.66,-.12),vec3(1.22,.86,.56));d=sm(d,el(q-vec3(.84,-1.26,-.1),vec3(.36,.3,.34)),.16);d+=.012*smoothstep(.02,.0,abs(q.x-.3))+.01*smoothstep(.02,0.,abs(p.y+1.34));vec2 r=vec2(d,2.);
- float a=length(vec2(length((p-vec3(0,-.98,-.1)).xz*vec2(1.,1.12))-.43,(p.y+.98)*.8))-.085;r=un(r,vec2(a,11.));r=un(r,vec2(bx(q-vec3(.66,-1.2,.2),vec3(.2,.045,.13),.03),5.));r=un(r,vec2(bx(p-vec3(-.4,-1.38,.34),vec3(.09,.05,.06),.01),6.));return r;}
+float fb(vec3 p){return ns(p)*.55+ns(p*2.1)*.28+ns(p*4.3)*.17;}
+vec3 bump(vec3 p,vec3 n,float f,float a){vec2 e=vec2(.35/f,0);float c=fb(p*f);vec3 g=vec3(fb((p+e.xyy)*f)-c,fb((p+e.yxy)*f)-c,fb((p+e.yyx)*f)-c);return normalize(n-a*(g-n*dot(g,n))*3.);}
+float seg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,e=b-a;return length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.));}
+vec2 suit(vec3 p){p.y-=.2;p.xz*=.96;vec3 q=vec3(abs(p.x),p.yz);float d=el(q-vec3(0,-1.66,-.12),vec3(1.22,.86,.56));d=sm(d,el(q-vec3(.84,-1.26,-.1),vec3(.36,.3,.34)),.16);d+=.012*smoothstep(.02,.0,abs(q.x-.3))+.01*smoothstep(.02,0.,abs(p.y+1.34));float stp=smoothstep(.075,.06,abs(q.x-.36-.12*(p.y+1.2)));d-=.022*stp*step(p.y,-.98);d-=.012*smoothstep(.02,.012,abs(p.x))*step(p.y,-1.05);vec2 r=vec2(d,2.);
+ float a=length(vec2(length((p-vec3(0,-.98,-.1)).xz*vec2(1.,1.12))-.43,(p.y+.98)*.8))-.085;a+=.006*smoothstep(.6,1.,sin(p.y*95.));a=min(a,bx(q-vec3(.3,-1.,.33),vec3(.05,.045,.05),.012));r=un(r,vec2(a,11.));r=un(r,vec2(bx(q-vec3(.66,-1.2,.2),vec3(.2,.045,.13),.03),5.));r=un(r,vec2(bx(p-vec3(-.4,-1.38,.34),vec3(.09,.05,.06),.01),6.));return r;}
 vec2 map(vec3 p){vec3 q=vec3(abs(p.x),p.yz);vec2 s=suit(p);float d;
 #if SP==0
- float jw=V.x;d=el(p-vec3(0,.2,-.1),vec3(.485,.55,.56));float j=el(p-vec3(0,-.21,.07),vec3(.335+jw*.07,.43,.385));d=sm(d,j,.2);d=sm(d,el(q-vec3(.0,-.5,.27),vec3(.15+jw*.05,.1,.12)),.14);
- d=sm(d,el(q-vec3(.25,-.05,.3),vec3(.13,.1,.1)),.14);d=sm(d,el(q-vec3(.16,.155,.405),vec3(.17,.045,.07)),.1);
+ float jw=V.x;vec3 P0=p;p.x*=mix(.95,1.07,h1(11.));p.y*=mix(.97,1.04,h1(12.));q=vec3(abs(p.x),p.yz);float nw=mix(.85,1.25,h1(13.)),nl=mix(-.02,.02,h1(14.));d=el(p-vec3(0,.2,-.1),vec3(.485,.55,.56));float j=el(p-vec3(0,-.21,.07),vec3(.335+jw*.07,.43,.385));d=sm(d,j,.2);d=sm(d,el(q-vec3(.0,-.5,.27),vec3(.15+jw*.05,.1,.12)),.14);
+ d=sm(d,el(q-vec3(.25,-.05,.3),vec3(.13,.1,.1)),.14);d=sm(d,el(q-vec3(.16,.15,.372),vec3(.165,.05,.07)),.12);
  d=sx(d,-el(q-vec3(.17,.035,.505),vec3(.115,.07,.105)),.09);
- d=sm(d,cap(p,vec3(0,.09,.44),vec3(0,-.13,.565),.035),.085);d=sm(d,el(p-vec3(0,-.155,.55),vec3(.062,.048,.06)),.05);d=sm(d,el(q-vec3(.058,-.165,.5),vec3(.04,.035,.05)),.04);
+ d=sm(d,cap(p,vec3(0,.09,.44),vec3(0,-.13+nl,.565),.033),.085);d=sm(d,el(p-vec3(0,-.155+nl,.55),vec3(.058*nw,.046,.058)),.045);d=sm(d,el(q-vec3(.06*nw,-.168+nl,.502),vec3(.036,.032,.046)),.03);d=sx(d,-el(q-vec3(.03*nw,-.196+nl,.535),vec3(.019,.012,.03)),.014);
+ d=sx(d,-el(p-vec3(0,-.25,.5),vec3(.016,.042,.026)),.03);d+=.011*(Ag*.9+.35)*smoothstep(.028,.0,seg(q.xy,vec2(.085,-.15),vec2(.175,-.3)))*step(.2,p.z);d+=.005*(Ag+.25)*smoothstep(.014,.0,seg(q.xy,vec2(.1,-.052),vec2(.235,-.045)))*step(.2,p.z);
+ d+=Ag*.005*smoothstep(.01,.0,min(seg(q.xy,vec2(.285,.04),vec2(.345,.075)),min(seg(q.xy,vec2(.287,.02),vec2(.35,.02)),seg(q.xy,vec2(.283,.0),vec2(.34,-.035)))));
  d=sm(d,el(p-vec3(0,-.315,.435),vec3(.13,.03,.05)),.05);d=sm(d,el(p-vec3(0,-.368,.425),vec3(.11,.032,.05)),.045);d=sx(d,-el(p-vec3(0,-.341,.475),vec3(.135,.0075,.06)),.02);
- d=sm(d,el(q-vec3(.17,.076,.425),vec3(.112,.034,.06)),.022);d=sm(d,el(q-vec3(.17,-.006,.408),vec3(.105,.03,.055)),.03);
- d=sm(d,el(q-vec3(.48,.02,-.08),vec3(.045,.12,.08)),.04);d+=Ag*.008*sin(p.y*70.+ns(p*9.)*4.)*smoothstep(.2,.4,p.y)*smoothstep(.2,.5,p.z);
+ d=sm(d,el(q-vec3(.17,.083,.413),vec3(.112,.03,.058)),.026);d=sm(d,el(q-vec3(.17,-.016,.402),vec3(.105,.028,.055)),.034);
+ float er=el(q-vec3(.485,.02,-.07),vec3(.045,.125,.082));er=sx(er,-el(q-vec3(.53,.03,-.055),vec3(.035,.085,.05)),.02);er=min(er,el(q-vec3(.515,.02,-.035),vec3(.016,.05,.014)));d=sm(d,er,.03);d+=Ag*.008*sin(p.y*70.+ns(p*9.)*4.)*smoothstep(.2,.4,p.y)*smoothstep(.2,.5,p.z);
  float nk=cap(p,vec3(0,-.3,-.12),vec3(0,-1.1,-.17),.235);d=sm(d,nk,.1);vec2 r=vec2(d,1.);r=un(r,vec2(length(q-vec3(.17,.035,.375))-.088,4.));
- r=un(r,vec2(el(q-vec3(.175,.142+q.x*.08,.452),vec3(.105,.013,.03)),3.));
- float w=ns(vec3(atan(p.x,p.z+.2)*16.,p.y*3.,S))*.05+ns(vec3(atan(p.x+.1,p.z+.2)*44.,p.y*5.,S))*.028+ns(p*6.)*.05;float hl=.4+.07*cos(p.x*5.+.8)-p.z*.05+.07*ns(vec3(p.x*9.,S,0.));
- if(V.y<.5){d=el(p-vec3(0,.235,-.13),vec3(.49,.545,.555))-w*.8;d=max(d,-(p.y-hl+.75*smoothstep(.3,-.25,p.z)));r=un(r,vec2(d,3.));}
- else if(V.y<1.5){d=el(p-vec3(0,.24,-.14),vec3(.545,.6,.6))-w;d=sm(d,el(q-vec3(.4,-.2,-.2),vec3(.14,.46,.24))-w,.12);d=max(d,-(p.y-hl+1.6*smoothstep(.3,.02,p.z)));r=un(r,vec2(d,3.));}
- else if(V.y<2.5){d=el(p-vec3(0,.235,-.14),vec3(.515,.565,.58))-w*.4;d=max(d,-(p.y-hl+.7*smoothstep(.3,-.2,p.z)));d=min(d,el(p-vec3(0,.34,-.74),vec3(.18,.17,.15))-w);r=un(r,vec2(d,3.));}
+ float sw=(h1(21.)-.5)*1.6,ha=atan(p.x+.12*sw,p.z+.2)+p.y*sw*.7;float w=ns(vec3(ha*13.,p.y*2.5,S))*.055+ns(vec3(ha*38.,p.y*4.,S))*.022+ns(vec3(ha*85.,p.y*6.,S))*.009+ns(p*5.)*.06;float hl=.41+.09*cos(p.x*4.+sw*2.)+sw*.16*p.x-p.z*.05+.05*ns(vec3(p.x*9.,S,0.))+.035*ns(vec3(p.x*38.,S,2.));
+ if(V.y<.5){float bz=h1(23.);hl+=.05+.04*bz;d=el(p-vec3(0,.235,-.13),vec3(.487,.55,.56))-w*mix(.35,1.,bz)-.012*bz*smoothstep(.3,.6,p.y);d=sx(d,-(p.y-hl+.85*smoothstep(.32,-.2,p.z)),.05);r=un(r,vec2(d,3.));}
+ else if(V.y<1.5){d=el(p-vec3(0,.24,-.14),vec3(.545,.6,.6))-w;d=sm(d,el(q-vec3(.4,-.2,-.2),vec3(.14,.46,.24))-w,.12);hl+=.06*step(.45,h1(24.));d=sx(d,-(p.y-hl+1.6*smoothstep(.3,.02,p.z)),.05);r=un(r,vec2(d,3.));}
+ else if(V.y<2.5){d=el(p-vec3(0,.235,-.14),vec3(.515,.565,.58))-w*.4;hl+=.06;d=sx(d,-(p.y-hl+.8*smoothstep(.32,-.2,p.z)),.05);d=min(d,el(p-vec3(0,.34,-.74),vec3(.18,.17,.15))-w);r=un(r,vec2(d,3.));}
  else if(V.y<3.5){d=el(p-vec3(0,.2,-.13),vec3(.63,.68,.68));d=sm(d,bx(p-vec3(0,-.2,-.1),vec3(.5,.3,.5),.2),.2);d=sx(d,-bx(p-vec3(0,.0,.55),vec3(.39,.44,.62),.2),.04);d+=.012*smoothstep(.012,0.,abs(q.x-.2))*step(.3,p.y);r=un(r,vec2(d,12.));r=un(r,vec2(abs(el(p-vec3(0,.52,.0),vec3(.5,.3,.62)))-.012+step(p.y,.49)*.2+step(.5,q.x)*.1,9.));r=un(r,vec2(el(q-vec3(.6,.0,-.05),vec3(.09,.17,.17)),5.));r=un(r,vec2(bx(q-vec3(.47,-.3,.3),vec3(.04,.07,.12),.02),5.));}
- if(V.z>.5){d=abs(el(p-vec3(0,-.3,.09),vec3(.372+jw*.07,.37,.415)))-.018-w*.5;d=max(d,p.y+.16+.5*smoothstep(.33,.1,q.x)*smoothstep(.2,.45,p.z)*step(-.4,p.y)*.0);d=max(d,-el(p-vec3(0,-.2,.5),vec3(.17,.1,.2)));d=max(d,-(.2-p.z)*.0+(-p.z-.1));r=un(r,vec2(d,3.));}
+ if(V.z>.5){d=abs(el(p-vec3(0,-.3,.09),vec3(.372+jw*.07,.37,.415)))-.018-w*.5;d=sx(d,p.y+.232-.4*q.x-.18*w,.035);d=max(d,-1.+.5*smoothstep(.33,.1,q.x)*smoothstep(.2,.45,p.z)*step(-.4,p.y)*.0);d=sx(d,-el(p-vec3(0,-.338,.52),vec3(.115,.036,.16)),.02);d=max(d,-(.2-p.z)*.0+(-p.z-.1));r=un(r,vec2(d,3.));}
  if(V.w>.5&&V.y<2.6){r=un(r,vec2(el(p-vec3(.5,.02,-.08),vec3(.075,.15,.14)),5.));r=un(r,vec2(cap(p,vec3(.5,-.06,.0),vec3(.25,-.36,.47),.013),5.));r=un(r,vec2(el(p-vec3(.23,-.37,.48),vec3(.035,.02,.02)),5.));}
 #elif SP==1
  d=el(p-vec3(0,.22,-.12),vec3(.5,.5,.56));d=sm(d,el(p-vec3(0,-.2,.15),vec3(.42,.4,.4)),.2);d=sm(d,el(q-vec3(.17,.16,.43),vec3(.23,.075,.11)),.08);d=sx(d,-el(q-vec3(.18,.045,.53),vec3(.1,.05,.1)),.07);
@@ -622,33 +720,48 @@ vec2 map(vec3 p){vec3 q=vec3(abs(p.x),p.yz);vec2 s=suit(p);float d;
 vec3 nm(vec3 p){vec2 e=vec2(.0022,0);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
 void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y*2.;float yw=(h1(3.)>.5?1.:-1.)*(.3+.2*h1(4.));vec3 ro=vec3(sin(yw)*4.6,.02,cos(yw)*4.6),f=normalize(vec3(0,-.07,0)-ro),r=normalize(cross(f,vec3(0,1,0))),up=cross(r,f),rd=normalize(f*4.15+r*u.x+up*u.y);
  float t=3.3;vec2 h;float hit=0.;for(int i=0;i<110;i++){h=map(ro+rd*t);if(h.x<.0012){hit=1.;break;}t+=h.x*.75;if(t>6.6)break;}
- float g=exp(-2.2*length(u-vec2(.5*sign(yw),.35)));vec3 bgc=mix(Ky,vec3(.28,.34,.38),.72);vec3 c=bgc*.035+bgc*.13*g;c*=.8+.35*step(.5,fract(u.x*1.3+.2))*step(-.6,u.y);c+=bgc*.1*smoothstep(.02,.0,abs(u.y-.46-.05*sign(u.x)))*step(.35,abs(u.x));
- if(hit>.5){vec3 p=ro+rd*t,n=nm(p);vec3 L=normalize(vec3(-.75*sign(yw),.62,.75)),K=normalize(vec3(.95*sign(yw),.25,-.55)),H=normalize(L-rd);float sh=1.,q=.03;for(int i=0;i<26;i++){float d=map(p+L*q+n*.01).x;sh=min(sh,9.*d/q);q+=clamp(d,.02,.12);if(sh<.01)break;}sh=clamp(sh,0.,1.);float ao=1.;for(int i=1;i<5;i++){float a=float(i)*.05;ao-=(a-map(p+n*a).x)*1.9/float(i);}ao=clamp(ao,.1,1.);
+ float g=exp(-2.2*length(u-vec2(.5*sign(yw),.35)));vec3 bgc=mix(Ky,vec3(.28,.34,.38),.72);vec3 c=bgc*.035+bgc*.13*g;c*=.8+.35*step(.5,fract(u.x*1.3+.2))*step(-.6,u.y);for(int i=0;i<16;i++){float f=float(i);vec2 b=vec2(h1(f+30.)*2.4-1.2,h1(f+60.)*1.5-.5);float rr=.035+.06*h1(f+90.),dd=length((u-b)*vec2(1.,1.+.5*h1(f)));vec3 bc=mix(vec3(.95,.5,.22),vec3(.35,.65,.85),step(.45,h1(f+120.)));c+=bc*smoothstep(rr,rr*.72,dd)*(.02+.05*h1(f+7.))*(.6+.4*smoothstep(rr*.4,rr,dd));}c+=bgc*.07*smoothstep(.05,.0,abs(u.y-.52))*step(.3,abs(u.x));
+ if(hit>.5&&h.y>1.5&&(ro+rd*t).y>-.55&&(h.y<2.5||h.y>5.5&&h.y<6.5))hit=0.;if(hit>.5&&length((ro+rd*t).xy-vec2(0,.12))>(SP<3?.76:1.02)&&(ro+rd*t).y>.1)hit=0.;if(hit>.5){vec3 p=ro+rd*t,n=nm(p),n0=n;vec3 L=normalize(vec3(-.75*sign(yw),.62,.75)),K=normalize(vec3(.95*sign(yw),.25,-.55)),H=normalize(L-rd);float sh=1.,q=.03;for(int i=0;i<26;i++){float d=map(p+L*q+n*.01).x;sh=min(sh,9.*d/q);q+=clamp(d,.02,.12);if(sh<.01)break;}sh=clamp(sh,0.,1.);float ao=1.;for(int i=1;i<5;i++){float a=float(i)*.05;ao-=(a-map(p+n*a).x)*1.9/float(i);}ao=clamp(ao,.1,1.);
   float df=max(dot(n,L),0.)*sh,rm=pow(1.-max(dot(n,-rd),0.),3.),bk=max(dot(n,K),0.);vec3 al=Sk;float sp=.18,gl=18.;vec3 em=vec3(0);float m=h.y;
-  if(m<1.5){al=Sk*(.86+.24*ns(p*8.))*(.95+.1*ns(p*55.));
+  vec3 ss=vec3(.04);if(m<1.5){al=Sk*(.86+.24*ns(p*8.))*(.95+.1*ns(p*55.));n=bump(p,n,24.,.05);n=bump(p,n,95.,.075);
 #if SP==0
-   vec3 q2=vec3(abs(p.x),p.yz);al*=mix(vec3(1),vec3(1.12,.86,.82),smoothstep(.2,.0,length(q2-vec3(.25,-.12,.4)))*.6+smoothstep(.12,.02,length(p-vec3(0,-.16,.56)))*.5);al=mix(al,al*vec3(.92,.62,.6),smoothstep(.02,-.01,el(p-vec3(0,-.342,.46),vec3(.125,.055,.07))));al*=1.-.25*smoothstep(.16,.05,length(q2-vec3(.17,.03,.45)));if(V.z<.5&&V.y<.6)al*=1.-.16*smoothstep(-.15,-.3,p.y)*step(-.62,p.y);
+   vec3 pw=p;p.x*=mix(.95,1.07,h1(11.));p.y*=mix(.97,1.04,h1(12.));vec3 q2=vec3(abs(p.x),p.yz);ss=vec3(.16,.07,.04);float lm=dot(Sk,vec3(.33)),ft=smoothstep(.1,.35,p.z);
+   al=mix(al,al*vec3(1.1,.88,.84),(smoothstep(.22,.0,length(q2-vec3(.26,-.12,.38)))*.55+smoothstep(.11,.02,length(p-vec3(0,-.16,.56)))*.6+smoothstep(.12,.0,length(q2-vec3(.5,.02,-.05)))*.6)*(.5+lm));
+   al*=1.-.2*smoothstep(.13,.04,length((q2.xy-vec2(.17,-.02))*vec2(1.,1.5)))*ft;al*=.93+.12*fb(p*19.);
+   al=mix(al,al*vec3(.62,.45,.36),step(.6,h1(31.))*smoothstep(.62,.76,ns(p*62.))*smoothstep(.36,.1,length((p.xy-vec2(0,-.06))*vec2(.8,1.5)))*ft*smoothstep(.05,.3,lm)*.8);
+   float lp=min(el(p-vec3(0,-.315,.445),vec3(.128,.029,.06)),el(p-vec3(0,-.368,.435),vec3(.108,.031,.06)));float lk=smoothstep(.006,-.008,lp)*ft;al=mix(al,al*mix(vec3(.92,.6,.57),vec3(.98,.47,.45),step(V.y,2.5)*step(.5,V.y)*.8)*(.86+.2*ns(vec3(p.x*95.,p.y*9.,1.))),lk);
+   al*=1.-.75*smoothstep(.007,.0,abs(p.y+.341+.012*cos(p.x*22.)-.012))*step(abs(p.x),.125)*ft;
+   float bt=clamp((q2.x-.065)/.225,0.,1.),by=.142+.034*sin(bt*2.4)+.01*h1(17.),bw=mix(.027,.009,bt*bt)*mix(.75,1.25,h1(18.))*(V.y>.5&&V.y<2.6?.72:1.);float bh=smoothstep(1.,.35,abs(q2.y-by)/bw)*step(.05,q2.x)*smoothstep(.305,.27,q2.x)*ft;float st=ns(vec3(q2.x*120.+q2.y*90.*(1.-bt),q2.y*28.-q2.x*30.,3.));al=mix(al,Hr*.75,clamp(bh*(.45+st*.95),0.,.95));
+   float ed=length(q2-vec3(.17,.035,.375))-.088;al*=1.-.82*smoothstep(.017,.004,ed)*smoothstep(.028,.05,q2.y)*ft;al*=1.-.4*smoothstep(.012,.002,ed)*smoothstep(.03,.01,q2.y)*ft;
+   if(V.z<.5&&V.y<.6||V.y>2.5&&V.x>.55){float bz=smoothstep(-.17,-.28,p.y+.0)*smoothstep(-.72,-.5,p.y)*(1.-lk)+smoothstep(.16,.1,q2.x)*smoothstep(-.205,-.23,p.y)*smoothstep(-.32,-.28,p.y)*ft*(1.-lk);bz=clamp(bz,0.,1.)*smoothstep(-.12,.12,p.z);al=mix(al,mix(al,Hr,.55),bz*(.35+.6*step(.55,ns(p*150.))));}
+   if(h1(41.)>.68){float sc=seg(p.xy,vec2(.25,-.02),vec2(.2,-.2)+.02*sin(p.y*40.));al=mix(al,al*vec3(1.25,1.02,.98)+.03,smoothstep(.011,.004,sc)*ft);}if(h1(42.)>.5)al*=1.-.65*smoothstep(.011,.006,length(p.xy-vec2(-.2,-.21)))*ft;
+   sp=.1+.16*smoothstep(.16,.0,abs(p.x))*ft+lk*.35;gl=mix(16.,34.,lk);sp*=.6+.8*ns(p*70.);p=pw;
 #elif SP==2
    em=Ky*.9*smoothstep(.1,.0,abs(fract(p.y*7.+abs(p.x)*3.)-.5))*step(.72,ns(p*17.))*step(0.,p.z+.4)*.8;gl=50.;sp=.6;
 #endif
-  }else if(m<2.5){al=Su*(.8+.3*ns(p*40.));sp=.1;}else if(m<3.5){al=Hr*(.6+.8*ns(p*vec3(60,9,60)));sp=.22;gl=26.;}
-  else if(m<4.5){vec3 q2=vec3(abs(p.x),p.yz)-vec3(.17-.012*sign(p.x)*sign(yw)*.0,.035,.375);float e=length(q2.xy);al=vec3(.6,.57,.54);al=mix(al,mix(vec3(.18,.12,.08),vec3(.2,.3,.36),step(.6,h1(9.))),smoothstep(.056,.048,e));al=mix(al,vec3(.01),smoothstep(.026,.021,e));al*=.22+.5*smoothstep(.05,-.03,q2.y+.004);sp=1.3;gl=90.;}
-  else if(m<5.5){al=vec3(.34,.35,.37)*(.75+.4*ns(p*18.));sp=.75;gl=34.;}else if(m<6.5){al=vec3(.05);em=Ky*1.3;}else if(m<7.5){al=vec3(.04);em=vec3(1.,.62,.2)*1.1*smoothstep(.07,.015,length(vec3(abs(p.x),p.yz)-vec3(.17,.048,.46)));sp=1.2;gl=80.;}
-  else if(m<8.5){al=vec3(.6,.55,.45);sp=.4;}else if(m<9.5){al=vec3(.012,.016,.022);sp=1.6;gl=70.;em=Ky*.14*rm;}else if(m<10.5){al=vec3(.02);em=mix(Ky,vec3(1),.3)*(1.2*smoothstep(.16,.0,abs(p.x-.1*sign(yw)))+.28);}else if(m<11.5){al=vec3(.12,.125,.135);sp=.6;gl=26.;}else{al=mix(Su*1.5,vec3(.3,.31,.32),.45)*(.8+.3*ns(p*30.))*(1.-.75*smoothstep(.012,.0,abs(abs(p.x)-.2))*step(.3,p.y));al=mix(al,vec3(.42,.13,.05),smoothstep(.05,.045,abs(abs(p.x)-.11))*step(.35,p.y));sp=.45;gl=30.;}
-  c=al*(df*vec3(1.55,1.42,1.25)+ao*vec3(.085,.1,.12)+bk*ao*mix(Ky,vec3(.5,.7,.85),.6)*.8)+sp*pow(max(dot(n,H),0.),gl)*df*.5+rm*bk*mix(Ky,vec3(.6,.8,.95),.6)*.7+em;}
- c=c/(1.+c*.35);c=pow(max(c,0.),vec3(.4545));c*=.965+.035*sin(gl_FragCoord.y*3.1416/1.5);c+=(h3(vec3(gl_FragCoord.xy,S))-.5)*.035;c*=1.-.22*dot(u,u);gl_FragColor=vec4(c,1);}`;
+  }else if(m<2.5){n=bump(p,n,9.,.14);al=Su*(.78+.3*ns(p*40.))*(.9+.2*step(.5,fract(p.x*62.+p.y*62.)))*(.85+.3*fb(p*5.));sp=.1;vec3 r2=p;r2.y-=.2;r2.xz*=.96;float ax=abs(r2.x),sx0=ax-.36-.12*(r2.y+1.2);if(abs(sx0)<.07&&r2.y<-.98){al=mix(Su,vec3(.05),.7)*(.8+.4*step(.5,fract(p.y*55.)));al*=1.-.5*smoothstep(.006,.0,abs(abs(sx0)-.055));}
+   if(ax<.016&&r2.y<-1.05){al=vec3(.3)*(.4+step(.5,fract(p.y*48.)));sp=.7;}al*=1.-.45*smoothstep(.008,.0,abs(ax-.3))*(1.-step(.6,fract(p.y*30.))*.6);
+   vec2 pc=vec2(r2.x+.8*sign(yw),r2.y+1.16);float pd=length(pc*vec2(1.,1.));if(pd<.115){al=mix(Ky*.5,vec3(.03,.035,.04),step(.35,fract(pd*13.)));if(abs(pc.x)<.02+.35*max(0.,.05-abs(pc.y))&&abs(pc.y)<.062)al=vec3(.55,.5,.4);al*=1.-.6*smoothstep(.012,.0,abs(pd-.11));al*=.8+.3*ns(p*90.);}
+   vec2 tp=vec2(r2.x*-sign(yw)+.0,r2.y+1.33);}else if(m<3.5){float ha=atan(p.x,p.z+.2);float hs=ns(vec3(ha*70.,p.y*5.,S))*.6+ns(vec3(ha*150.,p.y*7.,S))*.4;al=Hr*(.45+1.1*hs)*(.8+.4*ns(p*7.));al*=mix(1.,1.35,smoothstep(.75,.9,hs));sp=.13*(.3+1.4*hs);gl=14.;n=normalize(n+vec3(0,.25,0));}
+  else if(m<4.5){vec3 pe=p;pe.x*=mix(.95,1.07,h1(11.));pe.y*=mix(.97,1.04,h1(12.));vec3 ec=vec3(.17*sign(pe.x),.035,.375),gz=normalize(mix(vec3(0,0,1),normalize(ro-ec),.82)),ev=normalize(pe-ec);float e=length(ev-gz)*.088;vec3 ir=mix(mix(vec3(.16,.085,.04),vec3(.15,.12,.055),step(mix(.95,.5,smoothstep(.1,.3,dot(Sk,vec3(.33)))),h1(9.))),vec3(.12,.19,.235),step(mix(1.,.72,smoothstep(.12,.3,dot(Sk,vec3(.33)))),h1(9.)));vec3 tu=ev-gz*dot(ev,gz);float an=atan(tu.y,tu.x);
+   al=vec3(.5,.465,.44);al=mix(al,vec3(.62,.3,.26),smoothstep(.06,.1,abs(e))*.35+.3*smoothstep(.62,.8,ns(vec3(an*9.,e*60.,S)))*smoothstep(.045,.07,e));float is=.65+.7*ns(vec3(an*11.,e*40.,2.))+.35*smoothstep(.03,.022,e);al=mix(al,ir*is*1.25,smoothstep(.047,.043,e));al*=1.-.75*smoothstep(.007,.0,abs(e-.0435));al=mix(al,vec3(.006),smoothstep(.0205,.018,e));al*=.3+.6*smoothstep(.055,-.02,pe.y-.035);sp=1.5;gl=140.;vec3 H2=normalize(vec3(-.35*sign(yw),.5,.9)-rd);em=vec3(.75,.8,.85)*smoothstep(.986,.992,dot(normalize(ev),H2));}
+  else if(m<5.5){al=vec3(.3,.31,.33)*(.6+.6*fb(p*14.));al=mix(al,vec3(.5),.4*smoothstep(.7,.8,ns(p*vec3(40,8,40))));sp=.75;gl=34.;}else if(m<6.5){al=vec3(.05);em=Ky*1.3;}else if(m<7.5){al=vec3(.04);em=vec3(1.,.62,.2)*1.1*smoothstep(.07,.015,length(vec3(abs(p.x),p.yz)-vec3(.17,.048,.46)));sp=1.2;gl=80.;}
+  else if(m<8.5){al=vec3(.6,.55,.45);sp=.4;}else if(m<9.5){al=vec3(.012,.016,.022);sp=1.6;gl=70.;em=Ky*.14*rm;}else if(m<10.5){al=vec3(.02);em=mix(Ky,vec3(1),.3)*(1.2*smoothstep(.16,.0,abs(p.x-.1*sign(yw)))+.28);}else if(m<11.5){al=vec3(.12,.125,.135);sp=.6;gl=26.;}else{al=mix(Su*1.5,vec3(.3,.31,.32),.45)*(.8+.3*ns(p*30.))*(1.-.75*smoothstep(.012,.0,abs(abs(p.x)-.2))*step(.3,p.y));al=mix(al,vec3(.42,.13,.05),smoothstep(.05,.045,abs(abs(p.x)-.11))*step(.35,p.y)*step(p.z,.1));al=mix(al,vec3(.42,.13,.05),smoothstep(.035,.03,abs(p.y+.0-.28*p.z-.02))*step(.2,abs(p.x))*step(p.z,.12)*step(-.45,p.z));float scr=smoothstep(.74,.8,ns(vec3(p.x*9.+p.y*31.,p.y*7.-p.x*28.,p.z*9.)))*smoothstep(.4,.7,ns(p*4.));al=mix(al,vec3(.5),scr*.5);al*=.72+.45*fb(p*6.);al*=1.-.5*smoothstep(.012,.0,length(vec2(fract(p.y*5.)-.5,(abs(p.x)-.47)*5.))-.06)*step(p.z,.35);n=bump(p,n,30.,.03);sp=.4;gl=30.;}
+  df=max(dot(n,L),0.)*sh;vec3 dw=max((vec3(dot(n,L))+ss)/(1.+ss),0.)*mix(sh,1.,.12*step(.05,ss.x));c=al*(dw*vec3(1.6,1.46,1.28)+ao*vec3(.085,.1,.12)+bk*ao*mix(Ky,vec3(.5,.7,.85),.6)*.8)+sp*pow(max(dot(n,H),0.),gl)*df*.5+rm*bk*mix(Ky,vec3(.6,.8,.95),.6)*.7+em;}
+ c=c/(1.+c*.35);c=pow(max(c,0.),vec3(.4545));c*=.985+.015*sin(gl_FragCoord.y*3.1416/3.);c+=(h3(vec3(gl_FragCoord.xy,S))-.5)*.03;c*=1.-.22*dot(u,u);gl_FragColor=vec4(c,1);}`;
+const FACEPX = matchMedia('(pointer:coarse)').matches ? 480 : 720;
 const SPI = { human: 0, brindle: 1, plink: 2, tock: 3, fern: 4 }, faceC = {}; let glx = null, progs = {};
 function faceGL(f, seed, sz) {
   if (glx === null) { const c = mk(sz, sz); glx = c.getContext('webgl', { preserveDrawingBuffer: true, antialias: false }) || false; if (glx) { const b = glx.createBuffer(); glx.bindBuffer(glx.ARRAY_BUFFER, b); glx.bufferData(glx.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), glx.STATIC_DRAW); } }
   const g = glx; if (!g || g.isContextLost()) return null; const sp = SPI[f];
   if (!progs[sp]) { const sh = (t, s) => { const q = g.createShader(t); g.shaderSource(q, s); g.compileShader(q); if (!g.getShaderParameter(q, g.COMPILE_STATUS)) console.error('face shader: ' + g.getShaderInfoLog(q)); return q; }, p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}')); g.attachShader(p, sh(g.FRAGMENT_SHADER, '#define SP ' + sp + '\n' + FSH)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return null; progs[sp] = p; }
   const p = progs[sp], r = rng(seed * 13 + 7), U = n => g.getUniformLocation(p, n), v3 = (n, h, k = 1) => { const c = rgb(h).map(a => Math.pow(a / 255, 2.2) * k); g.uniform3f(U(n), ...c); }; g.useProgram(p); const a = g.getAttribLocation(p, 'p'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0); g.viewport(0, 0, sz, sz); g.uniform2f(U('R'), sz, sz); g.uniform1f(U('S'), seed % 97);
-  const teen = seed === 40, fem = teen || seed >= 50 && seed < 62, w = r(), male = r() < .5 && !fem, old = r() < .3 && !fem; g.uniform1f(U('Ag'), old ? 1 : 0);
+  const teen = seed === 40, fem = teen || seed >= 50 && seed < 62, w = r(), vet = seed === 41, male = r() < .5 && !fem || vet, old = r() < .3 && !fem || vet; g.uniform1f(U('Ag'), old ? 1 : 0);
   v3('Sk', { human: pickr(['#d3a284', '#b27d5b', '#8a5a3e', '#c08e6c', '#5e3b28', '#9d6b4a'], r), brindle: pickr(['#6f5a4a', '#5a5550', '#7a4f3c'], r), plink: pickr(['#54707a', '#6a5f7e', '#4d7368'], r), tock: '#888888', fern: pickr(['#5f6a44', '#70634a', '#4f6656'], r) }[f]);
-  v3('Hr', f === 'fern' ? pickr(['#3d5a35', '#6a4a2e', '#4a5f4a'], r) : old ? '#8b8a88' : pickr(['#17120f', '#2b1c13', '#4a2f1c', '#111216', '#6a4526'], r)); v3('Su', pickr(['#3a4048', '#4a4338', '#2f3f47', '#46352f', '#3b4034'], r)); v3('Ky', FOLK[f].c); g.uniform4f(U('V'), male ? .6 + w * .5 : w * .25, r() < .5 && !teen ? 3 : male ? 0 : r() < .4 ? 1 : 2, male && r() < .5 ? 1 : 0, r() < .5 ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); return g.canvas;
+  v3('Hr', f === 'fern' ? pickr(['#3d5a35', '#6a4a2e', '#4a5f4a'], r) : old ? '#8b8a88' : pickr(['#17120f', '#2b1c13', '#4a2f1c', '#111216', '#6a4526'], r)); v3('Su', pickr(['#3a4048', '#4a4338', '#2f3f47', '#46352f', '#3b4034'], r)); v3('Ky', FOLK[f].c); g.uniform4f(U('V'), male ? .6 + w * .5 : w * .25, r() < .5 && !teen && !vet ? 3 : male ? 0 : r() < .4 ? 1 : 2, male && (r() < .5 || vet) ? 1 : 0, r() < .5 ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); return g.canvas;
 }
 function portrait(cv, f, seed) {
-  const x = cv.getContext('2d'), w = cv.width, id = f + seed; if (!faceC[id]) { let g = null; try { g = faceGL(f, seed, 280); } catch (e) { } const c = mk(280, 280), y = c.getContext('2d'); if (g) y.drawImage(g, 0, 0); else { const q = y.createRadialGradient(190, 90, 10, 140, 140, 230); q.addColorStop(0, mix(FOLK[f].c, '#0c0f13', .35)); q.addColorStop(1, '#0c0f13'); y.fillStyle = q; y.fillRect(0, 0, 280, 280); y.fillStyle = '#07090c'; y.beginPath(); y.ellipse(140, 120, 58, 76, 0, 0, TAU); y.fill(); y.beginPath(); y.ellipse(140, 286, 128, 92, 0, 0, TAU); y.fill(); } faceC[id] = c; }
+  const x = cv.getContext('2d'), w = cv.width, id = f + seed; if (!faceC[id]) { let g = null; try { g = faceGL(f, seed, FACEPX); } catch (e) { } const c = mk(400, 400), y = c.getContext('2d'); if (g) { const h = mk(560, 560), z = h.getContext('2d'); z.imageSmoothingQuality = y.imageSmoothingQuality = 'high'; z.drawImage(g, 0, 0, 560, 560); y.drawImage(h, 0, 0, 400, 400); } else { y.scale(400 / 280, 400 / 280); const q = y.createRadialGradient(190, 90, 10, 140, 140, 230); q.addColorStop(0, mix(FOLK[f].c, '#0c0f13', .35)); q.addColorStop(1, '#0c0f13'); y.fillStyle = q; y.fillRect(0, 0, 280, 280); y.fillStyle = '#07090c'; y.beginPath(); y.ellipse(140, 120, 58, 76, 0, 0, TAU); y.fill(); y.beginPath(); y.ellipse(140, 286, 128, 92, 0, 0, TAU); y.fill(); } faceC[id] = c; }
   x.imageSmoothingQuality = 'high'; x.drawImage(faceC[id], 0, 0, w, w);
 }
 
@@ -666,7 +779,7 @@ function scene(cv, type, seed, o = {}) {
   const fog = (y, al) => { const q = x.createLinearGradient(0, y - h * .12, 0, y + h * .05); q.addColorStop(0, alpha(mix(b, c, .6), 0)); q.addColorStop(1, alpha(mix(b, c, .6), al)); x.fillStyle = q; x.fillRect(0, y - h * .12, w, h * .17); };
   const pk = type !== 'ocean' && type !== 'meadow', ridge = (y0, amp, f, col, off) => { // lit, textured ground
     const K = 2, rw = Math.ceil(w / K), y1 = Math.floor((y0 - amp) / K), rh = Math.ceil(h / K) - y1, t = mk(rw, rh), tx = t.getContext('2d'), im = tx.createImageData(rw, rh), C1 = rgb(col), C2 = rgb(mix(col, c, .55)), C3 = rgb(mix(col, '#04060a', .72)), hf = (u, v) => { let s = 0, A = .55, F = 1; for (let k = 0; k < 4; k++) { let e = n(u * F + off, v * F + off + k * 3); if (pk) e = 1 - Math.abs(e - .5) * 2; s += e * A; A *= .48; F *= 2.15; } return s; }, sc = f / w * K;
-    for (let i = 0; i < rw; i++) { let v = 0, A = .56, F = f; for (let k = 0; k < 6; k++) { let e = n(i / rw * F + off, off + k * 3); if (pk) e = 1 - Math.abs(e - .5) * 2; v += e * A; A *= .48; F *= 2.1; } const cr = (amp - v * amp) / K, dir = i * K < sunx ? 1 : -1; for (let y = Math.max(0, Math.floor(cr)); y < rh; y++) { const dd = (y - cr), u = i * sc * 2.2 + 7, q = dd * sc * 3.6 + 2, a0 = hf(u, q), sl = clamp((hf(u + .07 * dir, q - .03) - a0) * -9 + .12, -1, 1), o = (y * rw + i) * 4, sn = type === 'ice' && a0 > .5 ? .3 : 0; for (let k = 0; k < 3; k++) im.data[o + k] = lerp(C1[k], sl > 0 ? C2[k] : C3[k], Math.abs(sl) * .8) + sn * 90 * Math.max(0, sl + .2); im.data[o + 3] = 255 * clamp(dd + 1, 0, 1); } }
+    for (let i = 0; i < rw; i++) { let v = 0, A = .56, F = f; for (let k = 0; k < 6; k++) { let e = n(i / rw * F + off, off + k * 3); if (pk) e = 1 - Math.abs(e - .5) * 2; v += e * A; A *= .48; F *= 2.1; } const cr = (amp - v * amp) / K, dir = clamp((sunx - i * K) / (w * .16), -1, 1); for (let y = Math.max(0, Math.floor(cr)); y < rh; y++) { const dd = (y - cr), u = i * sc * 2.2 + 7, q = dd * sc * 3.6 + 2, a0 = hf(u, q), sl = clamp((hf(u + .07 * dir, q - .03) - a0) * -9 + .12, -1, 1), o = (y * rw + i) * 4, sn = type === 'ice' && a0 > .5 ? .3 : 0; for (let k = 0; k < 3; k++) im.data[o + k] = lerp(C1[k], sl > 0 ? C2[k] : C3[k], Math.abs(sl) * .8) + sn * 90 * Math.max(0, sl + .2); im.data[o + 3] = 255 * clamp(dd + 1, 0, 1); } }
     tx.putImageData(im, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, y1 * K, rw * K, rh * K); };
   if (type === 'ocean') { ridge(hz, h * .16, 4, mix(d, b, .7), 3); fog(hz, .6); g = x.createLinearGradient(0, hz, 0, h); g.addColorStop(0, mix(b, c, .45)); g.addColorStop(.3, mix(d, b, .5)); g.addColorStop(1, '#060d12'); x.fillStyle = g; x.fillRect(0, hz, w, h); for (let k = 0; k < 900; k++) { const q = r() * r(), y = hz + q * (h - hz), gl = Math.exp(-Math.pow((r() - .5) * 3, 2)), px = sunx + (r() - .5) * w * (.12 + q * .9) * gl; x.fillStyle = alpha(mix(c, '#ffffff', .3), (1 - q) * .5 * gl); x.fillRect(px, y, 4 + q * 46, .7 + q * 1.8); } }
   else { ridge(hz, h * .46, 3, mix(d, b, .72), 3); fog(hz, .55); ridge(hz + h * .05, h * .3, 4, mix(d, b, .4), 9); fog(hz + h * .04, .4); ridge(hz + h * .15, h * .16, 3, mix(d, b, .12), 15); }
@@ -720,8 +833,8 @@ const Snd = (() => {
 /* ---------- world in play ---------- */
 const cv = document.getElementById('cv'), cx = cv.getContext('2d');
 let VW = 0, VH = 0, DPR = 1, Z = 1, Zb = 1;
-const W = { sx: 0, sy: 0, cx: 0, cy: 0, ship: { x: 0, y: 0, vx: 0, vy: 0, a: 0, w: 0 }, en: [], beams: [], ast: [], shots: [], loot: [], parts: [], npc: [], wing: [], things: [], alert: 0, shake: 0, sh: 40, shT: 0, ab: 0, abOn: 0, fireT: 0, cruise: 0, warp: 0, near: null, hold: 0, t: 0, D: null, texts: [] };
-const IN = { mx: 0, my: 0, fire: false, keys: {}, go: null, mouse: null };
+const W = { sx: 0, sy: 0, cx: 0, cy: 0, ship: { x: 0, y: 0, vx: 0, vy: 0, a: 0, w: 0 }, en: [], beams: [], haz: [], tip: {}, ast: [], shots: [], loot: [], parts: [], npc: [], wing: [], things: [], alert: 0, shake: 0, sh: 40, shT: 0, ab: 0, abOn: 0, fireT: 0, cruise: 0, warp: 0, near: null, hold: 0, t: 0, D: null, texts: [] };
+const IN = { mx: 0, my: 0, fire: false, keys: {}, go: null, dockTarget: null, mouse: null };
 let paused = true, running = false;
 const isTouch = matchMedia('(pointer:coarse)').matches;
 const lowMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -733,54 +846,104 @@ addEventListener('resize', resize);
 
 const starTiles = [0, 1, 2].map(k => { const c = mk(512, 512), x = c.getContext('2d'), r = rng(50 + k); for (let i = 0; i < [90, 45, 18][k]; i++) { const s = [.7, 1.1, 1.8][k] * (.6 + r()), a = r() * 512, b = r() * 512; x.fillStyle = alpha(pickr(['#ffffff', '#ffe0b8', '#bfe3ff'], r), .35 + r() * .6); x.beginPath(); x.arc(a, b, s, 0, TAU); x.fill(); } return c; });
 
-function botStats(t, d) { const m = AGEM[age()], b = { zip: [18, 4, 95], bolt: [30, 6, 70], chunk: [78, 10, 48], nest: [620, 13, 14] }[t]; return { hp: b[0] * (1 + d * .55) * m.hp, dmg: b[1] * (1 + d * .4) * m.dmg, sp: b[2] * (1 + d * .05) }; }
-function addBot(t, x, y, d, tag) { const b = botStats(t, d); W.en.push({ t, x, y, hx: x, hy: y, vx: 0, vy: 0, hp: b.hp, max: b.hp, dmg: b.dmg, sp: b.sp, r: { zip: 15, bolt: 19, chunk: 29, nest: 88 }[t], cd: rnd(1, 3), w: rnd(TAU), tag, d, calm: 0, sum: 5, a: rnd(TAU) }); }
+function botStats(type, danger) {
+  const ageBalance = AGEM[age()];
+  const [hull, damage, speed] = {
+    zip: [44, 5, 105], bolt: [80, 7, 76], chunk: [172, 11, 52], nest: [760, 13, 14]
+  }[type];
+  const hullScale = type === 'nest' && age() === 'little' ? .7 : ageBalance.hp;
+  return {
+    hp: hull * (1 + danger * .48) * hullScale,
+    dmg: damage * (1 + danger * .34) * ageBalance.dmg,
+    sp: speed * (1 + danger * .05)
+  };
+}
+function addBot(t, x, y, d, tag) { const b = botStats(t, d); W.en.push({ t, x, y, hx: x, hy: y, vx: 0, vy: 0, hp: b.hp, max: b.hp, dmg: b.dmg, sp: b.sp, r: { zip: 15, bolt: 19, chunk: 29, nest: 88 }[t], cd: rnd(1.4, 3.4), lock: null, w: rnd(TAU), tag, patrol: tag === 'patrol', d, calm: 0, sum: 5, a: rnd(TAU), side: Math.random() < .5 ? 1 : -1, keep: rnd(-50, 70), plan: rnd(2, 5), mood: 'orbit', sp2: rnd(4, 9) }); }
 function group(x, y, d, n, tag) { for (let k = 0; k < n; k++) addBot(d >= 3 && k % 4 === 3 ? 'chunk' : d >= 2 && k % 3 === 1 ? 'bolt' : 'zip', x + rnd(-130, 130), y + rnd(-130, 130), d, tag); }
 
 function enter(i, first) {
-  const s = G.S[i], D = sysData(i); S.sys = i; W.D = D; W.neb = nebula(i); W.things = []; W.en = []; W.shots = []; W.beams = []; W.loot = []; W.parts = []; W.npc = []; W.texts = []; IN.go = null; W.park = null; W.hold = 0;
+  const s = G.S[i], D = sysData(i); S.sys = i; W.D = D; W.neb = nebula(i); W.things = []; W.en = []; W.shots = []; W.haz = []; W.ion = null; W.jam = 0; W.beams = []; W.loot = []; W.parts = []; W.npc = []; W.texts = []; W.freighter = null; W.patrolTimer = 6; W.distress = false; W.quiet = 0; W.patrolLost = 0; IN.go = IN.dockTarget = null; W.park = null; W.hold = 0;
   D.pl.forEach(p => W.things.push(p.station ? { ...p, mdl: 'station' } : { ...p, art: planetArt(p, 0, 0) }));
   if (D.wreck) W.things.push({ ...D.wreck, mdl: 'wreck' });
   if (D.lan) W.things.push({ ...D.lan, mdl: 'beacon', off: s.lan >= S.lan });
   for (const m of S.miss) { if (m.at !== i || m.got) continue; if (m.k === 'rescue') W.things.push({ kind: 'pod', ...D.pod, r: 20, n: 'Stranded ship', m: m.id }); if (m.k === 'survey') W.things.push({ kind: 'probe', ...D.probe, r: 20, n: 'Survey marker', m: m.id }); if (m.k === 'calm') { const p = D.probe; group(p.x, p.y, Math.max(1, s.d), m.n - m.c, m.id); } }
   W.ast = D.ast.map(a => ({ ...a, hp: a.r * 1.1, a: rnd(TAU), sp: rnd(-.3, .3) }));
   const d = Math.max(0, s.d - (S.done ? 2 : 0)), few = age() === 'little' ? .6 : 1;
-  if (d > 0) { const spots = [D.field, D.wreck, { x: rnd(-1800, 1800), y: rnd(900, 1900) * (Math.random() < .5 ? -1 : 1) }].filter(Boolean); spots.slice(0, 1 + (d > 1) + (d > 3)).forEach(p => group(p.x, p.y, d, Math.max(1, Math.round((1 + d * .8) * few)))); if (D.lan && s.lan >= S.lan) { if (s.lan === 8) addBot('nest', D.lan.x, D.lan.y + 40, 4, 'nest'); group(D.lan.x, D.lan.y, d, Math.round((2 + d * .6) * few)); } }
-  if (s.port) for (let k = 0; k < 3; k++) W.npc.push({ k: pickr(['pip', 'mule', 'skip']), x: rnd(-1500, 1500), y: rnd(-1500, 1500), a: 0, to: pickr(W.things), w: 0 });
+  if (d > 0) { const spots = [D.field, D.wreck, { x: rnd(-1800, 1800), y: rnd(900, 1900) * (Math.random() < .5 ? -1 : 1) }].filter(Boolean); spots.slice(0, 1 + (d > 1) + (d > 3)).forEach(p => group(p.x, p.y, d, Math.max(1, Math.round((1 + d * .8) * few)))); if (D.lan && s.lan >= S.lan) { if (s.lan === 8) { addBot('nest', D.lan.x, D.lan.y + 40, 4, 'nest'); const b = W.en[W.en.length - 1]; b.hp = Math.max(1, b.max * S.nest); } group(D.lan.x, D.lan.y, d, Math.round((2 + d * .6) * few)); } }
+  if (s.port) {
+    const port = W.things.find(t => t.kind === 'port');
+    for (let k = 0; k < 3; k++) {
+      const heading = Math.atan2(port.y, port.x) + (k - 1) * 1.22;
+      W.npc.push({
+        k: k < 2 ? 'mule' : 'skip', freighter: k < 2, haul: k < 2 ? pickHaul(s) : null, to: port, w: 0,
+        x: port.x + Math.cos(heading) * (400 + k * 190),
+        y: port.y + Math.sin(heading) * (400 + k * 190),
+        a: heading + Math.PI
+      });
+    }
+  }
   const t0 = W.things[0], a = Math.atan2(t0.y, t0.x) + 1.1, ro = t0.art ? t0.r * 2.5 : 300; W.ship.x = t0.x + Math.cos(a) * ro; W.ship.y = t0.y + Math.sin(a) * ro; W.ship.vx = W.ship.vy = W.ship.w = 0; W.ship.a = a + Math.PI; W.park = null; W.lx = W.ly = 0; W.sh = C.sh;
-  setWings(); if (!S.vis[i]) { S.vis[i] = 1; const n = discovered(); if (n > 1) { addXP('explorer', 10 + s.h); reward({ cr: Math.round((25 + s.h * 12) * C.find) }, 'New system: ' + s.n); } if (n % 10 === 0) { A.addCoins(10, GAME); toast(n + ' systems discovered! +10 Courage Coins', 'coin'); } } checkSteps(); hud(true);
+  seedRim(); setWings(); if (!S.vis[i]) { S.vis[i] = 1; const n = discovered(); A.recordResult?.(GAME, n, s.n); if (n > 1) { addXP('explorer', 10 + s.h); reward({ cr: Math.round((25 + s.h * 12) * C.find) }, 'New system: ' + s.n); } if (n % 10 === 0) { A.addCoins(10, GAME); toast(n + ' systems discovered! +10 Courage Coins', 'coin'); } } checkSteps(); hud(true);
 }
 function setWings() { W.wing = S.ships.map((k, i) => ({ k, i })).filter(o => o.i !== S.flag).map((o, j) => ({ k: o.k, x: W.ship.x - 60, y: W.ship.y + (j % 2 ? 60 : -60) * (1 + (j >> 1)), vx: 0, vy: 0, a: 0, cd: rnd(1), j })); }
 
 /* ---------- jumping ---------- */
+// a patrol in range holds your jump drive, and so does a fresh distress call
+const jammed = () => W.jam > 0 || W.en.some(e => e.patrol && !(e.calm > 0) && hyp(e.x - W.ship.x, e.y - W.ship.y) < (age() === 'little' ? 420 : 950));
 function jump(to, free) {
-  if (W.warp > 0) return; if (!free) { if (S.fuel < 1) { toast('Out of fuel. Fly close to the star to scoop some.', 'fuel'); return; } S.fuel -= 1; }
-  S.stat.jump++; W.warp = lowMotion ? .5 : 1.5; W.to = to; W.warpMax = W.warp; W.mid = false; Snd.sfx('jump'); IN.go = null; hud(true);
+  if (W.warp > 0) return;
+  if (jammed()) { toast('Jump drive jammed by the patrol. Get clear of them first.', 'radio'); return; }
+  if (!free) { if (S.fuel < 1) { toast('Out of fuel. Fly close to the star to scoop some.', 'fuel'); return; } S.fuel -= 1; }
+  S.stat.jump++; W.warp = lowMotion ? .5 : 1.5; W.to = to; W.warpMax = W.warp; W.mid = false; Snd.sfx('jump'); IN.go = IN.dockTarget = null; hud(true);
 }
 function arrive() {
   enter(W.to); if (S.course) { if (S.course[0] === S.sys) S.course.shift(); else S.course = null; if (S.course && !S.course.length) S.course = null; }
   save(); banner(G.S[S.sys].n, G.S[S.sys].port ? ECO[G.S[S.sys].eco].n : 'Wild space'); hud(true);
-  if (S.stat.jump > 3 && Math.random() < .22) setTimeout(() => { if (!paused && !W.en.some(e => !e.calm && hyp(e.x - W.ship.x, e.y - W.ship.y) < 900)) openEnc(pickEnc('hail')); }, 2600);
+  if (S.stat.jump > 5 && Math.random() < .1) { // knocked out of the jump early, a long way from anything
+    const a = rnd(TAU); W.ship.x = Math.cos(a) * 2850; W.ship.y = Math.sin(a) * 2850; W.ship.a = a + Math.PI; setWings();
+    addSignal(Math.random() < .25 ? 'cache' : 'deep', findSpot(true)); toast('Something pulled you out of the jump early. You\'re on the rim.', 'radio');
+  } else if (S.stat.jump > 3 && Math.random() < .22) setTimeout(() => { if (!paused && !W.en.some(e => !e.calm && hyp(e.x - W.ship.x, e.y - W.ship.y) < 900)) openEnc(pickEnc('hail')); }, 2600);
 }
 
 /* ---------- rewards ---------- */
 function addXP(path, n) { const r0 = rank(); S.xp += S.path === path ? n * 1.6 : n * .8; S.pxp[path] = (S.pxp[path] || 0) + n; if (rank() > r0) { calc(); toast('Rank ' + rank() + ' ' + PATHS[S.path].n + '! ' + PATHS[S.path].perk(rank()), 'star'); Snd.sfx('big'); } }
-function reward(r, why) { const out = []; if (r.cr) { S.cr = Math.max(0, S.cr + r.cr); out.push((r.cr > 0 ? '+' : '-') + fmt(Math.abs(r.cr)) + ' credits'); } if (r.fuel) { S.fuel = clamp(S.fuel + r.fuel, 0, C.fuel); out.push((r.fuel > 0 ? '+' : '') + r.fuel + ' fuel'); } if (r.hull) { S.hull = clamp(S.hull + r.hull, 5, C.hull); out.push((r.hull > 0 ? '+' : '') + r.hull + ' hull'); } if (r.good) { const n = give(r.good[0], r.good[1]); if (n || r.good[1] < 0) out.push((n > 0 ? '+' : '') + n + ' ' + GOODS[r.good[0]].n); else out.push('Hold full: no room for ' + GOODS[r.good[0]].n); } if (r.rep) { S.rep[r.rep] = Math.min(100, (S.rep[r.rep] || 0) + 6); out.push(FOLK[r.rep].n + ': standing up'); addXP('diplomat', 6); } if (r.xp) addXP('explorer', r.xp); if (why) toast(why + (out.length ? ': ' + out.join(', ') : ''), 'star'); hud(true); return out; }
+function reward(r, why) { const out = []; if (r.cr) { S.cr = Math.max(0, S.cr + r.cr); out.push((r.cr > 0 ? '+' : '-') + fmt(Math.abs(r.cr)) + ' credits'); } if (r.fuel) { S.fuel = clamp(S.fuel + r.fuel, 0, C.fuel); out.push((r.fuel > 0 ? '+' : '') + r.fuel + ' fuel'); } if (r.hull) { S.hull = clamp(S.hull + r.hull, 5, C.hull); out.push((r.hull > 0 ? '+' : '') + r.hull + ' hull'); } if (r.good) { const n = give(r.good[0], r.good[1]); if (n || r.good[1] < 0) out.push((n > 0 ? '+' : '') + n + ' ' + GOODS[r.good[0]].n); else out.push('Hold full: no room for ' + GOODS[r.good[0]].n); } if (r.rep) { S.rep[r.rep] = Math.min(100, (S.rep[r.rep] || 0) + 6); out.push(FOLK[r.rep].n + ': standing up'); addXP('diplomat', 6); } if (r.chart) { const n = chartNearby(r.chart); if (n) out.push(n + ' systems charted'); } if (r.xp) addXP('explorer', r.xp); if (why) toast(why + (out.length ? ': ' + out.join(', ') : ''), 'star'); hud(true); return out; }
 
 /* ---------- update ---------- */
 const spark = (x, y, c, n, v = 120, l = .6) => { if (W.parts.length < 260) for (let k = 0; k < n; k++) { const a = rnd(TAU), s = rnd(v); W.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: rnd(l * .5, l), m: l, c, r: rnd(2, 6) }); } };
 const drop = (x, y, g, n) => { for (let k = 0; k < n; k++) W.loot.push({ x, y, vx: rnd(-70, 70), vy: rnd(-70, 70), g, l: 40 }); };
 const say = (x, y, t, c = '#ffe27a') => W.texts.push({ x, y, t, c, l: 1.3 });
-function hurt(n) { if (W.abOn > 0 && S.path === 'defender') return; n *= S.focus === 1 ? .78 : 1; W.shT = 3; if (W.sh > 0) { const a = Math.min(W.sh, n); W.sh -= a; n -= a; W.hitSh = .25; } if (n > 0) { S.hull -= n; W.shake = Math.min(8, W.shake + 3); Snd.sfx('ouch'); } if (S.hull <= 0) tug(); }
+function hurt(n) { if (W.abOn > 0 && S.path === 'defender') return; n *= S.focus === 1 ? .78 : 1; W.shT = 3; if (W.sh > 0) { const a = Math.min(W.sh, n); W.sh -= a; n -= a; W.hitSh = .25; } if (n > 0) { S.hull -= n; W.shake = Math.min(8, W.shake + 3); Snd.sfx('ouch'); } if (S.hull <= 0) { tug(); return true; } return false; }
 function tug() { // never a game over: a friendly tug tows you home
+  const lost = S.sortie.salvage, hadPerks = S.sortie.perks.length > 0;
+  const caught = S.piracy.heat > 0 && (protectedPort(G.S[S.sys]) || W.en.some(e => e.patrol)), seized = S.piracy.cargo;
+  const bounty = caught ? Math.min(bountyFine(), Math.round(S.cr * .35)) : 0;
+  S.piracy.cargo = S.piracy.value = 0; W.jam = 0;
+  if (caught) { S.piracy.heat = 0; S.cr -= bounty; }
+  S.sortie = freshSortie();
   const port = Object.keys(S.vis).map(Number).filter(i => G.S[i].port).sort((a, b) => bfsD(S.sys)[a] - bfsD(S.sys)[b])[0] ?? G.home, fee = Math.min(400, Math.round(S.cr * .05)); S.cr -= fee; S.hull = C.hull * .6; S.fuel = Math.max(S.fuel, 3); S.course = null; calc(); enter(port); save();
-  modal(`<h2>Recovered</h2><p>Your hull gave out. A rescue tug answered the distress call and brought you in to <b>${esc(G.S[port].n)}</b>. Everyone\'s alive and the cargo is intact.</p><p>${fee ? 'Tug fee: ' + fmt(fee) + ' credits. ' : ''}Good captains call for help. Consider better shields, or route power to Shields before the next fight.</p><button class="go" data-a="close">Return to the bridge</button>`);
+  modal(`<h2>Recovered</h2><p>Your hull gave out. A rescue tug answered the distress call and brought you in to <b>${esc(G.S[port].n)}</b>. Everyone\'s alive and ${seized ? 'your own' : 'the'} cargo is intact.</p><p>${fee ? 'Tug fee: ' + fmt(fee) + ' credits. ' : ''}${lost ? 'You lost ' + fmt(lost) + ' unbanked salvage credits. ' : ''}${hadPerks ? 'Temporary upgrades were cleared. ' : ''}${seized ? 'You lost all ' + seized + ' crates of raided cargo. ' : ''}${caught ? 'The patrol collected a bounty of ' + fmt(bounty) + ' credits and closed your record. ' : ''}Your permanent upgrades are still aboard. Route power to Shields before the next fight.</p><button class="go" data-a="close">Return to the bridge</button>`);
 }
 let bfsC = {}; function bfsD(i) { return bfsC[i] || (bfsC[i] = bfs(G.S, i)); }
 function resetBot(e) {
+  if (e.patrol) {
+    e.gone = 1;
+    spark(e.x, e.y, '#89cfff', 18, 120, .6);
+    say(e.x, e.y, 'Patrol disabled', '#a8dafa');
+    Snd.sfx('down');
+    return;
+  }
+  const sortie = S.sortie;
+  const previous = sortie.disabled;
+  sortie.disabled++;
+  const bonus = (7 + e.d * 4) * (e.t === 'nest' ? 8 : e.t === 'chunk' ? 2 : 1);
+  sortie.salvage += Math.round(bonus * (1 + Math.min(10, previous) * .05) * (hasSortiePerk('scanner') ? 1.5 : 1));
+  if (hasSortiePerk('recycler')) W.sh = Math.min(C.sh, W.sh + C.sh * .1);
+  if (SORTIE_TIERS.includes(sortie.disabled)) toast('Sortie upgrade ready', 'wrench');
+  if (e.raider) { drop(e.x, e.y, pickr(['tech', 'metal', 'meds']), 2); S.cr += 90 + e.d * 40; }
   e.gone = 1; S.stat.reset++; spark(e.x, e.y, '#ffb27a', e.t === 'nest' ? 70 : 16, 260, .7); spark(e.x, e.y, '#bfe4ff', e.t === 'nest' ? 40 : 8, 120, 1.1); Snd.sfx('down'); say(e.x, e.y - e.r, 'Offline', '#a9d4de');
   W.npc.push({ bot: e.t, x: e.x, y: e.y, a: e.a, w: rnd(-1.4, 1.4), vx: e.vx * .6 + rnd(-25, 25), vy: e.vy * .6 + rnd(-25, 25), l: 9 }); const cr = Math.round((8 + e.d * 9) * (e.t === 'chunk' ? 2.4 : e.t === 'bolt' ? 1.5 : e.t === 'nest' ? 40 : 1) * AGEM[age()].pay); S.cr += cr; say(e.x, e.y + 12, '+' + cr); addXP('defender', 2 + e.d); if (Math.random() < .35) drop(e.x, e.y, 'metal', 1);
-  if (typeof e.tag === 'number') { const m = S.miss.find(m => m.id === e.tag); if (m) { m.c++; if (m.c >= m.n) finishJob(m); } } hud(true);
+  if (typeof e.tag === 'number') { const m = S.miss.find(m => m.id === e.tag); if (m) { m.c++; if (m.c >= m.n) finishJob(m); } } save(); hud(true);
 }
 function aimAt() { let b = IN.go && IN.go.max !== undefined && hyp(IN.go.x - W.ship.x, IN.go.y - W.ship.y) < 640 ? IN.go : null, bd = 600; if (b) return b; for (const e of W.en) { if (e.calm) continue; const d = hyp(e.x - W.ship.x, e.y - W.ship.y) - e.r; if (d < bd) { bd = d; b = e; } } return b; }
 function pulse(x, y, a, mine, dmg, t, iv = 0) { if (mine) { const sp = 760 + Math.max(0, W.ship.vx * Math.cos(a) + W.ship.vy * Math.sin(a)); W.shots.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, sp, l: .8, mine, dmg, t }); return; } W.shots.push({ x, y, vx: Math.cos(a) * (mine ? 640 : 230), vy: Math.sin(a) * (mine ? 640 : 230), l: mine ? .85 : 3, mine, dmg, t }); }
@@ -795,15 +958,195 @@ function ability() {
 function crack(a) { spark(a.x, a.y, a.rare ? '#c9a7ff' : '#d08a5b', 10, 140); Snd.sfx('pop'); drop(a.x, a.y, 'ore', 1 + Math.round(a.r / 22)); if (a.rare || Math.random() < (has('miner') ? .12 : .04)) drop(a.x, a.y, 'crystal', 1 + (a.rare && has('miner') ? 1 : 0)); a.gone = 1; addXP('engineer', 1.5); }
 const SHIPR = () => C.f.s;
 
+/* ---------- events out in the black ----------
+   Distance flown builds toward the next event, so they turn up mid-trip, at no fixed spot. The rim counts double and
+   has its own, better list. Unknown signals are a gamble: a find, a person, a way out, or bait. */
+const EVENTS = { // [weight in the middle of a system, weight at the rim, allowed?]
+  drift:  [4, 0], deep: [0, 5], cache: [1.2, 2], rift: [.4, 2.4], stray: [.5, 2], ion: [1.5, 1.5], meteor: [1.5, 1],
+  buyer:  [.6, 1], raiders: [1.5, .6, d => d > 0 && S.cr >= 300], ambush: [.8, 1.2, d => d > 0 && !S.done]
+};
+const RIM = 2300;
+const danger = () => Math.max(0, G.S[S.sys].d - (S.done ? 2 : 0));
+const nextRoam = () => rnd(11000, 32000); // roughly a minute of flying, give or take a lot
+let pendingRaid = 0;
+function openSpot(x, y) { const r = hyp(x, y); if (r > 3250) { x *= 3250 / r; y *= 3250 / r; } return r > 560 && W.things.every(t => hyp(t.x - x, t.y - y) > t.r + 220) ? { x, y } : null; }
+function findSpot(rim) {
+  const s = W.ship, at = Math.atan2(s.y, s.x), go = hyp(s.vx, s.vy) > 30 ? Math.atan2(s.vy, s.vx) : rnd(TAU);
+  for (let k = 0; k < 30; k++) {
+    let q; if (rim) { const a = at + rnd(.22, .42) * (Math.random() < .5 ? 1 : -1), r = rnd(2600, 3250); q = openSpot(Math.cos(a) * r, Math.sin(a) * r); }
+    else { const a = go + rnd(-1.3, 1.3), r = rnd(600, 1000); q = openSpot(s.x + Math.cos(a) * r, s.y + Math.sin(a) * r); }
+    if (q) return q;
+  }
+  return null;
+}
+function addSignal(ev, p, o = {}) { if (!p) return null; const t = { kind: 'signal', ev, x: p.x, y: p.y, r: 40, n: 'Unknown signal', life: 80, ...o }; W.things.push(t); return t; }
+function dropSignal(t) { t.gone = 1; W.things = W.things.filter(o => o !== t); if (IN.go === t) IN.go = null; if (W.park === t) W.park = null; if (W.near === t) W.near = null; }
+function rollEvent(rim) {
+  const d = danger(), list = Object.keys(EVENTS).filter(k => k !== W.lastEv && (!EVENTS[k][2] || EVENTS[k][2](d)));
+  const weight = k => EVENTS[k][rim ? 1 : 0] + (k === 'buyer' && S.piracy.cargo ? 2.5 : 0);
+  let q = Math.random() * list.reduce((a, k) => a + weight(k), 0), ev = list[0]; for (const k of list) { q -= weight(k); ev = k; if (q <= 0) break; }
+  return startEvent(ev, rim);
+}
+function startEvent(ev, rim) {
+  W.lastEv = ev; const s = W.ship, d = Math.max(1, danger()), kid = age() === 'little';
+  if (ev === 'ion') {
+    const p = findSpot(false); if (!p) return; W.ion = { ...p, r: 420, life: 45 }; toast('Ion cloud ahead. It fills fuel tanks and eats shields.', 'bolt'); Snd.sfx('ui');
+  } else if (ev === 'meteor') {
+    const a = rnd(TAU), own = { meteor: 1 }, n = kid ? 3 : 6, T = AGEM[age()];
+    for (let k = 0; k < n; k++) { const off = (k - (n - 1) / 2) * 190 + rnd(-40, 40), cx0 = s.x + s.vx * .8 - Math.sin(a) * off, cy0 = s.y + s.vy * .8 + Math.cos(a) * off, t = T.spWarn + .6 + k * .35; W.haz.push({ own, k: 'lane', x: cx0 - Math.cos(a) * 900, y: cy0 - Math.sin(a) * 900, a, len: 1800, w: 64, left: t, total: t, dmg: 12 * T.dmg }); }
+    const p = findSpot(false); if (p) for (let k = 0; k < 5; k++) W.ast.push({ x: p.x + rnd(-150, 150), y: p.y + rnd(-150, 150), r: rnd(20, 38), v: Math.floor(rnd(5)), rare: k < 2, hp: 34, a: rnd(TAU), sp: rnd(-.3, .3) });
+    toast('Meteor front crossing. Stay between the marked lanes. It left fresh rock behind.', 'bolt'); Snd.sfx('ui');
+  } else if (ev === 'ambush') {
+    const a = Math.atan2(s.vy, s.vx) + Math.PI + rnd(-.9, .9); group(s.x + Math.cos(a) * 640, s.y + Math.sin(a) * 640, d, kid ? 1 : Math.min(4, 1 + Math.ceil(d / 2))); toast('Drones waking up behind you', 'bolt'); Snd.sfx('zap');
+  } else if (ev === 'raiders') {
+    pendingRaid = Math.max(60, Math.round(S.cr * .15 / 10) * 10); pendingRaid = Math.min(pendingRaid, 1500);
+    modal(`<h2>Raiders on your tail</h2><p>Two hulls with no transponders slide in behind you. "Nice ship. Shame about the neighborhood. ${fmt(pendingRaid)} credits and we never met."</p><button class="go" data-a="raid" data-v="pay">Pay ${fmt(pendingRaid)} credits</button><button data-a="raid" data-v="bluff">Claim a patrol is right behind you</button><button data-a="raid" data-v="fight">Power up the guns</button>`);
+    panel.tabIndex = -1; panel.focus(); // it interrupts, so a held Space or Enter must not pick an answer
+  } else if (ev === 'stray') {
+    const p = findSpot(rim); if (!p) return; const to = pickr(W.things.filter(t => t.kind !== 'signal')); if (!to) return;
+    W.npc.push({ k: 'mule', freighter: true, haul: Math.random() < .6 ? 'bonded' : 'parts', stray: 1, to, w: 0, x: p.x, y: p.y, a: rnd(TAU) }); toast('Contact: a lone freighter, far off the lanes', 'radio'); Snd.sfx('ui');
+  } else if (addSignal(ev, findSpot(rim))) { toast(rim ? 'Unknown signal out on the rim' : 'Unknown signal nearby. It won\'t last long', 'radio'); Snd.sfx('ui'); }
+}
+function updateEvents(dt, speed, R0, foe) {
+  const s = W.ship;
+  for (const t of W.things) if (t.kind === 'signal') {
+    if (t.dim) { if (hyp(t.x - s.x, t.y - s.y) < 1000 + S.up.scan * 180) { t.dim = false; t.life = 90; toast('Faint signal. Something is out here', 'radio'); Snd.sfx('ui'); } continue; }
+    t.life -= dt; if (t.life <= 0 && W.near !== t) { dropSignal(t); toast('The signal faded', 'radio'); }
+  }
+  if (W.ion) { const z = W.ion; z.life -= dt; if (hyp(s.x - z.x, s.y - z.y) < z.r) { S.fuel = Math.min(C.fuel, S.fuel + dt * .3); W.sh = Math.max(0, W.sh - C.sh * .12 * dt); W.shT = Math.max(W.shT, .5); if (!z.said) { z.said = 1; say(s.x, s.y - 40, 'Fuel up, shields down', '#bfa8ff'); } } if (z.life <= 0) W.ion = null; }
+  // the first trips stay quiet so new pilots can learn to fly
+  if (S.stat.jump < 2 || foe || S.piracy.heat && W.en.some(e => e.patrol) || W.things.some(t => t.kind === 'signal' && !t.dim)) return;
+  const rim = R0 > RIM; W.roam = (W.roam || 0) + speed * dt * (rim ? 2 : 1);
+  if (IN.dockTarget || W.roam < (W.roamNext = W.roamNext || nextRoam())) return;
+  W.roam = 0; W.roamNext = nextRoam(); rollEvent(rim);
+}
+function seedRim() { // something may be waiting, unmarked, near the edge of any system
+  if (S.stat.jump < 2 || Math.random() > .5) return; const a = rnd(TAU), r = rnd(2500, 3250);
+  addSignal(pickr(['deep', 'deep', 'cache', 'rift', 'drift', 'buyer']), openSpot(Math.cos(a) * r, Math.sin(a) * r), { dim: true });
+}
+function openSignal(t) {
+  dropSignal(t); const d = danger(), kid = age() === 'little', s = W.ship; addXP('explorer', 6);
+  if (d > 0 && ['drift', 'deep', 'cache'].includes(t.ev) && Math.random() < (kid ? .06 : .1 + d * .035)) {
+    group(t.x, t.y, d, kid ? 1 : Math.min(4, 2 + Math.floor(d / 2))); drop(t.x, t.y, 'tech', 2); toast('It was bait. Drones!', 'bolt'); Snd.sfx('zap'); return;
+  }
+  if (t.ev === 'cache') {
+    const rim = hyp(t.x, t.y) > RIM, g = pickr(rim ? ['crystal', 'relic', 'tech', 'meds'] : ['metal', 'tech', 'meds', 'food']), n = Math.round(rnd(3, 5)); drop(t.x, t.y, g, n); reward({ cr: Math.round(rnd(80, 180) * C.find * (1 + G.S[S.sys].h * .06)) }, 'Drifting cargo'); Snd.sfx('big'); return;
+  }
+  if (t.ev === 'rift') {
+    const D = bfsD(S.sys), top = Math.max(1, ...Object.keys(S.vis).map(i => G.S[i].d)), l = G.S.filter(o => D[o.i] >= 3 && D[o.i] <= 8 && o.d <= top + 1 && o.lan !== 8), fresh = l.filter(o => !S.vis[o.i]), to = pickr(fresh.length ? fresh : l);
+    if (!to) return reward({ fuel: 2 }, 'The rift collapsed'); W.rift = to.i;
+    return modal(`<h2>A tear in the dark</h2><p>Space folds in on itself here, and starlight that doesn't belong to this system leaks through. You can't see where it comes out. It is holding, for now.</p><button class="go" data-a="rift">Fly through</button><button data-a="close">Back away</button>`);
+  }
+  if (t.ev === 'buyer') return openBuyer();
+  openEnc(pickEnc(t.ev));
+}
+const buyerPay = () => Math.round(raidedWorth() * .8);
+function openBuyer() {
+  const n = S.piracy.cargo, chart = 120 + G.S[S.sys].h * 20;
+  modal(`<h2>No name given</h2><p>A ship with its lights off matches your speed. "${n ? 'I hear you came into some cargo. I pay less than the colonies. I also don\'t ask, and I\'m right here.' : 'Nothing to sell? Then maybe you\'re buying. I know this space better than the maps do.'}"</p>${n ? `<button class="go" data-a="buyerSell">Sell ${n} raided cargo · ${fmt(buyerPay())} credits</button>` : ''}<button data-a="buyerChart" ${S.cr < chart ? 'disabled' : ''} data-v="${chart}">Buy charts of 4 systems · ${fmt(chart)} credits</button><button data-a="close">Move on</button>`);
+}
+function chartNearby(n) { const c = G.S[S.sys], l = G.S.filter(o => !known(o.i)).sort((a, b) => hyp(a.x - c.x, a.y - c.y) - hyp(b.x - c.x, b.y - c.y)).slice(0, n); l.forEach(o => S.chart[o.i] = 1); return l.length; }
+function answerRaid(v) {
+  const n = pendingRaid, s = W.ship; pendingRaid = 0; hide(); if (!n) return;
+  if (v === 'pay') { S.cr = Math.max(0, S.cr - n); toast('They peel off. ' + fmt(n) + ' credits lighter', 'coin'); }
+  else if (v === 'bluff' && Math.random() < .5) { addXP('diplomat', 12); toast('They scatter. Nobody checks a good bluff', 'star'); }
+  else { const a = Math.atan2(s.vy, s.vx) + Math.PI, d = Math.max(1, danger()); for (const k of age() === 'little' ? [0] : [-1, 1]) { addBot('bolt', s.x + Math.cos(a + k * .35) * 520, s.y + Math.sin(a + k * .35) * 520, d); W.en[W.en.length - 1].raider = 1; } toast(v === 'bluff' ? 'They don\'t buy it' : 'Raiders attacking. They carry what they stole', 'bolt'); }
+  save(); hud(true);
+}
+function drawEvents() {
+  const z = W.ion; if (!z) return; const f = Math.min(1, z.life / 4); cx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 7; k++) { const a = k * .9 + W.t * .05, r = z.r * (k ? .55 : 0), w = z.r * 1.15; cx.globalAlpha = f * .2; cx.drawImage(glow(k % 2 ? '#8f6bff' : '#5a8cff'), z.x + Math.cos(a) * r - w, z.y + Math.sin(a) * r - w, w * 2, w * 2); }
+  cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = f * .6; cx.strokeStyle = '#bfa8ff'; cx.lineWidth = 1.5 / Z; cx.setLineDash([8 / Z, 8 / Z]); cx.beginPath(); cx.arc(z.x, z.y, z.r, 0, TAU); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+}
+
+/* ---------- drone specials ----------
+   Slow, marked attacks that are about where you steer, not how fast you react. Each drone type has its own:
+   zip scatters mines, bolt charges a lance down a fixed line, chunk shells the space ahead of you,
+   and the nest fires a star of lances with open lanes between them. Disabling or calming a drone cancels its attack. */
+const SPECIAL_TIP = {
+  mine: 'Pulse mines. They fade in a few seconds, so steer around them.',
+  lane: 'Lance charging. The line won\'t move, so get off it.',
+  blast: 'Shells incoming ahead of you. Turn or slow down.',
+  star: 'The Tangle is charging. Sit between the lines.'
+};
+function specialTip(k) { if (W.tip[k]) return; W.tip[k] = 1; toast(SPECIAL_TIP[k], 'bolt'); }
+function special(e) { // returns false when this is a bad moment for it
+  const T = AGEM[age()], s = W.ship, dx = s.x - e.x, dy = s.y - e.y, a = Math.atan2(dy, dx), v = hyp(s.vx, s.vy), kid = age() === 'little';
+  if (new Set(W.haz.map(h => h.own)).size >= T.spMax) return false;
+  const add = o => W.haz.push({ own: e, left: o.total, dmg: e.dmg * 1.5, ...o });
+  if (e.t === 'zip') {
+    // mines drop in a loose arc between the drone and the ship, never on top of it
+    const n = kid ? 2 : 3, dir = v > 30 ? Math.atan2(s.vy, s.vx) : a + Math.PI;
+    for (let k = 0; k < n; k++) { const q = dir + (k - (n - 1) / 2) * .7 + rnd(-.15, .15), r = rnd(190, 250); add({ k: 'mine', x: s.x + Math.cos(q) * r, y: s.y + Math.sin(q) * r, r: 46, total: 8 + k * .4, arm: 1.6, dmg: e.dmg * 1.3 }); }
+    specialTip('mine');
+  } else if (e.t === 'bolt') {
+    add({ k: 'lane', x: e.x, y: e.y, a, len: 1100, w: 46, total: T.spWarn }); specialTip('lane');
+  } else if (e.t === 'chunk') {
+    const n = kid ? 2 : 4, dir = v > 30 ? Math.atan2(s.vy, s.vx) : s.a, step = clamp(v * .6, 85, 170);
+    for (let k = 0; k < n; k++) add({ k: 'blast', x: s.x + Math.cos(dir) * step * k + (k ? rnd(-30, 30) : 0), y: s.y + Math.sin(dir) * step * k + (k ? rnd(-30, 30) : 0), r: 58, total: T.spWarn * .95 + k * .3 });
+    specialTip('blast');
+  } else {
+    const n = kid ? 4 : 6, off = a + (Math.random() < .5 ? 0 : Math.PI / n);
+    for (let k = 0; k < n; k++) add({ k: 'lane', x: e.x, y: e.y, a: off + k * TAU / n, len: 1000, w: 60, total: T.spWarn * 1.15 }); specialTip('star');
+  }
+  Snd.sfx('ui'); return true;
+}
+function updateSpecials(dt) { // true when the ship was towed home
+  const s = W.ship, R = SHIPR(); let dmg = 0, clear = false;
+  for (const h of W.haz) {
+    if (h.k !== 'mine' && (h.own.gone || h.own.calm > 0)) { h.left = 0; continue; }
+    h.left -= dt;
+    if (h.k === 'mine') {
+      h.arm -= dt;
+      if (h.arm <= 0 && h.left > 0 && hyp(s.x - h.x, s.y - h.y) < h.r + R) { h.left = 0; dmg = Math.max(dmg, h.dmg); spark(h.x, h.y, '#ffb08a', 16, 190, .5); Snd.sfx('zap'); }
+      continue;
+    }
+    if (h.left > 0) continue;
+    let hit;
+    if (h.k === 'lane') {
+      const c = Math.cos(h.a), q = Math.sin(h.a), dx = s.x - h.x, dy = s.y - h.y, u = dx * c + dy * q;
+      hit = u > 0 && u < h.len && Math.abs(dy * c - dx * q) < h.w / 2 + R * .6;
+      W.beams.push({ x0: h.x, y0: h.y, x1: h.x + c * h.len, y1: h.y + q * h.len, l: .35, c: '#ff6a44' });
+    } else { hit = hyp(s.x - h.x, s.y - h.y) < h.r + R * .6; spark(h.x, h.y, '#ffb08a', 14, 200, .5); }
+    Snd.sfx('zap'); if (hit) dmg = Math.max(dmg, h.dmg); else clear = true;
+  }
+  W.haz = W.haz.filter(h => h.left > 0);
+  if (dmg) return hurt(dmg);
+  if (clear) say(s.x + 30, s.y - 30, 'Evaded', '#9fb3bd');
+  return false;
+}
+function replan(e, d) { // drones change their minds: new range, new direction, or a short retreat when badly hurt
+  e.plan = rnd(2.5, 6); e.side = Math.random() < .55 ? -e.side : e.side; e.keep = rnd(-70, 110);
+  const r = Math.random(); e.mood = e.t === 'nest' ? 'orbit' : e.hp < e.max * .35 && r < .6 ? 'retreat' : r < .25 ? 'press' : 'orbit';
+  if (e.mood !== 'orbit') e.plan = rnd(1.8, 3);
+}
+function drawSpecials() {
+  const q = 1 / Z;
+  for (const h of W.haz) {
+    const p = 1 - h.left / h.total;
+    if (h.k === 'lane') {
+      cx.save(); cx.translate(h.x, h.y); cx.rotate(h.a); cx.fillStyle = alpha('#ff7a4a', .1 + p * .16); cx.fillRect(0, -h.w / 2, h.len, h.w); cx.fillStyle = alpha('#ff9b72', .3); cx.fillRect(0, -h.w / 2 * p, h.len, h.w * p);
+      cx.strokeStyle = alpha('#ff9b72', .85); cx.lineWidth = 1.4 * q; cx.setLineDash([10 * q, 7 * q]); cx.beginPath(); cx.moveTo(0, -h.w / 2); cx.lineTo(h.len, -h.w / 2); cx.moveTo(0, h.w / 2); cx.lineTo(h.len, h.w / 2); cx.stroke(); cx.setLineDash([]); cx.restore();
+    } else if (h.k === 'blast') {
+      cx.fillStyle = alpha('#ff7a4a', .12); cx.beginPath(); cx.arc(h.x, h.y, h.r, 0, TAU); cx.fill(); cx.fillStyle = alpha('#ff9b72', .28); cx.beginPath(); cx.arc(h.x, h.y, h.r * p, 0, TAU); cx.fill();
+      cx.strokeStyle = alpha('#ff9b72', .9); cx.lineWidth = 1.6 * q; cx.beginPath(); cx.arc(h.x, h.y, h.r, 0, TAU); cx.stroke();
+    } else {
+      const on = h.arm <= 0, f = Math.min(1, h.left); cx.globalAlpha = f * (on ? 1 : .45); cx.strokeStyle = '#ff9b72'; cx.lineWidth = 1.5 * q; cx.setLineDash([5 * q, 5 * q]); cx.beginPath(); cx.arc(h.x, h.y, h.r, 0, TAU); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle = '#4a4f57'; cx.strokeStyle = '#b5bcc4'; cx.beginPath(); for (let k = 0; k < 6; k++) cx.lineTo(h.x + Math.cos(k * 1.047 + W.t * .6) * 11, h.y + Math.sin(k * 1.047 + W.t * .6) * 11); cx.closePath(); cx.fill(); cx.stroke();
+      if (on) { const r = 9 + Math.sin(W.t * 7) * 3; cx.globalCompositeOperation = 'lighter'; cx.drawImage(glow('#ff7a4a'), h.x - r * 2, h.y - r * 2, r * 4, r * 4); cx.globalCompositeOperation = 'source-over'; } cx.globalAlpha = 1;
+    }
+  }
+}
+
 function update(dt) {
   W.t += dt; S.t += dt; const s = W.ship;
   if (W.warp > 0) { W.warp -= dt; if (!W.mid && W.warp < W.warpMax * .4) { W.mid = true; arrive(); } return; }
   W.ab = Math.max(0, W.ab - dt); W.abOn = Math.max(0, W.abOn - dt); W.reveal = Math.max(0, (W.reveal || 0) - dt); W.hitSh = Math.max(0, (W.hitSh || 0) - dt); W.shake = Math.max(0, W.shake - dt * 20); if (W.ring) { W.ring.t += dt; if (W.ring.t > .7) W.ring = null; }
   // steering: thrust pushes along the nose; with no drag, momentum carries on until you spend thrust to change it
-  const K = IN.keys, kid = age() === 'little' || S.assist; let turn = 0, thr = 0, rev = 0, aimA = null, vx = IN.mx, vy = IN.my, brake = K.x || IN.brake;
+  const K = IN.keys, kid = age() === 'little'; let turn = 0, thr = 0, rev = 0, aimA = null, vx = IN.mx, vy = IN.my, brake = K.x || IN.brake;
   if (IN.mouse) { const dx = IN.mouse.x - W.sx, dy = IN.mouse.y - W.sy, d = hyp(dx, dy); if (d > 24 && performance.now() - (tap ? tap.t : 0) > 180) { const q = Math.min(1, d / 130); vx = dx / d * q; vy = dy / d * q; } }
-  const m = hyp(vx, vy), manual = m > .12 || K.w || K.s || brake; if (manual || K.a || K.d) { IN.go = null; W.park = null; } const foe = aimAt(); W.alert = foe ? 2 : Math.max(0, W.alert - dt);
-  const v = hyp(s.vx, s.vy), acc = C.sp * .43, TR = 2.3 * Math.sqrt(17 / SHIPR()) * (S.focus === 0 ? 1.15 : 1);
+  const m = hyp(vx, vy), manual = m > .12 || K.w || K.s || brake; if (manual || K.a || K.d) { IN.go = IN.dockTarget = null; W.park = null; } const foe = aimAt(); W.alert = foe ? 2 : Math.max(0, W.alert - dt);
+  const v = hyp(s.vx, s.vy), acc = C.sp * .43, TR = 2.3 * Math.sqrt(17 / SHIPR()) * (S.focus === 0 ? 1.15 : 1) * (hasSortiePerk('thrusters') ? 1.22 : 1);
   if (m > .12) { aimA = Math.atan2(vy, vx); const al = Math.cos(angd(s.a, aimA)); thr = al > .6 ? Math.min(1, m) * al : 0; } else { turn = (K.d ? 1 : 0) - (K.a ? 1 : 0); thr = K.w ? 1 : 0; rev = K.s ? 1 : 0; }
   let trim = null; // small thruster corrections toward a target velocity
   if (IN.go) { // autopilot: burn, flip, burn to a stop; around a drone it keeps range and circles
@@ -811,35 +1154,158 @@ function update(dt) {
       const ux = dx / (d || 1), uy = dy / (d || 1), rvx = s.vx - gx, rvy = s.vy - gy, cr = dx * rvy - dy * rvx, side = W.side = d > R * 2.5 || !W.side ? (cr > 0 ? -1 : 1) : W.side; let wx, wy; const vc = bot ? 105 : 0, far = d - R, rs = Math.sign(far) * Math.min(Math.sqrt(2 * acc * .5 * Math.abs(far)), 620), tf = vc * clamp(1.6 - Math.abs(far) / (R * .9), 0, 1);
       wx = ux * rs * (bot ? clamp(Math.abs(far) / 60, .25, 1) : clamp(far / 40, 0, 1)) - uy * side * tf + gx; wy = uy * rs * (bot ? clamp(Math.abs(far) / 60, .25, 1) : clamp(far / 40, 0, 1)) + ux * side * tf + gy; const ex = wx - s.vx, ey = wy - s.vy, e = hyp(ex, ey);
       if (e > 26) { aimA = Math.atan2(ey, ex); const al = Math.cos(angd(s.a, aimA)); thr = al > .9 ? clamp(e / 70, .25, 1) : 0; } else if (far < 60 || bot) trim = [wx, wy]; if (trim || Math.abs(far) < 40) trim = trim || [wx, wy]; if (trim) aimA = thr ? aimA : v > 12 ? Math.atan2(s.vy, s.vx) : null;
-      if (!bot && d < R * 1.8) { W.apT = (W.apT || 0) + dt; if (W.apT > 7) { trim = [wx, wy]; } } if (!bot && far < 16 && e < 36) { W.park = g; IN.go = null; Snd.sfx('ui'); } } }
+      if (!bot && d < R * 1.8) { W.apT = (W.apT || 0) + dt; if (W.apT > 7) { trim = [wx, wy]; } } if (!bot && far < 16 && e < 36) { W.park = g; IN.go = null;
+        if (IN.dockTarget === g) {
+          IN.dockTarget = null;
+          s.vx = s.vy = 0;
+          openDock(g);
+          return;
+        }
+        Snd.sfx('ui'); } } }
   if (W.park) trim = [0, 0];
   s.w = s.w || 0; if (aimA !== null) { const da = angd(s.a, aimA), wt = clamp(da * 3.2, -TR, TR); s.w += clamp(wt - s.w, -TR * 2.6 * dt, TR * 2.6 * dt); } else s.w += clamp(turn * TR * .8 - s.w, -TR * 2.2 * dt, TR * 2.2 * dt); s.a += s.w * dt;
   const nx = Math.cos(s.a), ny = Math.sin(s.a), px = s.vx, py = s.vy; s.vx += (nx * acc * (thr - rev * .5)) * dt; s.vy += (ny * acc * (thr - rev * .5)) * dt;
   if (trim) { const ex = trim[0] - s.vx, ey = trim[1] - s.vy, e = hyp(ex, ey), q = Math.min(1, acc * (IN.go && W.apT > 7 ? 1.4 : .4) * dt / (e || 1), 1.6 * dt); s.vx += ex * q; s.vy += ey * q; }
-  if (brake && v > 0) { const q = Math.min(v, acc * .8 * dt) / v; s.vx -= px * q; s.vy -= py * q; }
-  if (kid && !trim && !IN.go) { const f = s.vx * nx + s.vy * ny, q = 1 - Math.exp(-dt * (thr > .1 ? .8 : .12)); s.vx -= (s.vx - nx * f) * q; s.vy -= (s.vy - ny * f) * q; }
+  if (brake && v > 0) { const q = Math.min(v, (acc * 1.3 + v * 1.2) * dt) / v; s.vx -= px * q; s.vy -= py * q; }
+  // auto-slow: glide for a moment after the engines cut, then ease to a stop; burning also trims some sideways slide
+  const idle = !thr && !rev && !brake && !trim && !IN.go; W.idle = idle ? (W.idle || 0) + dt : 0; W.slowing = false;
+  if (S.slow || kid) { if (thr > .1 && !trim && !IN.go) { const f = s.vx * nx + s.vy * ny, q = 1 - Math.exp(-dt * (kid ? .9 : .5)); s.vx -= (s.vx - nx * f) * q; s.vy -= (s.vy - ny * f) * q; } else if (W.idle > (kid ? .15 : .25)) { const v1 = hyp(s.vx, s.vy), r = clamp(W.idle / .6, .3, 1), q = Math.min(v1, (v1 * 1.3 + 45) * r * dt) / (v1 || 1); s.vx -= s.vx * q; s.vy -= s.vy * q; W.slowing = v1 > 3; } }
   const v2 = hyp(s.vx, s.vy), R0 = hyp(s.x, s.y); if (v2 > 1000) { s.vx *= 1000 / v2; s.vy *= 1000 / v2; } s.x += s.vx * dt; s.y += s.vy * dt; if (R0 > 3400) { const o = (s.vx * s.x + s.vy * s.y) / (R0 * R0); if (o > 0) { s.vx -= s.x * o; s.vy -= s.y * o; } s.x *= 3400 / R0; s.y *= 3400 / R0; if (!(W.edge > 0)) { W.edge = 12; toast('Edge of the system. Turn back, or jump from the map.', 'map'); } } W.edge = Math.max(0, (W.edge || 0) - dt);
-  W.thr = lerp(W.thr || 0, thr, 1 - Math.exp(-dt * 5)); W.cruise = clamp(thr * v2 / 900, 0, .7); Snd.eng(W.thr * .85, v2 / 900); W.man = manual; W.nav = IN.go ? (IN.go.max !== undefined ? 'Holding range on drone' : 'Autopilot: ' + IN.go.n) : W.park ? 'Holding at ' + W.park.n : thr || rev ? 'Burning' : brake && v2 > 3 ? 'Braking' : v2 > 3 ? 'Drifting' : 'Full stop'; W.spd = v2;
+  W.thr = lerp(W.thr || 0, thr, 1 - Math.exp(-dt * 5)); W.cruise = clamp(thr * v2 / 900, 0, .7); Snd.eng(W.thr * .85, v2 / 900); W.man = manual; W.nav = IN.go ? (IN.go.max !== undefined ? 'Holding range on drone' : 'Autopilot: ' + IN.go.n) : W.park ? 'Holding at ' + W.park.n : thr || rev ? 'Burning' : brake && v2 > 3 ? 'Braking' : W.slowing ? 'Slowing' : v2 > 3 ? 'Drifting' : 'Full stop'; W.spd = v2;
   const jet = (bx, by, ax, ay) => { const L = SHIPR() * 2.2, c = Math.cos(s.a), q = Math.sin(s.a); W.parts.push({ x: s.x + (bx * c - by * q) * L, y: s.y + (bx * q + by * c) * L, vx: s.vx + (ax * c - ay * q) * 90, vy: s.vy + (ax * q + ay * c) * 90, l: .3, m: .3, c: '#dfeefa', r: 3, f: 1 }); }; const da = aimA !== null ? clamp(angd(s.a, aimA) * 3.2, -TR, TR) - s.w : turn; if (Math.abs(da) > .35 && Math.random() < dt * 24) { const k = Math.sign(da); jet(.75, -.1 * k, 0, -k); jet(-.7, .25 * k, 0, k); } if ((brake && v > 12 || rev) && Math.random() < dt * 40) { const b = rev ? [1, 0] : [(px * nx + py * ny) / v, (-px * ny + py * nx) / v]; jet(b[0] * .7, b[1] * .3 + rnd(-.1, .1), b[0], b[1]); }
   // shields, crew repairs, star fuel
   W.shT -= dt; if (W.shT < 0) W.sh = Math.min(C.sh, W.sh + C.sh * .13 * (S.focus === 1 ? 2 : 1) * dt); if (has('engineer')) S.hull = Math.min(C.hull, S.hull + C.hull * .008 * dt);
   W.scoop = R0 < 430 && S.fuel < C.fuel; if (W.scoop) { S.fuel = Math.min(C.fuel, S.fuel + dt * .55); if (Math.random() < dt * 25) { const a = Math.atan2(s.y, s.x) + rnd(-.3, .3); W.parts.push({ x: Math.cos(a) * 170, y: Math.sin(a) * 170, vx: (s.x - Math.cos(a) * 170) * 1.5, vy: (s.y - Math.sin(a) * 170) * 1.5, l: .65, m: .65, c: '#ffd166', r: 6 }); } }
   // guns and drill
   W.fireT -= dt; let rock = null; W.beam = null;
-  if (foe && W.fireT <= 0) { const n = C.f.guns, t = hyp(foe.x - s.x, foe.y - s.y) / 800, a = Math.atan2(foe.y + foe.vy * t - s.y, foe.x + foe.vx * t - s.x); for (let k = 0; k < n; k++) pulse(s.x + Math.cos(a + 1.57) * (k - (n - 1) / 2) * 11, s.y + Math.sin(a + 1.57) * (k - (n - 1) / 2) * 11, a, 1, C.dmg * 1.75 * (n > 1 ? .75 : 1), foe); W.fireT = IN.fire ? .42 : .55; Snd.sfx('shot'); }
+  if (foe && W.fireT <= 0) { const n = C.f.guns, t = hyp(foe.x - s.x, foe.y - s.y) / 800, a = Math.atan2(foe.y + foe.vy * t - s.y, foe.x + foe.vx * t - s.x); for (let k = 0; k < n; k++) pulse(s.x + Math.cos(a + 1.57) * (k - (n - 1) / 2) * 11, s.y + Math.sin(a + 1.57) * (k - (n - 1) / 2) * 11, a, 1, C.dmg * (IN.fire ? 1.45 : 1.05) * (n > 1 ? .75 : 1), foe); W.fireT = IN.fire ? .43 : .7; Snd.sfx('shot'); }
   if (IN.fire && !foe) { let bd = 250; for (const a of W.ast) { const d = hyp(a.x - s.x, a.y - s.y) - a.r; if (d < bd) { bd = d; rock = a; } } if (rock) { W.beam = rock; rock.hp -= C.drill * 2.2 * dt; if (Math.random() < dt * 22) { spark(rock.x + rnd(-10, 10), rock.y + rnd(-10, 10), '#ffcf8a', 1, 90, .4); if (Math.random() < .3) Snd.sfx('drill'); }  } else if (W.fireT <= 0) { pulse(s.x, s.y, s.a, 1, C.dmg); W.fireT = .3; Snd.sfx('shot'); } }
   for (const a of W.ast) { a.a += a.sp * dt; if (a.hp <= 0) crack(a); } W.ast = W.ast.filter(a => !a.gone);
   // fleet
   W.wing.forEach(w => { const d = SHIPS[w.k]; let tx, ty, e = foe, r = null; if (S.order === 'mine' && !e && room() > 0) { let bd = 800; for (const a of W.ast) { const q = hyp(a.x - s.x, a.y - s.y) + hyp(a.x - w.x, a.y - w.y) * .3 + (a.r * 7 * (w.j + 1)) % 90; if (q < bd) { bd = q; r = a; } } } if (r) { tx = r.x + Math.cos(w.j * 2) * 70; ty = r.y + Math.sin(w.j * 2) * 70; w.beam = hyp(r.x - w.x, r.y - w.y) < 130 ? r : null; if (w.beam) r.hp -= 7 * (d.drill || 1) * (1 + S.up.drill * .3) * dt; } else { w.beam = null; const row = 1 + (w.j >> 1), side = w.j % 2 ? 1 : -1, gp = (shipLen(S.ships[S.flag]) + shipLen(w.k)) * .5 + 12; tx = s.x - Math.cos(s.a) * gp * .75 * row - Math.sin(s.a) * gp * .9 * row * side; ty = s.y - Math.sin(s.a) * gp * .75 * row + Math.cos(s.a) * gp * .9 * row * side; } const dx = tx - w.x, dy = ty - w.y, k = 1 - Math.exp(-dt * 3); w.vx = lerp(w.vx, s.vx * (w.beam ? 0 : .9) + clamp(dx * 2, -420, 420), k); w.vy = lerp(w.vy, s.vy * (w.beam ? 0 : .9) + clamp(dy * 2, -420, 420), k); w.x += w.vx * dt; w.y += w.vy * dt; const ta = w.beam ? Math.atan2(r.y - w.y, r.x - w.x) : hyp(w.vx, w.vy) > 40 ? Math.atan2(w.vy, w.vx) : s.a; w.a += angd(w.a, ta) * dt * 6; w.cd -= dt; if (e && w.cd <= 0 && hyp(e.x - w.x, e.y - w.y) < 480) { w.cd = .55; pulse(w.x, w.y, Math.atan2(e.y - w.y, e.x - w.x), 1, 5 * d.guns * (1 + S.up.gun * .3), e); } });
-  // bots
-  for (const e of W.en) { const dx = s.x - e.x, dy = s.y - e.y, d = hyp(dx, dy); e.w += dt; if (e.calm > 0) { e.calm -= dt; e.lk = 0; } else if (d < 640 && hyp(e.x - e.hx, e.y - e.hy) < 1500) { const a = Math.atan2(dy, dx), keep = e.t === 'zip' ? 250 : e.t === 'nest' ? 300 : 340, f = clamp((d - keep) / 140, -.7, 1), w = (e.hx * 7 | 0) % 2 ? .85 : -.85, K2 = e.t === 'zip' ? .8 : .55; e.vx = lerp(e.vx, (Math.cos(a) * f - Math.sin(a) * w) * e.sp * 1.25, dt * K2); e.vy = lerp(e.vy, (Math.sin(a) * f + Math.cos(a) * w) * e.sp * 1.25, dt * K2); e.cd -= dt; if (e.lk > 0) { e.lk -= dt; if (e.lk <= 0) { // the faster you cross its line of fire, the harder you are to hit
-      const vt = Math.abs((s.vx - e.vx) * dy - (s.vy - e.vy) * dx) / (d || 1), hit = Math.random() < clamp(1.05 - vt / 230 - d / 1900, .2, .95); W.beams.push({ x0: e.x, y0: e.y, x1: s.x + (hit ? 0 : rnd(-70, 70)), y1: s.y + (hit ? 0 : rnd(-70, 70)), l: .35, c: '#ff6a44' }); Snd.sfx('zap'); if (hit) { hurt(e.dmg); spark(s.x, s.y, '#ffb08a', 5, 110, .4); } else say(s.x + 30, s.y - 30, 'Missed', '#9fb3bd'); } } else if (e.cd <= 0 && d < 600) { e.cd = rnd(2.4, 3.8); e.lk = 1.5; if (e.t === 'nest') { e.sum -= 2; if (e.sum <= 0 && W.en.length < 9) { e.sum = 7; group(e.x, e.y, 3, 2); } } } } else { const a = Math.atan2(e.hy - e.y, e.hx - e.x), far = hyp(e.hx - e.x, e.hy - e.y) > 160; e.vx = lerp(e.vx, far ? Math.cos(a) * e.sp : Math.cos(e.w * .7) * 30, dt); e.vy = lerp(e.vy, far ? Math.sin(a) * e.sp : Math.sin(e.w * .7) * 30, dt); } e.x += e.vx * dt; e.y += e.vy * dt; if (!(e.calm > 0)) e.a += clamp(angd(e.a, d < 640 ? Math.atan2(dy, dx) : Math.atan2(e.vy, e.vx)), -1.6 * dt, 1.6 * dt); if (e.hp <= 0 && !e.gone) resetBot(e); if (e.gone && e.t === 'nest') for (const o of W.en) if (!o.gone) o.hp = 0; }
+  // Drones telegraph a charge, then fire at a fixed point. Move clear of the marker.
+  for (const e of W.en) {
+    const dx = s.x - e.x, dy = s.y - e.y, d = hyp(dx, dy);
+    const defending = d < 700 && (e.patrol || hyp(e.x - e.hx, e.y - e.hy) < 1500);
+    e.w += dt;
+    if (e.calm > 0) {
+      e.calm -= dt;
+      e.lock = null;
+    } else if (defending) {
+      const a = Math.atan2(dy, dx), base = e.t === 'zip' ? 250 : e.t === 'nest' ? 300 : 340;
+      if ((e.plan -= dt) <= 0) replan(e, d);
+      if (e.patrol && e.run > 0) { e.run -= dt; e.vx += (s.vx - e.vx) * Math.min(1, dt * 1.2); e.vy += (s.vy - e.vy) * Math.min(1, dt * 1.2); } // match speed while the burst lasts
+      const keep = e.t === 'nest' ? base : e.mood === 'retreat' ? 560 : e.mood === 'press' ? 190 : base + e.keep;
+      const approach = clamp((d - keep) / 140, -.7, 1);
+      const strafe = .85 * e.side;
+      const charging = W.haz.some(h => h.own === e && h.k !== 'mine');
+      if (d < 620 && !e.lock && !charging && (e.sp2 -= dt) <= 0) {
+        e.sp2 = special(e) ? rnd(8, 14) * AGEM[age()].spCd : rnd(1, 2.5);
+        e.cd = Math.max(e.cd, 1.2);
+      }
+      const turn = e.t === 'zip' ? .8 : .55;
+      const push = charging ? .15 : 1.25;
+      e.vx = lerp(e.vx, (Math.cos(a) * approach - Math.sin(a) * strafe) * e.sp * push, dt * turn * (charging ? 3 : 1));
+      e.vy = lerp(e.vy, (Math.sin(a) * approach + Math.cos(a) * strafe) * e.sp * push, dt * turn * (charging ? 3 : 1));
+      if (e.lock) {
+        const lock = e.lock;
+        lock.left -= dt;
+        if (lock.left <= 0) {
+          e.lock = null;
+          const hit = hyp(s.x - lock.x, s.y - lock.y) <= SHIPR() + 12;
+          W.beams.push({ x0: e.x, y0: e.y, x1: lock.x, y1: lock.y, l: .35, c: '#ff6a44' });
+          Snd.sfx('zap');
+          if (hit) {
+            if (hurt(e.dmg)) return;
+            spark(s.x, s.y, '#ffb08a', 5, 110, .4);
+          } else {
+            say(s.x + 30, s.y - 30, 'Evaded', '#9fb3bd');
+          }
+        }
+      } else if (!charging) {
+        e.cd -= dt;
+        if (e.cd <= 0 && d < 600) {
+          e.cd = rnd(1.9, 4.1);
+          const tuning = AGEM[age()];
+          // Younger pilots have extra time to react; older drones lead the ship slightly.
+          const lead = e.patrol && !kid ? tuning.lock * rnd(.75, 1) : tuning.lead; // patrol gunners expect you to run straight
+          e.lock = { x: s.x + s.vx * lead, y: s.y + s.vy * lead, left: tuning.lock, total: tuning.lock };
+          if (e.t === 'nest') {
+            e.sum -= 2;
+            if (e.sum <= 0 && W.en.length < 9) { e.sum = 7; group(e.x, e.y, 3, 2); }
+          }
+        }
+      }
+    } else if (e.patrol) {
+      e.lock = null;
+      // a burst of pursuit that wears out; after that a fast ship can pull away
+      e.run = (e.run ?? (kid ? 0 : 12 + S.piracy.heat * 4)) - dt;
+      const chase = e.run > 0 ? Math.max(260, v2 + 130) : 225;
+      e.vx = lerp(e.vx, dx / (d || 1) * chase, dt * 1.6);
+      e.vy = lerp(e.vy, dy / (d || 1) * chase, dt * 1.6);
+    } else {
+      e.lock = null;
+      const a = Math.atan2(e.hy - e.y, e.hx - e.x), far = hyp(e.hx - e.x, e.hy - e.y) > 160;
+      e.vx = lerp(e.vx, far ? Math.cos(a) * e.sp : Math.cos(e.w * .7) * 30, dt);
+      e.vy = lerp(e.vy, far ? Math.sin(a) * e.sp : Math.sin(e.w * .7) * 30, dt);
+    }
+    e.x += e.vx * dt;
+    e.y += e.vy * dt;
+    if (!(e.calm > 0)) {
+      const face = defending ? Math.atan2(dy, dx) : Math.atan2(e.vy, e.vx);
+      e.a += clamp(angd(e.a, face), -1.6 * dt, 1.6 * dt);
+    }
+    if (e.t === 'nest') S.nest = clamp(e.hp / e.max, 0, 1);
+    if (e.hp <= 0 && !e.gone) resetBot(e);
+    if (e.gone && e.t === 'nest') for (const other of W.en) if (!other.gone) other.hp = 0;
+  }
   W.en = W.en.filter(e => !e.gone);
+  if (updateSpecials(dt)) return;
   for (const p of W.shots) { p.l -= dt; if (p.mine && p.t && !p.t.gone) { const a = Math.atan2(p.t.y - p.y, p.t.x - p.x), c = Math.atan2(p.vy, p.vx) + clamp(angd(Math.atan2(p.vy, p.vx), a), -3 * dt, 3 * dt); p.vx = Math.cos(c) * p.sp; p.vy = Math.sin(c) * p.sp; } p.x += p.vx * dt; p.y += p.vy * dt; if (p.mine) { for (const e of W.en) if (hyp(e.x - p.x, e.y - p.y) < e.r + 5) { e.hp -= p.dmg; p.l = 0; e.hit = .12; spark(p.x, p.y, '#8fe8ff', 3, 90, .3); Snd.sfx('hit'); break; } if (p.l > 0 && !p.t) for (const a of W.ast) if (hyp(a.x - p.x, a.y - p.y) < a.r) { a.hp -= p.dmg * .5; p.l = 0; spark(p.x, p.y, '#ffcf8a', 3, 90, .3); break; } } else if (hyp(s.x - p.x, s.y - p.y) < SHIPR()) { p.l = 0; hurt(p.dmg); } }
   W.shots = W.shots.filter(p => p.l > 0); for (const b of W.beams) b.l -= dt; W.beams = W.beams.filter(b => b.l > 0); for (const e of W.en) e.hit = Math.max(0, (e.hit || 0) - dt);
   // floating cargo
-  for (const l of W.loot) { l.l -= dt; const dx = s.x - l.x, dy = s.y - l.y, d = hyp(dx, dy); if ((d < 190 || l.pull) && room() > 0) { l.vx = dx / d * 420; l.vy = dy / d * 420; } else { l.vx *= .96; l.vy *= .96; } l.x += l.vx * dt; l.y += l.vy * dt; if (d < SHIPR() + 12) { if (room() > 0) { give(l.g, 1); l.l = 0; if (l.g === 'ore') S.stat.mined++; say(s.x, s.y - 30, '+1 ' + GOODS[l.g].n, GOODS[l.g].c); Snd.sfx('get'); checkSteps(); } else if (!W.fullT || W.t - W.fullT > 8) { W.fullT = W.t; toast('Cargo hold full. Sell at a port.', 'box'); } } } W.loot = W.loot.filter(l => l.l > 0);
-  for (const n of W.npc) { if (n.bot) { n.l -= dt; n.x += n.vx * dt; n.y += n.vy * dt; n.a += n.w * dt; continue; } if (n.w > 0) { n.w -= dt; continue; } const a = Math.atan2(n.to.y - n.y, n.to.x - n.x); n.a += angd(n.a, a) * dt * 2; n.x += Math.cos(n.a) * 95 * dt; n.y += Math.sin(n.a) * 95 * dt; if (hyp(n.to.x - n.x, n.to.y - n.y) < 50) { n.w = rnd(2, 6); n.to = pickr(W.things); } } W.npc = W.npc.filter(n => !n.bot || n.l > 0);
+  for (const l of W.loot) {
+    l.l -= dt;
+    const dx = s.x - l.x, dy = s.y - l.y, d = hyp(dx, dy);
+    if ((d < 190 || l.pull) && room() > 0) { l.vx = dx / (d || 1) * 420; l.vy = dy / (d || 1) * 420; }
+    else { l.vx *= .96; l.vy *= .96; }
+    l.x += l.vx * dt; l.y += l.vy * dt;
+    if (d >= SHIPR() + 12) continue;
+    if (room() > 0) {
+      if (l.g === 'raided') { S.piracy.cargo++; S.piracy.value += l.v || 105; }
+      else give(l.g, 1);
+      l.l = 0;
+      if (l.g === 'ore') S.stat.mined++;
+      say(s.x, s.y - 30, '+1 ' + (l.g === 'raided' ? 'Raided cargo' : GOODS[l.g].n), '#cfeaff');
+      Snd.sfx('get');
+      checkSteps();
+      if (l.g === 'raided') save();
+    } else if (!W.fullT || W.t - W.fullT > 8) {
+      W.fullT = W.t;
+      toast('Cargo hold full. Sell at a port.', 'box');
+    }
+  }
+  W.loot = W.loot.filter(l => l.l > 0);
+  for (const n of W.npc) {
+    if (n.bot) { n.l -= dt; n.x += n.vx * dt; n.y += n.vy * dt; n.a += n.w * dt; continue; }
+    if (n.w > 0) { n.w -= dt; continue; }
+    if (n.raided) {
+      n.x += Math.cos(n.a) * 170 * dt; n.y += Math.sin(n.a) * 170 * dt;
+      continue;
+    }
+    const a = Math.atan2(n.to.y - n.y, n.to.x - n.x);
+    n.a += angd(n.a, a) * dt * 2;
+    n.x += Math.cos(n.a) * 95 * dt; n.y += Math.sin(n.a) * 95 * dt;
+    if (hyp(n.to.x - n.x, n.to.y - n.y) < 50) {
+      n.w = rnd(2, 6);
+      n.to = pickr(W.things.filter(t => t.kind !== 'signal'));
+    }
+  }
+  W.npc = W.npc.filter(n => n.bot ? n.l > 0 : !n.raided || hyp(n.x, n.y) < 3500);
+  W.freighter = nearbyFreighter();
+  W.jam = Math.max(0, W.jam - dt);
+  updatePatrols(dt);
+  updateEvents(dt, v2, R0, foe); if (paused) return;
   for (const p of W.parts) { p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; } W.parts = W.parts.filter(p => p.l > 0); for (const t of W.texts) { t.l -= dt; t.y -= 26 * dt; } W.texts = W.texts.filter(t => t.l > 0);
   for (const i in S.post) { const p = S.post[i]; if (p.t !== 'relay') p.b = Math.min(p.l * (p.t === 'trade' ? 450 : 20), (p.b || 0) + p.l * (p.t === 'trade' ? 45 : 2) / 60 * dt); }
   // what is close enough to use?
@@ -856,24 +1322,80 @@ function drawModel(k, w, x, y, a, st) { const c = model(k, px4(w), lightIdx(sunA
 function plume(k, w, x, y, a, t, hot) { if (t < .04) return; const u = w / (2 * MR), E = MODELS[k].e; cx.save(); cx.translate(x, y); cx.rotate(a); cx.globalCompositeOperation = 'lighter'; for (const e of E) for (const sd of [-1, 1]) { const ex = (e[0] + .06) * u, ey = e[1] * u * sd, r = e[2] * u, L = r * (5 + 13 * t + hot * 14) * (1 + (Math.random() - .5) * .16); const g = cx.createLinearGradient(ex, 0, ex - L, 0); g.addColorStop(0, 'rgba(225,242,255,' + (.85 * t) + ')'); g.addColorStop(.14, 'rgba(130,190,255,' + (.6 * t) + ')'); g.addColorStop(1, 'rgba(50,100,220,0)'); cx.fillStyle = g; cx.beginPath(); cx.moveTo(ex, ey - r * .8); cx.quadraticCurveTo(ex - L * .25, ey - r * .75, ex - L, ey); cx.quadraticCurveTo(ex - L * .25, ey + r * .75, ex, ey + r * .8); cx.fill(); cx.globalAlpha = t * .8; cx.drawImage(glow('#9fd0ff'), ex - r * 3, ey - r * 3, r * 6, r * 6); cx.globalAlpha = 1; } cx.restore(); }
 function drawShip(k, x, y, a, t, hot) { const w = shipLen(k) * MR; plume(k, w, x, y, a, t, hot || 0); drawModel(k, w, x, y, a, t > .1 ? '' : 'idle'); }
 const BOTW = { zip: 66, bolt: 84, chunk: 122, nest: 360 };
+const portLabels = [];
+const edgePortButton = document.getElementById('edgePort');
+let edgePort = null;
+function showEdgePort(port, x, y, dx, dy) {
+  edgePort = port;
+  const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? '→' : '←') : (dy > 0 ? '↓' : '↑');
+  const label = direction + ' ' + port.n;
+  if (edgePortButton.textContent !== label) {
+    edgePortButton.textContent = label;
+    edgePortButton.setAttribute('aria-label', 'Autopilot to ' + port.n);
+  }
+  edgePortButton.setAttribute('aria-pressed', IN.dockTarget === port);
+  const margin = Math.min(90, VW * .23);
+  edgePortButton.style.left = clamp(x, margin, VW - margin) + 'px';
+  edgePortButton.style.top = clamp(y, 80, Math.max(80, VH - 156)) + 'px';
+}
+function recordPortLabel(port, x, y, width, align) {
+  const left = align === 'right' ? x - width : align === 'center' ? x - width / 2 : x;
+  portLabels.push({ port, left: left - 9, right: left + width + 9, top: y - 21, bottom: y + 9 });
+}
 function draw() {
+  portLabels.length = 0;
+  edgePort = null;
   cx.setTransform(DPR, 0, 0, DPR, 0, 0); const s = W.ship, sk = lowMotion ? 0 : W.shake, sv = hyp(s.vx, s.vy); W.lx = lerp(W.lx || 0, clamp(s.vx * .3, -VW * .17 / Zb, VW * .17 / Zb), .025); W.ly = lerp(W.ly || 0, clamp(s.vy * .3, -VH * .15 / Zb, VH * .15 / Zb), .025); W.zf = lerp(W.zf || 1, 1 - Math.min(.3, sv / 1700), .02); Z = Zb * W.zf; const camx = s.x + W.lx + rnd(-sk, sk), camy = s.y + W.ly + rnd(-sk, sk); W.cx = camx; W.cy = camy; W.sx = VW / 2 + (s.x - camx) * Z; W.sy = VH / 2 + (s.y - camy) * Z;
   if (!W.neb) return; const nw = Math.max(VW, VH * 1.36) * 1.3, nh = nw * .733; cx.drawImage(W.neb, (VW - nw) / 2 - camx * .025, (VH - nh) / 2 - camy * .018, nw, nh);
   tile(starTiles[0], camx * .04, camy * .04, 1); tile(starTiles[1], camx * .12, camy * .12, 1); tile(starTiles[2], camx * .3 * Z, camy * .3 * Z, 1);
   cx.save(); cx.translate(VW / 2, VH / 2); cx.scale(Z, Z); cx.translate(-camx, -camy); const vis = (x, y, r) => Math.abs(x - camx) < VW / 2 / Z + r && Math.abs(y - camy) < VH / 2 / Z + r;
   if (vis(0, 0, 900)) { const c = W.D.sun; cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = .55; cx.drawImage(glow(c), -900, -900, 1800, 1800); cx.globalAlpha = .9; cx.drawImage(glow(c), -380, -380, 760, 760); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; const g = cx.createRadialGradient(-30, -30, 10, 0, 0, 165); g.addColorStop(0, '#fffdf2'); g.addColorStop(.6, mix(c, '#ffffff', .35)); g.addColorStop(1, c); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 160 + Math.sin(W.t * 1.5) * 3, 0, TAU); cx.fill(); cx.strokeStyle = alpha(c, .3); cx.setLineDash([6, 12]); cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 430, 0, TAU); cx.stroke(); cx.setLineDash([]); }
   for (const p of W.D.pl) { cx.strokeStyle = '#ffffff12'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(0, 0, hyp(p.x, p.y), 0, TAU); cx.stroke(); }
-  for (const t of W.things) { if (!vis(t.x, t.y, 320)) continue; if (t.art) spr(t.art, t.x, t.y, 0); else if (t.mdl) { const w = t.r * 3.5; if (!t.off && t.mdl === 'beacon') { cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = .55; cx.drawImage(glow('#ff9d4d'), t.x - w, t.y - w, w * 2, w * 2); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; } drawModel(t.mdl, w, t.x, t.y, t.mdl === 'station' ? W.t * .03 : t.mdl === 'wreck' ? W.t * .012 + 1 : W.t * .015, t.off ? 'off' : ''); } else { const c = t.kind === 'pod' ? '#ffd166' : '#8fe8ff', q = 1 + Math.sin(W.t * 4) * .25; cx.globalCompositeOperation = 'lighter'; cx.drawImage(glow(c), t.x - 60 * q, t.y - 60 * q, 120 * q, 120 * q); cx.globalCompositeOperation = 'source-over'; if (t.kind === 'pod') drawModel('pip', 74, t.x, t.y, W.t * .25, 'idle'); else { cx.strokeStyle = c; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(t.x, t.y - 22); cx.lineTo(t.x + 14, t.y); cx.lineTo(t.x, t.y + 22); cx.lineTo(t.x - 14, t.y); cx.closePath(); cx.stroke(); } if (W.near === t) { cx.strokeStyle = '#fff'; cx.lineWidth = 5; cx.beginPath(); cx.arc(t.x, t.y, 42, -1.57, -1.57 + TAU * W.hold / 1.4); cx.stroke(); } }
-    cx.font = '600 ' + 16 / Math.sqrt(Z) + 'px Oxanium,sans-serif'; cx.textAlign = 'center'; const done = t.kind === 'world' && S.exp[S.sys + ':' + t.k], ly = t.y + t.r * (t.kind === 'lantern' ? 1.1 : t.ring ? 1.25 : 1.2) + 24; cx.fillStyle = '#05080fb0'; cx.fillText(t.n, t.x + 1, ly + 2); cx.fillStyle = t.kind === 'port' ? '#e8dcc4' : done ? '#8d98a3' : '#ffffff'; cx.fillText(t.n, t.x, ly); }
+  drawEvents();
+  for (const t of W.things) { if (t.dim || !vis(t.x, t.y, 320)) continue; if (t.art) spr(t.art, t.x, t.y, 0); else if (t.mdl) { const w = t.r * 3.5; if (!t.off && t.mdl === 'beacon') { cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = .55; cx.drawImage(glow('#ff9d4d'), t.x - w, t.y - w, w * 2, w * 2); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; } drawModel(t.mdl, w, t.x, t.y, t.mdl === 'station' ? W.t * .03 : t.mdl === 'wreck' ? W.t * .012 + 1 : W.t * .015, t.off ? 'off' : ''); } else { const c = t.kind === 'pod' ? '#ffd166' : t.kind === 'signal' ? '#c9a7ff' : '#8fe8ff', q = 1 + Math.sin(W.t * 4) * .25; cx.globalCompositeOperation = 'lighter'; cx.drawImage(glow(c), t.x - 60 * q, t.y - 60 * q, 120 * q, 120 * q); cx.globalCompositeOperation = 'source-over'; if (t.kind === 'pod') drawModel('pip', 74, t.x, t.y, W.t * .25, 'idle'); else { cx.strokeStyle = c; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(t.x, t.y - 22); cx.lineTo(t.x + 14, t.y); cx.lineTo(t.x, t.y + 22); cx.lineTo(t.x - 14, t.y); cx.closePath(); cx.stroke(); } if (W.near === t && t.kind !== 'signal') { cx.strokeStyle = '#fff'; cx.lineWidth = 5; cx.beginPath(); cx.arc(t.x, t.y, 42, -1.57, -1.57 + TAU * W.hold / 1.4); cx.stroke(); } }
+    cx.font = '600 ' + 16 / Math.sqrt(Z) + 'px Oxanium,sans-serif'; cx.textAlign = 'center'; const done = t.kind === 'world' && S.exp[S.sys + ':' + t.k], ly = t.y + t.r * (t.kind === 'lantern' ? 1.1 : t.ring ? 1.25 : 1.2) + 24; cx.fillStyle = '#05080fb0'; cx.fillText(t.n, t.x + 1, ly + 2); cx.fillStyle = t.kind === 'port' ? '#e8dcc4' : done ? '#8d98a3' : '#ffffff'; cx.fillText(t.n, t.x, ly);
+    if (t.kind === 'port') recordPortLabel(t, VW / 2 + (t.x - camx) * Z, VH / 2 + (ly - camy) * Z, cx.measureText(t.n).width * Z, 'center');
+  }
   for (const a of W.ast) if (vis(a.x, a.y, 60)) { cx.save(); cx.translate(a.x, a.y); cx.rotate(a.a); cx.drawImage(ROCKS[a.v * 2 + (a.rare ? 1 : 0)], -a.r * 1.1, -a.r * 1.1, a.r * 2.2, a.r * 2.2); cx.restore(); }
   const beam = (x, y, a) => { cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = '#ff9d4d40'; cx.lineWidth = 6 + Math.sin(W.t * 50) * 2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(a.x, a.y); cx.stroke(); cx.strokeStyle = '#ffe9c8'; cx.lineWidth = 1.5; cx.stroke(); cx.drawImage(glow('#ffb066'), a.x - 30, a.y - 30, 60, 60); cx.globalCompositeOperation = 'source-over'; };
   if (W.beam) beam(s.x, s.y, W.beam); for (const w of W.wing) if (w.beam && !w.beam.gone) beam(w.x, w.y, w.beam);
-  for (const l of W.loot) { const c = GOODS[l.g].c; cx.globalCompositeOperation = 'lighter'; cx.drawImage(glow(c), l.x - 16, l.y - 16, 32, 32); cx.globalCompositeOperation = 'source-over'; cx.save(); cx.translate(l.x, l.y); cx.rotate(W.t + l.l); cx.fillStyle = '#2b3138'; cx.fillRect(-7, -5, 14, 10); cx.fillStyle = '#59626c'; cx.fillRect(-7, -5, 14, 3); cx.fillStyle = c; cx.fillRect(-2, -5, 4, 10); cx.restore(); }
-  for (const n of W.npc) if (n.bot) { cx.globalAlpha = Math.min(1, n.l); drawModel(n.bot, BOTW[n.bot], n.x, n.y, n.a, 'off'); cx.globalAlpha = 1; } else if (!(n.w > 0)) drawShip(n.k, n.x, n.y, n.a, .45, 0);
+  for (const l of W.loot) { const c = l.g === 'raided' ? '#ffb777' : GOODS[l.g].c; cx.globalCompositeOperation = 'lighter'; cx.drawImage(glow(c), l.x - 16, l.y - 16, 32, 32); cx.globalCompositeOperation = 'source-over'; cx.save(); cx.translate(l.x, l.y); cx.rotate(W.t + l.l); cx.fillStyle = '#2b3138'; cx.fillRect(-7, -5, 14, 10); cx.fillStyle = '#59626c'; cx.fillRect(-7, -5, 14, 3); cx.fillStyle = c; cx.fillRect(-2, -5, 4, 10); cx.restore(); }
+  for (const n of W.npc) {
+    if (n.bot) {
+      cx.globalAlpha = Math.min(1, n.l);
+      drawModel(n.bot, BOTW[n.bot], n.x, n.y, n.a, 'off');
+      cx.globalAlpha = 1;
+    } else if (!(n.w > 0) || n.freighter) {
+      drawShip(n.k, n.x, n.y, n.a, .45, 0);
+      if (n.freighter && !n.raided && vis(n.x, n.y, 100)) {
+        cx.font = '600 ' + 13 / Math.sqrt(Z) + 'px Oxanium,sans-serif';
+        cx.textAlign = 'center'; cx.fillStyle = '#ffe1a3';
+        cx.fillText('Freighter · ' + HAULS[n.haul || 'bulk'].n, n.x, n.y + 44);
+      }
+    }
+  }
+  for (const e of W.en) if (e.patrol && vis(e.x, e.y, 100)) {
+    cx.strokeStyle = '#8ad9ff'; cx.lineWidth = 1.4 / Z;
+    cx.beginPath(); cx.arc(e.x, e.y, e.r + 13, 0, TAU); cx.stroke();
+    cx.font = '600 ' + 13 / Math.sqrt(Z) + 'px Oxanium,sans-serif';
+    cx.textAlign = 'center'; cx.fillStyle = '#b9e8ff';
+    cx.fillText('Patrol', e.x, e.y + e.r + 30);
+  }
   for (const e of W.en) if (vis(e.x, e.y, 120)) { if (e.t !== 'nest' && !(e.calm > 0)) plume(e.t, BOTW[e.t], e.x, e.y, e.a, .5, 0); drawModel(e.t, BOTW[e.t], e.x, e.y, e.t === 'nest' ? W.t * .06 : e.a, e.calm > 0 ? 'off' : ''); if (e.hit > 0) { cx.globalCompositeOperation = 'lighter'; cx.drawImage(glow('#bff6ff'), e.x - e.r * 1.5, e.y - e.r * 1.5, e.r * 3, e.r * 3); cx.globalCompositeOperation = 'source-over'; } if (e.hp < e.max) { const w = e.r * 2; cx.fillStyle = '#0008'; cx.fillRect(e.x - w / 2, e.y - e.r * 1.5 - 6, w, 3); cx.fillStyle = '#e05a3c'; cx.fillRect(e.x - w / 2, e.y - e.r * 1.5 - 6, w * clamp(e.hp / e.max, 0, 1), 3); } }
   for (const w of W.wing) drawShip(w.k, w.x, w.y, w.a, clamp(hyp(w.vx, w.vy) / 300, 0, 1), W.cruise);
   if (IN.go && !IN.go.gone) { const g = IN.go, q = 1 / Z, r = g.max !== undefined ? g.r + 22 : g.r + 26; cx.strokeStyle = '#e3c9a0'; cx.lineWidth = 1.6 * q; for (let k = 0; k < 4; k++) { cx.beginPath(); cx.arc(g.x, g.y, r, k * 1.571 + .5, k * 1.571 + 1.07); cx.stroke(); } }
-  for (const e of W.en) if (e.lk > 0) { const t = 1 - e.lk / 1.5; cx.strokeStyle = alpha('#ff6a44', .15 + t * .45); cx.lineWidth = 1 / Z; cx.setLineDash([4 / Z, 7 / Z]); cx.beginPath(); cx.moveTo(e.x, e.y); cx.lineTo(lerp(e.x, s.x, t), lerp(e.y, s.y, t)); cx.stroke(); cx.setLineDash([]); }
+  drawSpecials();
+  for (const e of W.en) if (e.lock) {
+    const { x, y, left, total } = e.lock;
+    const charge = 1 - left / total;
+    cx.strokeStyle = alpha('#ff9b72', .45 + charge * .55);
+    cx.lineWidth = (1 + charge) / Z;
+    cx.setLineDash([5 / Z, 5 / Z]);
+    cx.beginPath(); cx.moveTo(e.x, e.y); cx.lineTo(x, y); cx.stroke();
+    cx.setLineDash([]);
+    cx.beginPath(); cx.arc(x, y, SHIPR() + 12, 0, TAU); cx.stroke();
+    cx.beginPath(); cx.arc(x, y, SHIPR() + 18, -Math.PI / 2, -Math.PI / 2 + TAU * charge); cx.stroke();
+  }
   cx.globalCompositeOperation = 'lighter'; for (const b of W.beams) { const a = b.l / .35; cx.strokeStyle = alpha(b.c, a * .4); cx.lineWidth = 9 * a; cx.beginPath(); cx.moveTo(b.x0, b.y0); cx.lineTo(b.x1, b.y1); cx.stroke(); cx.strokeStyle = alpha('#ffe9df', a); cx.lineWidth = 1.6; cx.stroke(); } cx.globalCompositeOperation = 'source-over';
   if (sv > 14) { const q = 1 / Z, ux = s.vx / sv, uy = s.vy / sv, r0 = shipLen(S.ships[S.flag]) * .72, r1 = r0 + 14 * q + sv * .1; cx.strokeStyle = '#9fd3dd66'; cx.lineWidth = 1.4 * q; cx.beginPath(); cx.moveTo(s.x + ux * r0, s.y + uy * r0); cx.lineTo(s.x + ux * r1, s.y + uy * r1); cx.stroke(); cx.strokeStyle = '#cfeaf0'; cx.beginPath(); cx.arc(s.x + ux * (r1 + 5 * q), s.y + uy * (r1 + 5 * q), 5 * q, 0, TAU); cx.stroke(); }
   drawShip(S.ships[S.flag], s.x, s.y, s.a, W.thr || 0, W.cruise);
@@ -884,12 +1406,20 @@ function draw() {
   if (W.ring) { cx.strokeStyle = W.ring.c; cx.globalAlpha = 1 - W.ring.t / .7; cx.lineWidth = 8; cx.beginPath(); cx.arc(s.x, s.y, W.ring.t * 900, 0, TAU); cx.stroke(); cx.globalAlpha = 1; }
   cx.globalCompositeOperation = 'source-over'; cx.textAlign = 'center'; cx.font = '700 17px Oxanium,sans-serif'; for (const t of W.texts) { cx.globalAlpha = Math.min(1, t.l * 2); cx.fillStyle = '#05080f'; cx.fillText(t.t, t.x + 1, t.y + 2); cx.fillStyle = t.c; cx.fillText(t.t, t.x, t.y); } cx.globalAlpha = 1; cx.restore();
   // arrows at the edge of the screen for the places that matter
-  if (!paused || W.warp > 0) for (const t of W.things) { const goal = goalThing(t), dx = (t.x - camx) * Z, dy = (t.y - camy) * Z; if (Math.abs(dx) < VW / 2 - 20 && Math.abs(dy) < VH / 2 - 20) continue; if (!goal && !['port', 'lantern', 'pod', 'probe'].includes(t.kind) && !W.reveal) continue; const L = VW < 700 ? 26 : 34, hw = VW / 2 - L, hh = VH / 2 - (VW < 700 ? 150 : 60), k = Math.min(hw / Math.abs(dx || 1), hh / Math.abs(dy || 1)), px = VW / 2 + dx * k, py = VH / 2 + dy * k, a = Math.atan2(dy, dx), c = goal ? '#f0a860' : t.kind === 'port' ? '#d9d2c4' : '#9fc4cc', q = goal ? 1 + Math.sin(W.t * 5) * .15 : .8; cx.save(); cx.translate(px, py); cx.save(); cx.rotate(a); cx.scale(q, q); cx.fillStyle = c; cx.beginPath(); cx.moveTo(15, 0); cx.lineTo(-8, 10); cx.lineTo(-3, 0); cx.lineTo(-8, -10); cx.fill(); cx.restore(); cx.font = '600 13px Oxanium,sans-serif'; cx.textAlign = px > VW - 90 ? 'right' : px < 90 ? 'left' : 'center'; const ty = py > VH / 2 ? -17 : 26; cx.fillStyle = '#05080f'; cx.fillText(t.n, 1, ty + 1); cx.fillStyle = c; cx.fillText(t.n, 0, ty); cx.restore(); }
+  if (!paused || W.warp > 0) for (const t of W.things) { if (t.dim) continue; const goal = goalThing(t), dx = (t.x - camx) * Z, dy = (t.y - camy) * Z; if (Math.abs(dx) < VW / 2 - 20 && Math.abs(dy) < VH / 2 - 20) continue; if (!goal && !['port', 'lantern', 'pod', 'probe', 'signal'].includes(t.kind) && !W.reveal) continue; const L = VW < 700 ? 26 : 34, hw = VW / 2 - L, hh = VH / 2 - (VW < 700 ? 150 : 60), k = Math.min(hw / Math.abs(dx || 1), hh / Math.abs(dy || 1)), px = VW / 2 + dx * k, py = VH / 2 + dy * k, a = Math.atan2(dy, dx), c = goal ? '#f0a860' : t.kind === 'signal' ? '#c9a7ff' : t.kind === 'port' ? '#d9d2c4' : '#9fc4cc', q = goal ? 1 + Math.sin(W.t * 5) * .15 : .8;
+    if (t.kind === 'port') {
+      if (!paused && W.warp <= 0) showEdgePort(t, px, py, dx, dy);
+      continue;
+    }
+    cx.save(); cx.translate(px, py); cx.save(); cx.rotate(a); cx.scale(q, q); cx.fillStyle = c; cx.beginPath(); cx.moveTo(15, 0); cx.lineTo(-8, 10); cx.lineTo(-3, 0); cx.lineTo(-8, -10); cx.fill(); cx.restore(); cx.font = '600 13px Oxanium,sans-serif'; cx.textAlign = px > VW - 90 ? 'right' : px < 90 ? 'left' : 'center'; const ty = py > VH / 2 ? -17 : 26; cx.fillStyle = '#05080f'; cx.fillText(t.n, 1, ty + 1); cx.fillStyle = c; cx.fillText(t.n, 0, ty);
+    cx.restore();
+  }
+  edgePortButton.hidden = !edgePort;
   if (stick.on) { cx.globalAlpha = .55; cx.strokeStyle = '#9fc4cc'; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(stick.x, stick.y, 56, 0, TAU); cx.stroke(); cx.fillStyle = '#9fc4cc'; cx.beginPath(); cx.arc(stick.x + IN.mx * 46, stick.y + IN.my * 46, 23, 0, TAU); cx.fill(); cx.globalAlpha = 1; }
   if (W.warp > 0) { const q = 1 - Math.abs(W.warp / W.warpMax - .4) / .6, al = clamp(q * 1.3, 0, 1); if (lowMotion) { cx.fillStyle = alpha('#0b1420', al); cx.fillRect(0, 0, VW, VH); } else { cx.fillStyle = alpha('#0b1420', al * .8); cx.fillRect(0, 0, VW, VH); cx.save(); cx.translate(VW / 2, VH / 2); cx.globalCompositeOperation = 'lighter'; const r = rng(5); for (let k = 0; k < 130; k++) { const a = r() * TAU, b = ((r() + W.t * 1.4) % 1), d0 = b * b * VW * .8 + 20; cx.strokeStyle = alpha(['#8fe8ff', '#ffd9a0', '#ffffff'][k % 3], al * .8); cx.lineWidth = 1 + b * 3; cx.beginPath(); cx.moveTo(Math.cos(a) * d0, Math.sin(a) * d0); cx.lineTo(Math.cos(a) * d0 * (1 + .5 * al), Math.sin(a) * d0 * (1 + .5 * al)); cx.stroke(); } cx.restore(); } }
 }
 const rad = document.getElementById('radar'), rx = rad.getContext('2d');
-function radar() { const w = rad.width, m = w / 2, R = 1500 + S.up.scan * 300, k = (m - 6) / R, s = W.ship; rx.clearRect(0, 0, w, w); rx.save(); rx.beginPath(); rx.arc(m, m, m - 3, 0, TAU); rx.fillStyle = '#0a0d10d8'; rx.fill(); rx.clip(); rx.strokeStyle = '#8fb3bd2a'; rx.lineWidth = 2; for (const q of [.33, .66]) { rx.beginPath(); rx.arc(m, m, m * q, 0, TAU); rx.stroke(); } const a = W.t * 1.3; const g = rx.createConicGradient ? rx.createConicGradient(a, m, m) : null; if (g) { g.addColorStop(0, '#8fb3bd00'); g.addColorStop(.85, '#8fb3bd00'); g.addColorStop(1, '#8fb3bd3a'); rx.fillStyle = g; rx.fillRect(0, 0, w, w); } const dot = (x, y, c, r) => { let dx = (x - s.x) * k, dy = (y - s.y) * k; const d = hyp(dx, dy); if (d > m - 10) { dx *= (m - 10) / d; dy *= (m - 10) / d; r *= .7; } rx.fillStyle = c; rx.beginPath(); rx.arc(m + dx, m + dy, r, 0, TAU); rx.fill(); }; for (const o of W.ast) if (hyp(o.x - s.x, o.y - s.y) < R) dot(o.x, o.y, '#d08a5b99', 2.5); dot(0, 0, W.D.sun, 9); for (const t of W.things) dot(t.x, t.y, t.kind === 'port' ? '#ffd9a0' : t.kind === 'world' ? '#7fb4e6' : '#8fffd8', t.kind === 'world' ? 5 : 6.5); for (const e of W.en) if (hyp(e.x - s.x, e.y - s.y) < R) dot(e.x, e.y, e.calm > 0 ? '#63e6be' : '#ff6f7d', 4); rx.translate(m, m); rx.rotate(s.a); rx.fillStyle = '#fff'; rx.beginPath(); rx.moveTo(9, 0); rx.lineTo(-6, 6); rx.lineTo(-6, -6); rx.fill(); rx.restore(); rx.strokeStyle = '#7d929a'; rx.lineWidth = 3; rx.beginPath(); rx.arc(m, m, m - 3, 0, TAU); rx.stroke(); }
+function radar() { const w = rad.width, m = w / 2, R = 1500 + S.up.scan * 300, k = (m - 6) / R, s = W.ship; rx.clearRect(0, 0, w, w); rx.save(); rx.beginPath(); rx.arc(m, m, m - 3, 0, TAU); rx.fillStyle = '#0a0d10d8'; rx.fill(); rx.clip(); rx.strokeStyle = '#8fb3bd2a'; rx.lineWidth = 2; for (const q of [.33, .66]) { rx.beginPath(); rx.arc(m, m, m * q, 0, TAU); rx.stroke(); } const a = W.t * 1.3; const g = rx.createConicGradient ? rx.createConicGradient(a, m, m) : null; if (g) { g.addColorStop(0, '#8fb3bd00'); g.addColorStop(.85, '#8fb3bd00'); g.addColorStop(1, '#8fb3bd3a'); rx.fillStyle = g; rx.fillRect(0, 0, w, w); } const dot = (x, y, c, r) => { let dx = (x - s.x) * k, dy = (y - s.y) * k; const d = hyp(dx, dy); if (d > m - 10) { dx *= (m - 10) / d; dy *= (m - 10) / d; r *= .7; } rx.fillStyle = c; rx.beginPath(); rx.arc(m + dx, m + dy, r, 0, TAU); rx.fill(); }; for (const o of W.ast) if (hyp(o.x - s.x, o.y - s.y) < R) dot(o.x, o.y, '#d08a5b99', 2.5); dot(0, 0, W.D.sun, 9); for (const t of W.things) if (!t.dim) dot(t.x, t.y, t.kind === 'signal' ? '#c9a7ff' : t.kind === 'port' ? '#ffd9a0' : t.kind === 'world' ? '#7fb4e6' : '#8fffd8', t.kind === 'world' ? 5 : 6.5); for (const e of W.en) if (hyp(e.x - s.x, e.y - s.y) < R) dot(e.x, e.y, e.calm > 0 ? '#63e6be' : '#ff6f7d', 4); rx.translate(m, m); rx.rotate(s.a); rx.fillStyle = '#fff'; rx.beginPath(); rx.moveTo(9, 0); rx.lineTo(-6, 6); rx.lineTo(-6, -6); rx.fill(); rx.restore(); rx.strokeStyle = '#7d929a'; rx.lineWidth = 3; rx.beginPath(); rx.arc(m, m, m - 3, 0, TAU); rx.stroke(); }
 
 let last = 0, fr = 0;
 function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (running) { if (!paused && !A.isAsking()) update(dt); if (!document.body.classList.contains('full')) { draw(); if (fr++ % 3 === 0) radar(); } else if (mapOpen) drawMap(); } requestAnimationFrame(loop); }
@@ -897,15 +1427,60 @@ function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; i
 /* ---------- input ---------- */
 const stick = { on: false, x: 0, y: 0, id: null }; let tap = null;
 const toWorld = (x, y) => ({ x: (x - VW / 2) / Z + W.cx, y: (y - VH / 2) / Z + W.cy });
-function engage(t) { W.apT = 0; W.park = null; W.side = 0; IN.go = t; Snd.sfx('ui'); }
-function goKey() { const s = W.ship, f = aimAt(); if (f) return engage(f); const t = W.things.filter(t => t.art || t.mdl).sort((a, b) => hyp(a.x - s.x, a.y - s.y) - a.r - hyp(b.x - s.x, b.y - s.y) + b.r)[0]; if (t) engage(t); }
+function engage(t, dock = false) {
+  W.apT = 0; W.park = null; W.side = 0; IN.go = t;
+  IN.dockTarget = dock ? t : null;
+  Snd.sfx('ui');
+}
+function autopilotToPort(port = W.things.find(t => t.kind === 'port')) {
+  if (!port || paused || W.warp > 0) return;
+  engage(port, true);
+  hud(true);
+}
+function togglePortAutopilot() {
+  if (paused || W.warp > 0) return;
+  if (IN.dockTarget) {
+    IN.go = IN.dockTarget = null;
+    hud(true);
+  } else {
+    autopilotToPort();
+  }
+}
+function portAt(x, y, point) {
+  for (let i = portLabels.length - 1; i >= 0; i--) {
+    const b = portLabels[i];
+    if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return b.port;
+  }
+  return W.things.find(t => t.kind === 'port' && hyp(t.x - point.x, t.y - point.y) < t.r * (t.station ? 1.65 : 1) + 18 / Z);
+}
+function goKey() { const s = W.ship, f = aimAt(); if (f) return engage(f); const t = W.things.filter(t => t.art || t.mdl || t.kind === 'signal' && !t.dim).sort((a, b) => hyp(a.x - s.x, a.y - s.y) - a.r - hyp(b.x - s.x, b.y - s.y) + b.r)[0]; if (t) engage(t); }
 cv.addEventListener('wheel', e => { W.uz = clamp((W.uz || 1) * (e.deltaY < 0 ? 1.1 : .91), .5, 1.9); resize(); }, { passive: true });
 cv.addEventListener('pointerdown', e => { Snd.start(); if (paused) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} tap = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; if (e.pointerType === 'mouse') IN.mouse = { x: e.clientX, y: e.clientY }; else if (!stick.on) { stick.on = true; stick.id = e.pointerId; stick.x = e.clientX; stick.y = e.clientY; IN.mx = IN.my = 0; } });
 cv.addEventListener('pointermove', e => { if (IN.mouse && e.pointerType === 'mouse') IN.mouse = { x: e.clientX, y: e.clientY }; if (stick.on && e.pointerId === stick.id) { const dx = e.clientX - stick.x, dy = e.clientY - stick.y, d = hyp(dx, dy), q = Math.min(1, d / 52); if (d > 6) { IN.mx = dx / d * q; IN.my = dy / d * q; } } });
-const up = e => { if (e.pointerType === 'mouse') IN.mouse = null; if (e.pointerId === stick.id) { stick.on = false; stick.id = null; IN.mx = IN.my = 0; } if (tap && tap.id === e.pointerId && performance.now() - tap.t < 280 && hyp(e.clientX - tap.x, e.clientY - tap.y) < 14) { const p = toWorld(e.clientX, e.clientY), b = W.en.find(o => hyp(o.x - p.x, o.y - p.y) < o.r + 34 / Z); if (b) { engage(b); tap = null; return; } const t = W.things.find(t => hyp(t.x - p.x, t.y - p.y) < t.r + 40); if (t) engage(t); } tap = null; };
-cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+function releasePointer(e) {
+  if (e.pointerType === 'mouse') IN.mouse = null;
+  if (e.pointerId === stick.id) {
+    stick.on = false; stick.id = null; IN.mx = IN.my = 0;
+  }
+  if (tap?.id !== e.pointerId) return;
+  const clicked = e.type === 'pointerup' && !paused && W.warp <= 0
+    && performance.now() - tap.t < 280 && hyp(e.clientX - tap.x, e.clientY - tap.y) < 14;
+  tap = null;
+  if (!clicked) return;
+  const point = toWorld(e.clientX, e.clientY);
+  const port = portAt(e.clientX, e.clientY, point);
+  if (port) return autopilotToPort(port);
+  const freighter = nearbyFreighter(point);
+  if (freighter) return hailFreighter(freighter);
+  const bot = W.en.find(o => hyp(o.x - point.x, o.y - point.y) < o.r + 34 / Z);
+  if (bot) return engage(bot);
+  const target = W.things.find(t => !t.dim && hyp(t.x - point.x, t.y - point.y) < t.r + 40);
+  if (target) engage(target);
+}
+cv.addEventListener('pointerup', releasePointer);
+cv.addEventListener('pointercancel', releasePointer);
 const KM = { ArrowUp: 'w', ArrowDown: 's', ArrowLeft: 'a', ArrowRight: 'd', KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', KeyX: 'x' };
-addEventListener('keydown', e => { if (A.isAsking() || e.target.matches('input,textarea')) return; if (e.code === 'Escape') { if (running && panelOpen()) ACT.close(); else if (running) ACT.menu(); return; } if (paused) { if (e.code === 'KeyM' && mapOpen) ACT.close(); return; } if (KM[e.code]) { IN.keys[KM[e.code]] = 1; e.preventDefault(); } if (e.code === 'Space') { IN.fire = true; Snd.start(); e.preventDefault(); } if (e.repeat) return; if (e.code === 'KeyE' || e.code === 'Enter') { e.preventDefault(); use(); } if (e.code === 'KeyQ') ability(); if (e.code === 'KeyG') goKey(); if (e.code === 'KeyM') ACT.map(); if (e.code === 'KeyJ') hop(); if (e.code === 'KeyF') ACT.fleet(); if (e.code === 'KeyL') ACT.log(); if (/Digit[123]/.test(e.code)) ACT.focus(+e.code.slice(5) - 1); });
+addEventListener('keydown', e => { if (A.isAsking() || e.target.matches('input,textarea')) return; if ((e.code === 'Enter' || e.code === 'Space') && e.target.closest('button,a')) return; if (e.code === 'Escape') { if (running && panelOpen()) ACT.close(); else if (running) ACT.menu(); return; } if (paused) { if (e.code === 'KeyM' && mapOpen) ACT.close(); return; } if (KM[e.code]) { IN.keys[KM[e.code]] = 1; e.preventDefault(); } if (e.code === 'Space') { IN.fire = true; Snd.start(); e.preventDefault(); } if (e.repeat) return; if (e.code === 'KeyE' || e.code === 'Enter') { e.preventDefault(); use(); } if (e.code === 'KeyQ') ability(); if (e.code === 'KeyG') goKey(); if (e.code === 'KeyP') togglePortAutopilot(); if (e.code === 'KeyR') hailFreighter(); if (e.code === 'KeyM') ACT.map(); if (e.code === 'KeyJ') hop(); if (e.code === 'KeyF') ACT.fleet(); if (e.code === 'KeyL') ACT.log(); if (/Digit[123]/.test(e.code)) ACT.focus(+e.code.slice(5) - 1); });
 addEventListener('keyup', e => { if (KM[e.code]) IN.keys[KM[e.code]] = 0; if (e.code === 'Space') IN.fire = false; });
 const letGo = () => { IN.keys = {}; IN.fire = false; IN.brake = false; Snd.eng(0, 0); IN.mouse = null; IN.mx = IN.my = 0; stick.on = false; };
 addEventListener('blur', letGo); document.addEventListener('visibilitychange', () => { if (document.hidden) { letGo(); if (running) save(); } }); addEventListener('pagehide', () => running && save());
@@ -914,10 +1489,12 @@ addEventListener('blur', letGo); document.addEventListener('visibilitychange', (
 const $ = id => document.getElementById(id);
 const panel = $('panel'), panelOpen = () => !panel.hidden;
 let mapOpen = false, dock = null, tab = 'trade', qty = 5, modalNext = null;
-function show(html, cls = '') { letGo(); panel.className = cls; panel.innerHTML = '<div class="box">' + html + '</div>'; panel.hidden = false; paused = true; document.body.classList.toggle('full', cls.includes('wide')); document.body.classList.add('panel'); panel.firstChild.scrollTop = 0; panel.querySelectorAll('canvas[data-face]').forEach(c => { const [f, s] = c.dataset.face.split('|'); portrait(c, f, +s); }); const b = panel.querySelector('.go,button'); if (b && !isTouch) b.focus({ preventScroll: true }); }
+function show(html, cls = '') { letGo(); panel.className = cls; panel.innerHTML = '<div class="box">' + html + '</div>'; panel.hidden = false; paused = true; document.body.classList.toggle('full', cls.includes('wide')); document.body.classList.add('panel'); panel.firstChild.scrollTop = 0; faces([...panel.querySelectorAll('canvas[data-face]')]); const b = panel.querySelector('.go,button'); if (b && !isTouch) b.focus({ preventScroll: true }); }
+/* draw portraits one at a time, so opening a screen never waits on them */
+function faces(q) { const c = q.shift(); if (!c) return; const [f, s] = c.dataset.face.split('|'); if (faceC[f + +s]) { portrait(c, f, +s); faces(q); } else setTimeout(() => { if (c.isConnected) portrait(c, f, +s); faces(q); }, 40); }
 const modal = h => show(h, 'mid');
 function hide() { panel.hidden = true; panel.innerHTML = ''; paused = false; mapOpen = false; dock = null; document.body.classList.remove('full', 'panel'); last = performance.now(); A.stopSpeaking(); hud(true); }
-const face = (f, s, w = 72) => `<canvas class="face" width="280" height="280" style="width:${w}px;height:${w}px" data-face="${f}|${s}"></canvas>`;
+const face = (f, s, w = 72) => `<canvas class="face" width="400" height="400" style="width:${w}px;height:${w}px" data-face="${f}|${s}"></canvas>`;
 const shipPic = k => `<img class="spic" alt="" src="${BAKED[k]}">`;
 const sayBtn = t => A.canSpeak() ? `<button class="say" data-a="speak" data-v="${esc(t)}">${ic('speak')}Read it to me</button>` : '';
 function toast(t, i = 'star') { const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = ic(i) + '<span>' + esc(t) + '</span>'; const box = $('toasts'); box.append(d); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => d.remove(), 4200); }
@@ -944,6 +1521,32 @@ const STEPS = [
 const step = () => STEPS[S.step];
 function checkSteps() { let n = 0; while (step() && step().ok() && n++ < 12) { const c = step().cr; S.step++; if (c) { S.cr += c; toast('Objective complete: +' + c + ' credits', 'flag'); } if (step() && step().lan) revealLantern(); } }
 function revealLantern() { if (S.lan > 8 || S.done) return; const t = lanS().i, d = bfsD(t); const from = Object.keys(S.vis).map(Number).sort((a, b) => d[a] - d[b])[0]; (route(from, t) || []).forEach(i => S.chart[i] = 1); }
+const sortieReady = () => S.sortie.disabled >= SORTIE_TIERS[S.sortie.perks.length];
+function sortieChoices() {
+  const random = rng(S.sortie.seed + S.sortie.perks.length * 7919);
+  return Object.keys(SORTIE_PERKS).filter(key => !hasSortiePerk(key))
+    .map(key => ({ key, order: random() })).sort((a, b) => a.order - b.order)
+    .slice(0, 3).map(choice => choice.key);
+}
+function openSortie() {
+  if (!sortieReady() || paused || W.warp > 0) return;
+  const cards = sortieChoices().map(key => {
+    const perk = SORTIE_PERKS[key];
+    return `<div class="card"><h3>${perk.name}</h3><p>${perk.description}</p><button class="go" data-a="takeSortie" data-v="${key}" aria-label="Equip ${perk.name}">Equip</button></div>`;
+  }).join('');
+  show(`<div class="hd"><h2>Sortie upgrade</h2><button data-a="close" aria-label="Close">${ic('x')}</button></div>
+    <div class="body"><p>Equip one upgrade for this sortie. It lasts until you dock or call a tow.</p><div class="cards">${cards}</div></div>`, 'side');
+}
+function takeSortie(key) {
+  if (!sortieReady() || !sortieChoices().includes(key)) return;
+  const previousShield = C.sh;
+  S.sortie.perks.push(key);
+  calc();
+  W.sh += C.sh - previousShield;
+  save();
+  hide();
+  toast(SORTIE_PERKS[key].name + ' equipped', 'wrench');
+}
 const goalThing = t => { const s = step(); if (!s || !s.k) return t.kind === 'pod' || t.kind === 'probe'; return t.kind === s.k && (!s.sys || s.sys() === S.sys); };
 
 /* ---------- heads-up display ---------- */
@@ -952,19 +1555,174 @@ function hud(force) {
   $('hullB').style.width = S.hull / C.hull * 100 + '%'; $('shB').style.width = W.sh / C.sh * 100 + '%'; $('fuB').style.width = S.fuel / C.fuel * 100 + '%'; set('fuT', Math.floor(S.fuel + .01) + ' fuel'); $('fuT').parentNode.classList.toggle('low', S.fuel < 1);
   set('crT', fmt(S.cr)); set('cgT', used() + '/' + C.cargo); if (force) { set('coT', fmt(A.coins())); set('sysT', G.S[S.sys].n); }
   const st = step(); set('goalT', st ? st.t() : 'The road is lit. The Reach is yours.');
+  $('wantedStatus').hidden = !S.piracy.heat && !S.piracy.cargo;
+  set('wantedStatus', (S.piracy.heat ? 'Wanted ' + S.piracy.heat + '/' + MAX_HEAT + ' · ' : '') + S.piracy.cargo + ' raided cargo' + (S.piracy.cargo ? ' · worth ' + fmt(raidedWorth()) : '') + (W.jam > 0 ? ' · Jump jammed' : ''));
+  $('hailFreighter').hidden = !W.freighter || W.warp > 0;
+  $('sortieBtn').hidden = !sortieReady() || W.warp > 0;
+  $('sortieStatus').hidden = !S.sortie.disabled;
+  set('sortieStatus', fmt(S.sortie.salvage) + ' salvage to bank · ' + S.sortie.perks.length + ' equipped');
+  const port = W.things.find(t => t.kind === 'port');
+  $('autoPort').hidden = !port || W.warp > 0 || (W.near === port && !IN.dockTarget);
+  set('autoPortT', IN.dockTarget ? 'Cancel autopilot' : 'Autopilot to port');
   set('spdT', Math.round(W.spd || 0) + ' m/s'); set('navT', W.nav || ''); const nx = S.course && S.course[0]; $('hopB').hidden = !(nx !== null && nx !== undefined && G.S[S.sys].l.includes(nx)); if (!$('hopB').hidden) set('hopT', 'Jump to ' + G.S[nx].n);
-  const n = W.near, b = $('useB'); let l = ''; if (n) l = n.kind === 'port' ? 'Dock at ' + n.n : n.kind === 'world' ? (S.exp[S.sys + ':' + n.k] ? (S.post[S.sys] ? 'Visit your outpost' : 'Land on ' + n.n) : 'Explore ' + n.n) : n.kind === 'wreck' ? (S.exp[S.sys + ':w'] ? '' : 'Board the empty station') : n.kind === 'lantern' ? (G.S[S.sys].lan < S.lan ? 'Visit the lantern' : G.S[S.sys].lan === S.lan ? 'Approach the beacon' : 'Inspect the beacon') : 'Locking on…'; else if (W.scoop) l = 'Scooping fuel…'; b.hidden = !l; set('useT', l); b.disabled = !n || n.kind === 'pod' || n.kind === 'probe';
+  const n = W.near, b = $('useB'); let l = ''; if (n) l = n.kind === 'port' ? 'Dock at ' + n.n : n.kind === 'world' ? (S.exp[S.sys + ':' + n.k] ? (S.post[S.sys] ? 'Visit your outpost' : 'Land on ' + n.n) : 'Explore ' + n.n) : n.kind === 'signal' ? 'Investigate the signal' : n.kind === 'wreck' ? (S.exp[S.sys + ':w'] ? '' : 'Board the empty station') : n.kind === 'lantern' ? (G.S[S.sys].lan < S.lan ? 'Visit the lantern' : G.S[S.sys].lan === S.lan ? 'Approach the beacon' : 'Inspect the beacon') : 'Locking on…'; else if (W.scoop) l = 'Scooping fuel…'; b.hidden = !l; set('useT', l); b.disabled = !n || n.kind === 'pod' || n.kind === 'probe';
   const p = PATHS[S.path]; if (p) { $('abB').style.setProperty('--c', p.c); $('abB').style.setProperty('--q', (1 - W.ab / p.cd) * 360 + 'deg'); set('abT', W.ab > 0 ? Math.ceil(W.ab) + 's' : p.ab); } document.querySelectorAll('#focus button').forEach((e, i) => e.setAttribute('aria-pressed', i === S.focus));
 }
 function hop() { if (S.course && S.course.length) jump(S.course[0]); }
 function use() {
-  const n = W.near; if (!n || W.warp > 0) return; Snd.sfx('ui'); if (n.kind === 'port') return openDock(n);
+  const n = W.near; if (!n || W.warp > 0) return; Snd.sfx('ui'); if (n.kind === 'signal') return openSignal(n); if (n.kind === 'port') return openDock(n);
   if (n.kind === 'lantern') return openLantern(); if (n.kind === 'wreck' && !S.exp[S.sys + ':w']) { S.exp[S.sys + ':w'] = 1; return openEnc(pickEnc('wreck')); }
   if (n.kind === 'world') { const k = S.sys + ':' + n.k; if (!S.exp[k]) { S.exp[k] = 1; addXP('explorer', 12); return openEnc(pickEnc('land', n.type), n); } openWorld(n); }
 }
 
+/* ---------- freighters and frontier patrols ---------- */
+let hailedFreighter = null;
+let heldPort = null;
+function nearbyFreighter(point = W.ship) {
+  const s = W.ship;
+  let nearest = null, distance = point === s ? RAID_RANGE : 52 / Z;
+  for (const freighter of W.npc) {
+    if (!freighter.freighter || freighter.raided || hyp(freighter.x - s.x, freighter.y - s.y) >= RAID_RANGE) continue;
+    const gap = hyp(freighter.x - point.x, freighter.y - point.y);
+    if (gap < distance) { distance = gap; nearest = freighter; }
+  }
+  return nearest;
+}
+
+function hailFreighter(freighter = nearbyFreighter()) {
+  if (!freighter || paused || W.warp > 0) return;
+  hailedFreighter = freighter;
+  const h = HAULS[freighter.haul || 'bulk'], odds = decoyOdds(freighter) + h.guard * .3 + S.piracy.heat * .09;
+  const fence = G.S.filter(o => fencePort(o) && known(o.i)).sort((a, b) => bfsD(S.sys)[a.i] - bfsD(S.sys)[b.i])[0];
+  modal(`<h2>Freighter on comms</h2><p><b>${h.n}</b>, about ${fmt(h.v)} credits a crate. Risk: <b>${odds < .2 ? 'moderate' : odds < .45 ? 'high' : 'extreme'}</b>${h.guard === 1 ? ', armed escort' : h.guard ? ', may have an escort' : ''}.</p>
+    <p>Take the whole haul and the patrols come at once, with your jump drive jammed until you get clear. A quick cut is half the crates, and they might not call it in. Lose your ship and you lose every raided crate.</p>
+    <p>${fence ? 'Nearest buyer you know: ' + esc(fence.n) + (fence.i === S.sys ? ', right here.' : ', ' + bfsD(S.sys)[fence.i] + ' jumps.') : 'You haven\'t found a salvage colony to sell to yet.'}</p>
+    <button class="go" data-a="raidFreighter" data-v="all">Take the whole haul</button><button data-a="raidFreighter" data-v="cut">Take a quick cut</button><button data-a="close">Let it pass</button>`);
+}
+
+function callPatrol(seconds) {
+  S.piracy.heat = Math.min(MAX_HEAT, S.piracy.heat + 1);
+  W.distress = true; W.quiet = 0; W.jam = age() === 'little' ? 5 : 10 + S.piracy.heat * 3;
+  W.patrolTimer = Math.min(W.patrolTimer, seconds);
+}
+function raidFreighter(v) {
+  const freighter = hailedFreighter;
+  hailedFreighter = null;
+  if (!freighter || freighter.raided || !W.npc.includes(freighter) || hyp(freighter.x - W.ship.x, freighter.y - W.ship.y) >= RAID_RANGE) return;
+  const haul = HAULS[freighter.haul || 'bulk'], cut = v === 'cut', kid = age() === 'little', f = G.S[S.sys].f;
+  const decoy = Math.random() < decoyOdds(freighter) * (kid ? .5 : 1);
+  freighter.raided = true;
+  freighter.w = 0;
+  freighter.a = Math.atan2(freighter.y - W.ship.y, freighter.x - W.ship.x);
+  W.freighter = null;
+  hide();
+  if (decoy) {
+    callPatrol(.5); save(); Snd.sfx('zap');
+    toast('It was a patrol decoy. The hold is empty.', 'radio');
+    return;
+  }
+  const full = 4 + Math.floor(Math.random() * 3), n = cut ? Math.ceil(full / 2) : full, first = W.loot.length;
+  drop(freighter.x, freighter.y, 'raided', n);
+  const worth = Math.round(haul.v * (1 + G.S[S.sys].h * .03) * rnd(.9, 1.1));
+  for (const l of W.loot.slice(first)) l.v = worth;
+  S.piracy.raids++;
+  const escort = Math.random() < haul.guard * (cut ? .6 : 1);
+  if (cut && !escort && Math.random() < .5) { save(); toast('Quick and quiet. They didn\'t call it in.', 'box'); return; }
+  S.rep[f] = Math.max(-30, (S.rep[f] || 0) - 4); // word gets around, and prices follow
+  callPatrol(Math.max(2.5, 7 - S.piracy.heat));
+  if (escort) for (let k = 0; k < (kid ? 1 : 2); k++) addBot(k ? 'zip' : 'bolt', freighter.x + rnd(-160, 160), freighter.y + rnd(-160, 160), Math.min(4, S.piracy.heat), 'patrol');
+  save();
+  toast(escort ? 'Escort breaking cover. Distress call sent.' : 'Distress call sent. Patrols responding.', 'radio');
+}
+
+function updatePatrols(dt) {
+  const heat = S.piracy.heat;
+  if (!heat) return;
+  const guarded = protectedPort(G.S[S.sys]);
+  const patrol = W.en.filter(e => e.patrol && !e.gone);
+  if (patrol.length) {
+    const close = patrol.some(e => hyp(e.x - W.ship.x, e.y - W.ship.y) < 1100);
+    W.patrolLost = close ? 0 : W.patrolLost + dt;
+    if (W.patrolLost < 10) return;
+    W.en = W.en.filter(e => !e.patrol);
+    if (IN.go?.patrol) IN.go = null;
+    W.patrolLost = 0;
+    W.patrolTimer = 28;
+    if (!guarded) W.quiet = 40;
+    toast('Patrol contact lost', 'radio');
+  }
+  if (guarded || W.distress || heat >= 3 && W.quiet < 40) {
+    W.patrolTimer -= dt;
+    if (W.patrolTimer > 0) return;
+    const ship = W.ship;
+    const angle = hyp(ship.x, ship.y) > 900 ? Math.atan2(-ship.y, -ship.x) : rnd(TAU);
+    const amount = age() === 'little' ? Math.min(2, heat) : Math.min(5, heat + 1);
+    for (let i = 0; i < amount; i++) {
+      const heading = angle + (i - (amount - 1) / 2) * .24;
+      addBot(i >= 2 ? 'chunk' : heat >= 2 ? 'bolt' : 'zip',
+        ship.x + Math.cos(heading) * 780, ship.y + Math.sin(heading) * 780, Math.min(4, heat), 'patrol');
+    }
+    W.distress = false;
+    W.patrolTimer = 24 - heat * 2;
+    if (!guarded) W.quiet = 40;
+    toast('Patrol closing in', 'radio');
+    return;
+  }
+  W.quiet += dt;
+  if (W.quiet >= 45) {
+    S.piracy.heat--;
+    W.quiet = S.piracy.heat >= 3 ? 40 : 0;
+    save();
+    toast(S.piracy.heat ? 'Wanted level reduced' : 'The patrols lost your trail', 'radio');
+  }
+}
+
+function clearAtPort(pay) {
+  if (!heldPort || !W.things.includes(heldPort)) return;
+  const fine = bountyFine();
+  if (pay ? S.cr < fine : fine > 0 && S.cr >= fine) return;
+  const port = heldPort;
+  heldPort = null;
+  if (pay) S.cr -= fine;
+  else S.cr -= Math.min(fine, Math.floor(S.cr * .2));
+  S.piracy.heat = 0;
+  S.piracy.cargo = S.piracy.value = 0;
+  W.distress = false;
+  W.quiet = 0;
+  W.en = W.en.filter(e => !e.patrol);
+  W.loot = W.loot.filter(l => l.g !== 'raided');
+  if (IN.go?.patrol) IN.go = null;
+  openDock(port);
+}
+
+function fenceCargo() {
+  if (!dock || !fencePort(G.S[S.sys]) || !S.piracy.cargo) return;
+  const sale = raidedWorth();
+  S.piracy.cargo = S.piracy.value = 0;
+  S.cr += sale;
+  save();
+  drawDock(1);
+  toast('Raided cargo sold for ' + fmt(sale) + ' credits', 'coin');
+}
+
 /* ---------- docking ---------- */
 function openDock(p) {
+  if (protectedPort(G.S[S.sys]) && (S.piracy.heat || S.piracy.cargo)) {
+    heldPort = p;
+    const fine = bountyFine();
+    const reduced = Math.min(fine, Math.floor(S.cr * .2));
+    modal(`<h2>Port security</h2><p>Authorities will clear you to dock after you surrender any raided cargo and settle your record. You can turn away and look for a salvage colony instead.</p>
+      ${fine && fine <= S.cr
+        ? `<button class="go" data-a="settlePiracy">Pay ${fmt(fine)} credits and clear your record</button>`
+        : `<button class="go" data-a="surrenderCargo">Stand down${reduced ? ' · ' + fmt(reduced) + ' credits' : ''}</button>`}
+      <button data-a="close">Turn away</button>`);
+    return;
+  }
+  const banked = S.sortie.salvage;
+  S.sortie = freshSortie();
+  S.cr += banked;
+  calc();
+  if (banked) toast('Banked ' + fmt(banked) + ' salvage credits', 'coin');
   dock = p; const s = G.S[S.sys]; tab = 'trade'; const cost = Math.round((C.fuel - S.fuel) * 10 + (C.hull - S.hull) * 1.2), pay = age() === 'little' ? 0 : Math.min(cost, Math.round(S.cr * .12)); S.cr -= pay; S.fuel = C.fuel; S.hull = C.hull; W.sh = C.sh; S.docked = 1;
   const got = S.miss.filter(m => m.k === 'rescue' && m.got || m.k === 'deliver' && m.at === S.sys || m.k === 'mine' && m.from === S.sys && (S.cargo.ore || 0) >= m.n); got.forEach(m => { if (m.k === 'mine') give('ore', -m.n); finishJob(m); }); checkSteps(); if (cost > 3) toast('Fueled and fixed' + (pay ? ' for ' + fmt(pay) + ' credits' : ', free!'), 'wrench'); save(); drawDock();
 }
@@ -972,9 +1730,9 @@ function remember(i) { S.seen[i] = {}; GK.forEach(g => S.seen[i][g] = Math.round
 function drawDock(keep) {
   const s = G.S[S.sys], F = FOLK[s.f], sc = keep && panel.firstChild ? panel.firstChild.scrollTop : 0; remember(S.sys); const hire = s.crew && !S.crew.includes(s.crew);
   const T = { trade: ['Trade', 'box'], jobs: ['Contracts', 'flag'], yard: ['Shipyard', 'wrench'], crew: ['Crew', 'people'], comms: ['Signals', 'radio'] };
-  show(`<div class="scene"><canvas id="scn" width="1000" height="330"></canvas><div class="cap">${face(s.f, s.seed, 92)}<div><h2>${esc(dock.n)}</h2><p>${F.n} · ${ECO[s.eco].n}</p></div></div></div>
+  show(`<div class="scene"><canvas id="scn" width="1000" height="330"></canvas><div class="cap">${face(s.f, s.seed, 104)}<div><h2>${esc(dock.n)}</h2><p>${F.n} · ${ECO[s.eco].n}</p></div></div></div>
   <div class="tabs" role="tablist">${Object.keys(T).map(k => `<button role="tab" aria-selected="${k === tab}" data-a="tab" data-v="${k}">${ic(T[k][1])}<span>${T[k][0]}</span>${k === 'crew' && hire || k === 'comms' && commsReady() ? '<i></i>' : ''}</button>`).join('')}</div>
-  <div class="strip"><span>${ic('coin')}<b>${fmt(S.cr)}</b><u>credits</u></span><span>${ic('box')}<b>${used()}/${C.cargo}</b><u>cargo</u></span><button class="go" data-a="close">Undock</button></div><div class="body">${TABS[tab]()}</div>`, 'wide');
+  <div class="strip"><span>${ic('coin')}<b>${fmt(S.cr)}</b><u>credits</u></span><span>${ic('box')}<b>${used()}/${C.cargo}</b><u>cargo</u></span><button class="go" data-a="close">Undock</button></div><div class="body">${fencePort(s) && S.piracy.cargo ? `<button class="go" data-a="fenceCargo">Sell ${S.piracy.cargo} raided cargo · ${fmt(raidedWorth())} credits${S.piracy.heat ? ' (hot goods +' + Math.round(S.piracy.heat * HOT * 100) + '%)' : ''}</button>` : ''}${TABS[tab]()}</div>`, 'wide');
   scene($('scn'), ECO[s.eco].scene, s.seed, { port: 1, ship: S.ships[S.flag] }); if (keep) panel.firstChild.scrollTop = sc;
 }
 function bestSpot(g) { const D = bfsD(S.sys); return G.S.filter(s => s.i !== S.sys && s.port && known(s.i) && ECO[s.eco].hi.includes(g)).sort((a, b) => D[a.i] - D[b.i])[0]; }
@@ -990,12 +1748,12 @@ const TABS = {
   yard() {
     return `<h3 class="sec">Upgrades</h3><p class="lead">These help every ship in your fleet.</p><div class="cards">` + Object.keys(UPS).map(k => { const u = UPS[k], l = S.up[k], c = upCost(k); return `<div class="card"><h3>${u.n}</h3><div class="pips">${[0, 1, 2, 3, 4].map(q => `<i class="${q < l ? 'on' : ''}"></i>`).join('')}</div><p>${l ? 'Now: ' + u.d(l) + '. ' : ''}${l < UPMAX ? 'Next: ' + u.d(l + 1) : 'Fully upgraded'}</p>${l < UPMAX ? `<button class="go" data-a="up" data-v="${k}" ${S.cr < c ? 'disabled' : ''}>${fmt(c)} credits</button>` : ''}</div>`; }).join('') + `</div><h3 class="sec">Ships</h3><p class="lead">Your fleet: ${S.ships.length} of ${C.fleetMax}. Each outpost you build supports one more.</p><div class="cards">` + Object.keys(SHIPS).filter(k => k !== 'pip').map(k => { const d = SHIPS[k], lock = d.lan && S.lan < d.lan, full = S.ships.length >= C.fleetMax; return `<div class="card ship">${shipPic(k)}<div><h3>${d.n}</h3><small>${d.k}</small></div><p>${d.d}</p><p class="st">Hull ${d.hull} · Shield ${d.sh} · Cargo ${d.cargo} · Crew ${d.crew} · Cannons ${d.guns}</p><button class="go" data-a="ship" data-v="${k}" ${S.cr < d.cost || lock || full ? 'disabled' : ''}>${lock ? 'Light ' + d.lan + ' lanterns first' : full ? 'Fleet is full' : fmt(d.cost) + ' credits'}</button></div>`; }).join('') + '</div>';
   },
-  crew() { const s = G.S[S.sys], c = s.crew && !S.crew.includes(s.crew) && CREW.find(x => x.id === s.crew); return (c ? `<div class="hire">${face(c.f, CREW.indexOf(c) + 50, 150)}<div><h3>${c.n}</h3><p class="rl">${ROLES[c.r].n}: ${ROLES[c.r].d}</p><p>"${c.q}"</p><button class="go" data-a="hire" data-v="${c.id}" ${S.cr < c.fee || S.crew.length >= C.crew ? 'disabled' : ''}>${S.crew.length >= C.crew ? 'No free berths' : 'Hire: ' + fmt(c.fee) + ' credits'}</button></div></div>` : '<p class="lead">Nobody here is looking for a berth. Try other ports, especially further out.</p>') + `<h3 class="sec">Your crew: ${S.crew.length} of ${C.crew}</h3>` + crewList(true); },
+  crew() { const s = G.S[S.sys], c = s.crew && !S.crew.includes(s.crew) && CREW.find(x => x.id === s.crew); return (c ? `<div class="hire">${face(c.f, CREW.indexOf(c) + 50, 190)}<div><h3>${c.n}</h3><p class="rl">${ROLES[c.r].n}: ${ROLES[c.r].d}</p><p>"${c.q}"</p><button class="go" data-a="hire" data-v="${c.id}" ${S.cr < c.fee || S.crew.length >= C.crew ? 'disabled' : ''}>${S.crew.length >= C.crew ? 'No free berths' : 'Hire: ' + fmt(c.fee) + ' credits'}</button></div></div>` : '<p class="lead">Nobody here is looking for a berth. Try other ports, especially further out.</p>') + `<h3 class="sec">Your crew: ${S.crew.length} of ${C.crew}</h3>` + crewList(true); },
   comms() { const w = commsReady(), left = Math.max(0, Math.ceil(120 - (S.t - (S.comm[S.sys] ?? -999)))); return `<div class="hire"><div class="dish">${ic('radio')}</div><div><h3>Signal desk</h3><p>Incoming traffic arrives scrambled. Answer a Brave Question to decode it. You're paid either way, and far more when you're right.</p><button class="go" data-a="comms" ${w ? '' : 'disabled'}>${w ? 'Decode a signal' : 'New signal in ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' of flying'}</button></div></div><p class="lead">${FOLK[G.S[S.sys].f].n} say: "${FOLK[G.S[S.sys].f].hi}"</p><p>Standing with the ${FOLK[G.S[S.sys].f].n}: ${S.rep[G.S[S.sys].f] || 0} of 100. Better standing means better prices.</p>`; }
 };
 const commsReady = () => S.t - (S.comm[S.sys] ?? -999) >= 120;
 const upCost = k => Math.round(UPS[k].cost * UPMUL[S.up[k]] * C.upk / 10) * 10;
-const crewList = fire => S.crew.length ? '<div class="crew">' + S.crew.map(id => { const c = CREW.find(x => x.id === id); return `<div>${face(c.f, CREW.indexOf(c) + 50, 72)}<div><b>${c.n}</b><small>${ROLES[c.r].n}: ${ROLES[c.r].d}</small></div>${fire ? `<button data-a="bye" data-v="${id}">Dismiss</button>` : ''}</div>`; }).join('') + '</div>' : '<p>Flying solo, for now.</p>';
+const crewList = fire => S.crew.length ? '<div class="crew">' + S.crew.map(id => { const c = CREW.find(x => x.id === id); return `<div>${face(c.f, CREW.indexOf(c) + 50, 84)}<div><b>${c.n}</b><small>${ROLES[c.r].n}: ${ROLES[c.r].d}</small></div>${fire ? `<button data-a="bye" data-v="${id}">Dismiss</button>` : ''}</div>`; }).join('') + '</div>' : '<p>Flying solo, for now.</p>';
 
 /* ---------- jobs ---------- */
 const JOBI = { deliver: 'box', rescue: 'people', mine: 'wrench', calm: 'bolt', survey: 'star' }; const boards = {};
@@ -1015,7 +1773,7 @@ function pickEnc(w, type) { let p = ENC.filter(e => e.w === w && (!type || e.s =
 const needOk = n => !n || (n.crew ? has(n.crew) : n.cr ? S.cr >= n.cr : n.fuel ? S.fuel >= n.fuel : (S.cargo[n.good] || 0) >= n.n);
 const needTxt = n => n.crew ? 'Needs ' + (/^[aeiou]/i.test(ROLES[n.crew].n) ? 'an ' : 'a ') + ROLES[n.crew].n : n.cr ? 'Needs ' + n.cr + ' credits' : n.fuel ? 'Needs ' + n.fuel + ' fuel' : 'Needs ' + n.n + ' ' + GOODS[n.good].n;
 function openEnc(e, world) {
-  enc = e; encW = world; S.stat.enc++; const s = G.S[S.sys]; show(`<div class="scene tall"><canvas id="scn" width="1000" height="420"></canvas></div><div class="body enc"><div class="who">${face(e.f, e.t === 'Watching for a ship' ? 40 : s.seed + ENC.indexOf(e), 108)}<div><h2>${esc(e.t)}</h2><small>${FOLK[e.f].n}${world ? ' · ' + esc(world.n) : ''}</small></div></div><p class="story">${esc(e.b)}</p>${sayBtn(e.b)}<div class="choices">${e.c.map((c, k) => `<button data-a="pick" data-v="${k}" ${needOk(c.need) ? '' : 'disabled'}><span>${esc(c.t)}</span>${c.ask ? '<em>Brave Question</em>' : c.need ? '<em>' + needTxt(c.need) + '</em>' : ''}</button>`).join('')}</div></div>`, 'wide');
+  enc = e; encW = world; S.stat.enc++; const s = G.S[S.sys]; show(`<div class="scene tall"><canvas id="scn" width="1000" height="420"></canvas></div><div class="body enc"><div class="who">${face(e.f, e.t === 'Watching for a ship' ? 40 : e.t === 'Someone\'s aboard' ? 41 : s.seed + ENC.indexOf(e), 148)}<div><h2>${esc(e.t)}</h2><small>${FOLK[e.f].n}${world ? ' · ' + esc(world.n) : ''}</small></div></div><p class="story">${esc(e.b)}</p>${sayBtn(e.b)}<div class="choices">${e.c.map((c, k) => `<button data-a="pick" data-v="${k}" ${needOk(c.need) ? '' : 'disabled'}><span>${esc(c.t)}</span>${c.ask ? '<em>Brave Question</em>' : c.need ? '<em>' + needTxt(c.need) + '</em>' : ''}</button>`).join('')}</div></div>`, 'wide');
   scene($('scn'), e.s || 'space', s.seed + (world ? world.k : 9), { ship: e.w === 'land' ? S.ships[S.flag] : null }); if (age() === 'little' && A.sound()) A.speak(e.t + '. ' + e.b);
 }
 async function pickChoice(k) {
@@ -1037,7 +1795,7 @@ function openWorld(p) {
 /* ---------- lanterns ---------- */
 let lanGot = 0;
 function openLantern() {
-  const L = G.S[S.sys].lan, lit = L < S.lan, great = L === 8, ready = L === S.lan; lanGot = 0; if (great && ready && W.en.some(e => e.t === 'nest')) return modal('<h2>The Tangle</h2><p>Thousands of drones have fused around the Great Lantern, all still trying to reach a signal that stopped. Shut it down first.</p><button class="go" data-a="close">Understood</button>');
+  const L = G.S[S.sys].lan, lit = L < S.lan, great = L === 8, ready = L === S.lan; lanGot = 0; if (great && ready && W.en.some(e => e.t === 'nest')) return modal('<h2>The Tangle</h2><p>Thousands of drones have fused around the Great Lantern, all still trying to reach a signal that stopped. Shut it down first. Damage you do stays done, even if you have to leave and come back.</p><button class="go" data-a="close">Understood</button>');
   const st = STORY[L]; show(`<div class="scene tall"><canvas id="scn" width="1000" height="420"></canvas></div><div class="body enc"><h2>${lit ? st.t : great ? 'The Great Lantern' : 'A dead beacon'}</h2><p class="story">${lit ? st.b : ready ? 'Cold for a thousand years. Keeper script runs around the rings, and some of it still glows. Solve two codes and it may wake.' : 'This one won\'t respond yet. The road lights in order, starting with ' + esc(lanS().n) + '.'}</p>${lit ? sayBtn(st.b) : ''}<div class="lp" ${ready ? '' : 'hidden'}><i></i><i></i></div><div class="choices">${ready ? '<button class="go" data-a="code">Solve a lantern code</button>' : ''}<button class="plain" data-a="close">${lit ? 'Return to ship' : 'Leave it for now'}</button></div></div>`, 'wide'); scene($('scn'), 'lantern', G.S[S.sys].seed, { lantern: lit, great });
 }
 async function lanternCode() {
@@ -1061,7 +1819,7 @@ const seenAt = i => known(i) || S.post[i];
 function mapInfo() {
   const i = M.sel, s = G.S[i], v = S.vis[i], r = i === S.sys ? [] : route(S.sys, i, known), road = i !== S.sys && relayAt(i) && relayAt(S.sys), jobs = S.miss.filter(m => m.at === i && !m.got), price = S.seen[i]; let b = '';
   if (i === S.sys) b = '<p>You are here.</p>'; else if (road) b = `<button class="go" data-a="road">Lantern Road: jump free</button>`; else if (r && r.length) b = `<button class="go" data-a="course">${r.length === 1 ? 'Jump now' : 'Set course: ' + r.length + ' jumps'}</button><small>${r.length} fuel needed, you have ${Math.floor(S.fuel + .01)}. ${r.length > S.fuel ? 'Refuel at a port or close to a star on the way.' : ''}</small>`;
-  $('mi').innerHTML = `<h3>${esc(s.n)}</h3><p>${s.port ? ECO[s.eco].n + ' · ' + FOLK[s.f].n : v ? 'No port' : 'Unsettled'}${v ? '' : ' · <b>uncharted</b>'}</p><p class="dg">${['Secure', 'Low threat', 'Moderate threat', 'High threat. Bring shields', 'Severe threat. Bring a warship', 'Extreme threat'][s.d]}</p>${s.port ? `<p>Buys high: ${ECO[s.eco].hi.map(g => GOODS[g].n).join(', ')}<br>Sells cheap: ${ECO[s.eco].lo.map(g => GOODS[g].n).join(', ')}</p>` : ''}${S.post[i] ? '<p>Your ' + POSTS[S.post[i].t].n + ' is here.</p>' : ''}${jobs.map(m => '<p class="jb">' + esc(jobText(m)) + '</p>').join('')}${b}`;
+  $('mi').innerHTML = `<h3>${esc(s.n)}</h3><p>${s.port ? ECO[s.eco].n + ' · ' + FOLK[s.f].n + (fencePort(s) ? ' · Buys raided cargo' : '') : v ? 'No port' : 'Unsettled'}${v ? '' : ' · <b>uncharted</b>'}</p><p class="dg">${['Secure', 'Low threat', 'Moderate threat', 'High threat. Bring shields', 'Severe threat. Bring a warship', 'Extreme threat'][s.d]}</p>${s.port ? `<p>Buys high: ${ECO[s.eco].hi.map(g => GOODS[g].n).join(', ')}<br>Sells cheap: ${ECO[s.eco].lo.map(g => GOODS[g].n).join(', ')}</p>` : ''}${S.post[i] ? '<p>Your ' + POSTS[S.post[i].t].n + ' is here.</p>' : ''}${jobs.map(m => '<p class="jb">' + esc(jobText(m)) + '</p>').join('')}${b}`;
 }
 function drawMap() {
   const c = $('mapC'); if (!c) return; const w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); } M.w = w; M.h = h; const x = c.getContext('2d'), t = performance.now() / 1000, k = mk2(); x.setTransform(DPR, 0, 0, DPR, 0, 0); x.fillStyle = '#08090c'; x.fillRect(0, 0, w, h); const o = toMap({ x: 0, y: 0 }); x.drawImage(galBg, o.x - k * 1.125, o.y - k * .9 * 1, k * 2.25, k * 1.8);
@@ -1080,10 +1838,10 @@ function fleet() {
   <div class="cards">${S.ships.map((k, i) => { const d = SHIPS[k]; return `<div class="card ship ${i === S.flag ? 'me' : ''}">${shipPic(k)}<div><h3>${d.n}</h3><small>${d.k}</small></div><p class="st">Hull ${d.hull} · Shield ${d.sh} · Cargo ${d.cargo} · Cannons ${d.guns}</p>${i === S.flag ? '<b class="pay">Flagship</b>' : `<button class="go" data-a="flag" data-v="${i}">Take command</button>`}</div>`; }).join('')}</div>
   <h3 class="sec">Cargo: ${used()} of ${C.cargo}</h3><p class="chips">${GK.filter(g => S.cargo[g]).map(g => `<span><i style="background:${GOODS[g].c}"></i>${S.cargo[g]} ${GOODS[g].n}</span>`).join('') || 'Empty'}</p><h3 class="sec">Crew: ${S.crew.length} of ${C.crew}</h3>${crewList()}</div>`, 'side');
 }
-function logb() { const s = S.stat, ps = Object.keys(S.post); show(`<div class="hd"><h2>Captain's log</h2><button data-a="close" aria-label="Close">${ic('x')}</button></div><div class="body"><h3 class="sec">Contracts</h3>${S.miss.map(m => `<div class="jobrow"><div><b>${esc(m.n0)}</b><p>${esc(jobText(m))}</p></div><button data-a="drop" data-v="${m.id}">Drop</button></div>`).join('') || '<p>No active contracts. Check any port.</p>'}<h3 class="sec">Lanterns lit: ${S.lan} of 9</h3>${STORY.slice(0, S.lan).map(t => `<details><summary>${t.t}</summary><p>${t.b}</p></details>`).join('') || '<p>Old pilots talk about lights in deep space. Nobody knows who built them.</p>'}${ps.length ? `<h3 class="sec">Outposts</h3>${ps.map(i => `<p>${POSTS[S.post[i].t].n} at <b>${esc(G.S[i].n)}</b>${S.post[i].t === 'relay' ? '' : ': ' + fmt(Math.floor(S.post[i].b || 0)) + (S.post[i].t === 'trade' ? ' credits' : ' ore') + ' waiting'}</p>`).join('')}` : ''}<h3 class="sec">Standing</h3>${FK.map(f => `<div class="fr"><span>${FOLK[f].n}</span><div class="xp"><i style="width:${S.rep[f] || 0}%;background:${FOLK[f].c}"></i></div></div>`).join('')}<h3 class="sec">So far</h3><p class="chips">${[['systems found', discovered()], ['contracts', s.jobs], ['rescues', s.rescue], ['drones disabled', s.reset], ['ore mined', s.mined], ['trade profit', fmt(s.profit)]].map(([a, b]) => `<span><b>${b}</b> ${a}</span>`).join('')}</p></div>`, 'side'); }
+function logb() { const s = S.stat, ps = Object.keys(S.post); show(`<div class="hd"><h2>Captain's log</h2><button data-a="close" aria-label="Close">${ic('x')}</button></div><div class="body"><h3 class="sec">Current sortie</h3><p>${S.sortie.disabled} drones disabled · ${fmt(S.sortie.salvage)} unbanked salvage credits</p>${S.sortie.perks.length ? '<ul>' + S.sortie.perks.map(key => '<li>' + SORTIE_PERKS[key].name + ' · ' + SORTIE_PERKS[key].description + '</li>').join('') + '</ul>' : ''}<h3 class="sec">Contracts</h3>${S.miss.map(m => `<div class="jobrow"><div><b>${esc(m.n0)}</b><p>${esc(jobText(m))}</p></div><button data-a="drop" data-v="${m.id}">Drop</button></div>`).join('') || '<p>No active contracts. Check any port.</p>'}<h3 class="sec">Lanterns lit: ${S.lan} of 9</h3>${STORY.slice(0, S.lan).map(t => `<details><summary>${t.t}</summary><p>${t.b}</p></details>`).join('') || '<p>Old pilots talk about lights in deep space. Nobody knows who built them.</p>'}${ps.length ? `<h3 class="sec">Outposts</h3>${ps.map(i => `<p>${POSTS[S.post[i].t].n} at <b>${esc(G.S[i].n)}</b>${S.post[i].t === 'relay' ? '' : ': ' + fmt(Math.floor(S.post[i].b || 0)) + (S.post[i].t === 'trade' ? ' credits' : ' ore') + ' waiting'}</p>`).join('')}` : ''}<h3 class="sec">Standing</h3>${FK.map(f => `<div class="fr"><span>${FOLK[f].n}</span><div class="xp"><i style="width:${Math.max(0, S.rep[f] || 0)}%;background:${FOLK[f].c}"></i></div></div>`).join('')}<h3 class="sec">So far</h3><p class="chips">${[['systems found', discovered()], ['contracts', s.jobs], ['rescues', s.rescue], ['drones disabled', s.reset], ['ore mined', s.mined], ['trade profit', fmt(s.profit)]].map(([a, b]) => `<span><b>${b}</b> ${a}</span>`).join('')}</p></div>`, 'side'); }
 const inArcade = /^\/arcade\/game\//.test(location.pathname);
-const HELP = isTouch ? ['Drag to point the ship. It burns in that direction and keeps its momentum when you let go.', 'Nothing slows you down in space except thrust. Hold Brake to cancel your speed.', 'Tap a planet and the autopilot burns over, flips and burns to a stop.', 'Guns aim themselves. In a fight, tap a drone to circle it: moving fast across its line of fire makes you hard to hit.', 'Hold Fire near asteroids to mine.'] : ['W burns the main engine. A and D turn. S is reverse thrust. X kills your speed. Or hold the mouse button to fly toward the pointer.', 'Nothing slows you down in space except thrust. The marker ahead of your ship shows which way you\'re drifting and how fast.', 'Click a planet, or press G for the nearest one, and the autopilot burns over, flips and burns to a stop.', 'Guns aim themselves. In a fight, click a drone or press G to circle it: moving fast across its line of fire makes you hard to hit.', 'Hold Space near asteroids to mine. The mouse wheel zooms.', 'E docks, Q uses your ability, M opens the map, J jumps, F is your fleet, L is your log, and 1 to 3 route power.'];
-function menu() { show(`<div class="hd"><h2>Paused</h2><button data-a="close" aria-label="Close">${ic('x')}</button></div><div class="body"><button class="go" data-a="close">Resume</button><button class="plain" data-a="asst">${ic('ship')}Flight assist: ${S.assist ? 'on' : 'off'}</button><button class="plain" data-a="snd">${ic('sound')}Sound: ${A.sound() ? 'on' : 'off'}</button><button class="plain" data-a="stuck">${ic('home')}Stuck? Call a tow to Hearth</button>${inArcade ? `<a class="plain" href="../">${ic('star')}Back to the Arcade</a>` : ''}<h3 class="sec">How to play</h3><ul>${HELP.map(h => '<li>' + h + '</li>').join('')}<li>Low on fuel? Skim the star to scoop some for free.</li><li>Flight assist trims sideways drift for you. Leave it off for pure momentum.</li><li>The game saves by itself.</li></ul><button class="plain warn" data-a="wipe">Start a new game</button></div>`, 'side'); }
+const HELP = isTouch ? ['Drag to point the ship. It burns in that direction and keeps its momentum when you let go.', 'Let go and the ship glides, then slows to a stop by itself. Hold Brake to stop sooner.', 'Tap a station, port, or its off-screen name to fly there and dock. Autopilot to port also works when the port is out of view.', 'Guns aim themselves. In a fight, tap a drone to circle it: moving fast across its line of fire makes you hard to hit.', 'Drones have specials: mines, lances and shells. Orange marks show where they will hit, so steer clear.', 'Hold Fire near asteroids to mine.'] : ['W burns the main engine. A and D turn. S is reverse thrust. X kills your speed. Or hold the mouse button to fly toward the pointer.', 'Let go and the ship glides, then slows to a stop by itself. The marker ahead of your ship shows which way you\'re drifting and how fast.', 'Click a station, port, or its off-screen name to fly there and dock. Press P or use Autopilot to port to start or cancel. Press G to target a nearby destination or drone.', 'Guns aim themselves. In a fight, click a drone or press G to circle it: moving fast across its line of fire makes you hard to hit.', 'Drones have specials: mines, lances and shells. Orange marks show where they will hit, so steer clear.', 'Hold Space near asteroids to mine. The mouse wheel zooms.', 'E docks, Q uses your ability, M opens the map, J jumps, F is your fleet, L is your log, and 1 to 3 route power.'];
+function menu() { show(`<div class="hd"><h2>Paused</h2><button data-a="close" aria-label="Close">${ic('x')}</button></div><div class="body"><button class="go" data-a="close">Resume</button><button class="plain" data-a="asst">${ic('ship')}Auto-slow: ${S.slow ? 'on' : 'off'}</button><button class="plain" data-a="snd">${ic('sound')}Sound: ${A.sound() ? 'on' : 'off'}</button><button class="plain" data-a="stuck">${ic('home')}Stuck? Call a tow to Hearth${S.piracy.cargo ? ' (raided cargo is lost)' : ''}</button>${inArcade ? `<a class="plain" href="../">${ic('star')}Back to the Arcade</a>` : ''}<h3 class="sec">How to play</h3><ul>${HELP.map(h => '<li>' + h + '</li>').join('')}<li>Hold Fire for stronger cannon bursts. Move clear of the orange target ring before it closes.</li><li>Disabled drones earn salvage and temporary upgrades. Dock to bank salvage and end the sortie.</li><li>Piracy pays better than any trade, and one bad run can cost you all of it. Hail a freighter or press R. Patrols jam your jump drive until you get clear. A higher wanted level means better prices, bigger fines and more patrols. Sell at salvage colonies.</li><li>Things happen between the dots. Purple signals fade, so decide quickly. The rim of a system hides the best finds, and some are bait.</li><li>Low on fuel? Skim the star to scoop some for free.</li><li>Auto-slow eases the ship to a stop when you let go. Turn it off for pure drift.</li><li>The game saves by itself.</li></ul><button class="plain warn" data-a="wipe">Start a new game</button></div>`, 'side'); }
 let pickP = 'explorer', titleA = 0;
 function title() {
   running = false; paused = true; const p = A.player(), has1 = !!S.path, g = A.age(); document.body.classList.add('title'); $('title').hidden = false; $('hud').hidden = true;
@@ -1100,7 +1858,15 @@ function begin() { if (!running) A.markPlayed(GAME); running = true; $('title').
 /* ---------- button actions ---------- */
 let wipeSure = 0;
 const ACT = {
-  close() { hide(); checkSteps(); save(); }, tab(v) { tab = v; drawDock(); }, qty(v) { qty = +v; drawDock(1); }, map() { openMap(); }, fleet, log: logb, menu,
+  hailFreighter() { hailFreighter(); }, raidFreighter, fenceCargo,
+  settlePiracy() { clearAtPort(true); }, surrenderCargo() { clearAtPort(false); },
+  sortie: openSortie, takeSortie,
+  edgePort() { if (edgePort) autopilotToPort(edgePort); },
+  autoPort: togglePortAutopilot,
+  raid: answerRaid, rift() { const to = W.rift; hide(); if (to === undefined || jammed()) return; W.rift = undefined; S.course = null; S.fuel = Math.min(C.fuel, S.fuel + 1); jump(to, true); },
+  buyerSell() { const n = buyerPay(); if (!S.piracy.cargo) return; S.piracy.cargo = S.piracy.value = 0; S.cr += n; Snd.sfx('buy'); hide(); toast('Sold for ' + fmt(n) + ' credits. No receipt.', 'coin'); save(); hud(true); },
+  buyerChart(v) { if (S.cr < +v) return; const n = chartNearby(4); if (n) S.cr -= +v; Snd.sfx('buy'); hide(); toast(n ? n + ' systems charted' : 'Nothing left to chart. He keeps his maps, you keep your credits', 'map'); save(); hud(true); },
+  close() { if (pendingRaid) return answerRaid('fight'); hide(); checkSteps(); save(); }, tab(v) { tab = v; drawDock(); }, qty(v) { qty = +v; drawDock(1); }, map() { openMap(); }, fleet, log: logb, menu,
   buy(g) { let b = Math.min(qty || 999, room()); while (b > 0 && quote(S.sys, g, b, true).tot > S.cr) b--; if (!b) return; const q = quote(S.sys, g, b, true); S.cr -= q.tot; give(g, b, q.tot / b); setPress(S.sys, g, q.k); Snd.sfx('buy'); checkSteps(); drawDock(1); },
   sell(g) { const n = Math.min(qty || 999, S.cargo[g] || 0); if (!n) return; const q = quote(S.sys, g, n, false), pr = q.tot - (S.cost[g] || 0) * n, ex = Math.round(Math.max(0, pr) * C.profit); S.cr += q.tot + ex; give(g, -n); setPress(S.sys, g, q.k); S.stat.trade++; S.stat.profit += Math.max(0, Math.round(pr + ex)); addXP('merchant', clamp(pr / 60, 0, 25)); Snd.sfx('buy'); checkSteps(); drawDock(1); },
   job(k) { const l = board(S.sys), m = l[k]; if (!m || S.miss.length >= 4 || (m.crates || 0) > room()) return; l.splice(k, 1); m.id = S.mid++; S.miss.push(m); Snd.sfx('buy'); toast('Contract added to your chart', 'flag'); checkSteps(); drawDock(1); },
@@ -1117,7 +1883,7 @@ const ACT = {
   zoom(v) { M.z = clamp(M.z * v, .8, 7); }, maphome() { const s = G.S[S.sys]; M.x = s.x; M.y = s.y; M.sel = S.sys; mapInfo(); }, mapgoal() { const st = step(), m = S.miss.find(m => m.at !== undefined && !m.got), i = st && st.sys ? st.sys() : m ? m.at : lanS().i; if (!seenAt(i)) return; M.sel = i; M.x = G.S[i].x; M.y = G.S[i].y; mapInfo(); },
   course() { const r = route(S.sys, M.sel, known); S.course = r; hide(); if (r.length) jump(r[0]); }, road() { const i = M.sel; S.course = null; hide(); jump(i, true); },
   drop(id) { S.miss = S.miss.filter(m => m.id !== +id); W.things = W.things.filter(t => t.m !== +id); logb(); }, focus(i) { S.focus = +i; calc(); Snd.sfx('ui'); hud(true); }, ability, use, hop, goto: goKey,
-  asst() { S.assist = !S.assist; menu(); }, snd() { Snd.set(!A.sound()); menu(); }, snd2() { Snd.start(); Snd.set(!A.sound()); title(); }, stuck() { hide(); S.hull = C.hull; S.fuel = C.fuel; S.course = null; enter(G.home); save(); toast('Back at Hearth. Tank full.', 'home'); },
+  asst() { S.slow = !S.slow; menu(); }, snd() { Snd.set(!A.sound()); menu(); }, snd2() { Snd.start(); Snd.set(!A.sound()); title(); }, stuck() { hide(); S.piracy.cargo = S.piracy.value = 0; W.jam = 0; S.hull = C.hull; S.fuel = C.fuel; S.course = null; enter(G.home); save(); toast('Back at Hearth. Tank full.', 'home'); },
   wipe(v, b) { if (!wipeSure) { wipeSure = 1; b.textContent = 'This erases your save. Tap again to confirm'; return; } wipeSure = 0; S = fresh(); calc(); A.saveGame(GAME, {}); hide(); title(); },
   age(v) { A.setAge(v); title(); }, who() { if (S.path) save(); A.whoIsPlaying({ force: true }).then(() => { loadState(); title(); }); },
   play() { Snd.start(); Snd.sfx('big'); if (!A.age()) { toast('Select your age group first', 'hand'); return; } if (S.path) begin(); else choosePath(); }, path(v) { pickP = v; Snd.sfx('ui'); choosePath(); }, begin() { S.path = pickP; calc(); S.fuel = C.fuel; S.hull = C.hull; begin(); save(); }

@@ -8,7 +8,10 @@ permalink: /arcade/index.html
 <section class="container py-10 md:py-14">
   <div class="mx-auto max-w-2xl space-y-6" data-game-signup="arcade" data-game-path="/arcade/game/">
     <h1>CYP Arcade</h1>
-    <p>The CYP Arcade puts our free games for military kids and teens in one place: Hold Steady, Mission READY, Worry Storm, and Brave Quest. Every game uses the same Brave Questions about feelings, coping skills, and military family life, so what kids learn in one game helps in all of them. Right answers earn Courage Coins for a badge collection. There are no ads, chat, or purchases.</p>
+    <a class="block overflow-hidden rounded-2xl" href="#arcade-access" aria-label="Play now or sign up for CYP Arcade">
+      <img class="w-full" src="/assets/img/resources/cyp-arcade.webp" alt="" width="1254" height="1254" fetchpriority="high">
+    </a>
+    <p>The CYP Arcade puts our free games for military kids and teens in one place: Hold the Line, Pop Squad, Storm Breaker, Loot Legends, and Outer Reach. Every game uses the same Brave Questions about feelings, coping skills, and military family life, so what kids learn in one game helps in all of them. Right answers earn Courage Coins for a badge collection. There are no ads, chat, or purchases.</p>
     <p>Parents and caregivers can sign up once below to unlock every game for a year. Each child gets their own player, coins, and progress. Once it’s open, tap <strong>Install</strong> to put the arcade on your phone’s home screen.</p>
     {% set formId = 'arcadeSignup' %}
     {% set fieldIdPrefix = 'arcade' %}
@@ -17,19 +20,22 @@ permalink: /arcade/index.html
     {% set tagsValue = 'arcade-access,website-gate' %}
     {% set gameName = 'the CYP Arcade' %}
     {% set gamePath = '/arcade/game/' %}
-    {% include "partials/game-returning.njk" %}
-    <div class="space-y-6" data-game-signup-form>
-      <div class="content-card content-card--tinted space-y-2">
-        <p class="font-semibold text-slate-800">How we count program hours</p>
-        <p class="text-sm text-slate-700">Games save progress on your device. To report our programs, the arcade sends Iowa CYP each child’s first name, age group, and which games they played each month, tied to the email you sign up with. Nothing else leaves your device.</p>
-        <label class="inline-flex items-start gap-3 text-sm text-slate-700">
-          <input type="checkbox" name="records_consent" form="arcadeSignup" required class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/50">
-          <span>I agree to share my child’s first name and game activity with Iowa CYP for program records.</span>
-        </label>
+    <div id="arcade-access" class="space-y-6 scroll-mt-28">
+      {% include "partials/game-returning.njk" %}
+      <div class="space-y-6" data-game-signup-form>
+        <div class="content-card content-card--tinted space-y-2">
+          <p class="font-semibold text-slate-800">How we count program hours</p>
+          <p class="text-sm text-slate-700">Games save progress on your device. To report our programs, the arcade sends Iowa CYP each child’s first name, age group, and which games they played each month, tied to the email you sign up with. Nothing else leaves your device.</p>
+          <label class="inline-flex items-start gap-3 text-sm text-slate-700">
+            <input type="checkbox" name="records_consent" form="arcadeSignup" required class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/50">
+            <span>I agree to share my child’s first name and game activity with Iowa CYP for program records.</span>
+          </label>
+        </div>
+        {% include "partials/subscribe-form-fields.njk" %}
+        <p><a class="underline" href="/arcade/game/">Already signed up on this browser? Open the arcade.</a></p>
       </div>
-      {% include "partials/subscribe-form-fields.njk" %}
-      <p><a class="underline" href="/arcade/game/">Already signed up on this browser? Open the arcade.</a></p>
+      {% include "partials/game-feedback.njk" %}
     </div>
-    {% include "partials/game-feedback.njk" %}
+    <p>Looking for the money choices game? <a class="underline" href="/build-your-future/">Play Build Your Future</a>.</p>
   </div>
 </section>

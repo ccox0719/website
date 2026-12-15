@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission READY</title>
+<title>Pop Squad</title>
 <meta name="theme-color" content="#0f1730">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mission READY">
+<meta name="apple-mobile-web-app-title" content="Pop Squad">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .top p{margin:2px 0 0;color:var(--mute)}
 </style>
 <header class="band" style="padding-bottom:0">
-  <div class="top"><h1>Mission READY</h1><p>Pop the tools you need. Use them when things get hard. Every round brings them closer to home.</p></div>
+  <div class="top"><h1>Pop Squad</h1><p>Pop the tools you need. Use them when things get hard. Every round brings them closer to home.</p></div>
 </header>
 
 <style>
@@ -230,7 +230,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 <footer class="band">
   <details class="grown">
     <summary>For parents and caregivers</summary>
-    <p><a href="/mission-ready/game/handout.pdf" target="_blank" rel="noopener">Open the Mission READY handout (PDF)</a></p>
+    <p><a href="/assets/files/mission-ready-family-handout.pdf" target="_blank" rel="noopener">Open the family handout (PDF)</a></p>
     <div class="cols">
       <div><h3>What's built into the game</h3><p>The nine rounds follow the emotional cycle of deployment, from preparing to say goodbye through reconnecting as a family. The six tools kids collect line up with READY: <b>R</b>ecognize my feelings, <b>E</b>mbrace change (flexibility), <b>A</b>sk for help (support), <b>D</b>evelop healthy habits, <b>Y</b>ou belong, plus Fun, because kids still get to be kids. The deployed parent's messages carry the core messages: you didn't cause this, you're still loved, you'll be taken care of, all feelings are okay, plans sometimes change, and you're not alone. Deploying parents can replace the in-game messages with their own from the start screen. Settings let you pick Easy, Normal or Hard, short or full reading, and read-aloud for kids who aren't reading yet.</p></div>
       <div><h3>Talk about it after</h3><ul><li>Which tool did you use most? What's your real-life version of it?</li><li>Who's in your support squad?</li><li>What's one thing in your circle of control this week?</li><li>Did any message from the parent in the game sound like something you need to hear from us?</li><li>What would you say if someone at school asked where your parent is?</li></ul></div>
@@ -393,6 +393,10 @@ const REC=(()=>{const KEY='iowacyp-records-mission-ready';let d=null;try{d=JSON.
   max(k,v){if(v>(d.best[k]||0)){d.best[k]=v;keep()}},
   score(e,table='scores'){
    e.at=Date.now();
+   if(e.profiled){
+     const archive=table==='endless'?'legacyEndless':'legacyScores';
+     if(!Array.isArray(d[archive]))d[archive]=d[table].filter(row=>row&&!row.profiled);
+   }
    d[table].push(e);
    d[table].sort((a,b)=>b.s-a.s||(b.boards||0)-(a.boards||0));
    d[table]=d[table].slice(0,5);keep();return d[table].indexOf(e);
@@ -658,7 +662,7 @@ const ARC = window.CYPArcade; // shared CYP Arcade core
 ARC.markPlayed('missionReady'); // monthly play record for program reporting
 const MR_AGE = { easy: 'little', normal: 'middle', hard: 'teen' };
 const MR_TOPICS = ['dep', 'fee', 'res', 'fri', 'mil'];
-// Bonus questions come from the shared CYP Arcade bank. Mission READY's own questions are in it too (src: missionReady).
+// Bonus questions come from the shared CYP Arcade bank. Pop Squad's own questions are in it too (src: missionReady).
 function quiz(){mode='quiz';const age=ARC.age()||MR_AGE[G.diff]||'middle';const cq=ARC.next({age,topics:MR_TOPICS});
  const q={q:cq.prompt,a:cq.correct,w:ARC.choices(cq,ARC.AGES[age].choices).filter(o=>o!==cq.correct),e:cq.teach,cq},opts=shuffle([q.a,...q.w]);save();
  show(`<div class="qcard" role="dialog" aria-label="Bonus question"><div class="qbadge" aria-hidden="true">?</div><div class="qhd">Bonus question${G.press?` · Pressure ${G.press}`:''}</div><h2 style="font-size:clamp(22px,3.2vw,28px)">${esc(q.q)}</h2>
@@ -672,7 +676,8 @@ function quiz(){mode='quiz';const age=ARC.age()||MR_AGE[G.diff]||'middle';const 
 function failed(){
  if(storyGame){
   mode='end';G.done=true;B=null;
-  REC.score({s:G.score,d:G.diff,boards:G.stage},'endless');
+  const profiled=ARC.recordResult?.('missionReady', G.score, 'Endless · ' + G.stage + ' boards cleared');
+  REC.score({s:G.score,d:G.diff,boards:G.stage,profiled},'endless');
   show(`<div class="kick">Endless Play</div><h2>Run complete</h2><p>Orbs crossed the line.</p>
   <p><b>${G.score.toLocaleString()}</b> points · ${G.stage} boards cleared</p>
   <button class="go" data-a="endless">Play Endless again</button>
@@ -686,7 +691,8 @@ function failed(){
 
 function ending(nw){mode='end';B=null;const sq=G.squad.filter(Boolean);
  const had=REC.d.scores.length;REC.add('homes',1);ARC.addCoins(ARC.COINS.finish,'missionReady');REC.earn('home');if(G.diff==='hard')REC.earn('hard');if(!G.fEver)REC.earn('steady');if((G.r3||[]).length>=N)REC.earn('perfect');
- const rank=REC.score({s:G.score,d:G.diff,q:G.qRight}),won=ACH.filter(a=>REC.d.ach[a[0]]>=(G.t0||0));
+ const profiled=ARC.recordResult?.('missionReady', G.score, 'Deployment complete');
+ const rank=REC.score({s:G.score,d:G.diff,q:G.qRight,profiled}),won=ACH.filter(a=>REC.d.ach[a[0]]>=(G.t0||0));
  show(`<div class="kick">Deployment complete</div><h2>${XN()} is home.</h2>
  <div class="msg"><div class="from">Message from ${XN()}</div>${esc(msgOf(N-1))}</div>
  ${pageHTML('reconnect',nw)}
@@ -841,11 +847,11 @@ async function installSheet(){
   deferredInstall=null;syncInstall();
   try{await installEvent.prompt();return}catch(e){}
  }
- $('sheet').dataset.k='inst';$('modal').setAttribute('aria-label','Install Mission READY');
- $('sheet').innerHTML=`<div class="hd"><h3 style="font-size:24px">Put Mission READY on your home screen</h3><button class="link" data-a="close">Close</button></div>
+ $('sheet').dataset.k='inst';$('modal').setAttribute('aria-label','Install Pop Squad');
+ $('sheet').innerHTML=`<div class="hd"><h3 style="font-size:24px">Put Pop Squad on your home screen</h3><button class="link" data-a="close">Close</button></div>
  <p>It gets its own icon, opens full screen, and keeps working without Wi‑Fi.</p>
  ${isIOS()?`<ol class="steps"><li>Tap the <b>Share</b> button <svg width="20" height="20" style="vertical-align:-4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>. In newer Safari it's inside the <b>⋯</b> menu.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.</li></ol>`
- :`<ol class="steps"><li><b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>Computer (Chrome or Edge):</b> click the install icon at the right end of the address bar, or open the menu and choose <b>Install Mission READY</b>.</li></ol>`}
+ :`<ol class="steps"><li><b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>Computer (Chrome or Edge):</b> click the install icon at the right end of the address bar, or open the menu and choose <b>Install Pop Squad</b>.</li></ol>`}
  <p class="sub">Progress and records are saved on each device. On iPhone, the home-screen app keeps its own progress, separate from Safari.</p>`;
  $('modal').classList.add('show');$('sheet').scrollTop=0}
 if(canSW)addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').catch(()=>{})});
