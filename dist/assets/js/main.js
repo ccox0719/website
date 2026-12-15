@@ -559,7 +559,14 @@ const mergeEventRecords = (existing, incoming) => {
   return merged;
 };
 
-const normalizeEventTitle = (title = '') => String(title).replace(/^MFE\s+/i, 'Military Family Event: ');
+const normalizeEventTitle = (title = '') => String(title).replace(/^MFE(?::\s*|\s+)/i, 'Military Family Event: ');
+
+const eventReviewSeries = (event) => normalizeEventTitle(event.title)
+  .toLowerCase()
+  .replace(/^20\d{2}\b[\s:–—-]*/, '')
+  .replace(/[\s(–—-]+20\d{2}\)?$/, '')
+  .replace(/[^a-z0-9]+/g, ' ')
+  .trim();
 
 const normalizeProgramEvents = (events, programYear) => {
   const uniqueEvents = new Map();
@@ -609,7 +616,7 @@ const groupEventsBySeason = (events, programYear) => {
     group.events.push(event);
   });
 
-  return groups;
+  return groups.filter((group) => group.events.length > 0);
 };
 
 const EVENT_IMAGE_BY_ADMIN_ID = Object.freeze({
@@ -691,6 +698,17 @@ const renderEventCard = (event, variant = 'upcoming') => {
     }
   }
 
+  const ratingAttribute = variant === 'completed'
+    ? `data-event-rating="${escapeEventHtml(event.adminId || '')}" data-rating-edition="${escapeEventHtml(event.date + ':' + eventReviewSeries(event))}"`
+    : `data-event-rating-series="${escapeEventHtml(eventReviewSeries(event))}"`;
+  const ratingSlot = `<div class="space-y-1 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-slate-900" ${ratingAttribute} hidden>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="event-rating-stars" aria-hidden="true"><span>★★★★★</span><span data-rating-stars>★★★★★</span></span>
+          <strong class="text-xl font-bold leading-none" data-rating-score></strong>
+          <span class="text-sm text-slate-700" data-rating-count></span>
+        </div>
+        <p class="text-xs leading-snug text-slate-700" data-rating-source hidden></p>
+      </div>`;
   const wrapperAccent = variant !== 'completed'
     ? `${event.featured ? ' ring-2 ring-secondary/60 shadow-lg' : ''}${eventFull ? ' shadow-none' : ''}`
     : '';
@@ -709,6 +727,7 @@ const renderEventCard = (event, variant = 'upcoming') => {
             <h3 class="${titleClass}">${escapeEventHtml(event.title)}</h3>
             ${variant === 'completed' ? '<span class="inline-flex items-center rounded-full bg-slate-200 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-700">Completed</span>' : `${featuredBadge}${fullBadge}`}
           </div>
+          ${ratingSlot}
           ${
             displayDate || event.time
               ? `<p class="${variant === 'completed' ? 'text-sm text-slate-600' : 'text-gray-700'}"><time${datetimeAttr}>${escapeEventHtml(displayDate || event.date || '')}</time>${event.time ? ` &middot; ${escapeEventHtml(event.time)}` : ''}</p>`
@@ -742,9 +761,7 @@ const renderEventSeasonGroup = (group) => {
         </div>
         <span class="event-quarter-meta">${eventCount} event${eventCount === 1 ? '' : 's'}</span>
       </div>
-      ${eventCount
-        ? `<div class="event-quarter-grid">${eventGrid}</div>`
-        : '<p class="event-season__empty">More events will be added as details are finalized.</p>'}
+      <div class="event-quarter-grid">${eventGrid}</div>
     </section>
   `;
 };
@@ -767,9 +784,95 @@ const updateEventStructuredData = (events) => {
   });
 };
 
+async function loadEventRatings(upcomingTarget, pastTarget, pastEvents) {
+  const pastSlots = [...(pastTarget?.querySelectorAll('[data-event-rating]') || [])];
+  const upcomingSlots = [...upcomingTarget.querySelectorAll('[data-event-rating-series]')];
+  const historicalEvents = JSON.parse(upcomingTarget.dataset.historicalEventRatings || '[]');
+  const relevantEvents = pastEvents.filter((event) => event.adminId);
+  const ids = [...new Set(relevantEvents.map((event) => event.adminId.toLowerCase()))];
+  const ratings = new Map();
+  for (let index = 0; index < ids.length; index += 50) {
+    try {
+      const query = new URLSearchParams({ ids: ids.slice(index, index + 50).join(',') });
+      const response = await fetch(`/api/event-ratings?${query}`);
+      if (!response.ok) continue;
+      const { ratings: batch } = await response.json();
+      for (const [id, rating] of Object.entries(batch || {})) {
+        if (Number.isFinite(rating?.average) && rating.average >= 0 && rating.average <= 10 &&
+            Number.isInteger(rating.count) && rating.count > 0) ratings.set(id, rating);
+      }
+    } catch {
+      // Event cards still work when ratings are temporarily unavailable.
+    }
+  }
+
+  function showRating(slot, rating, previousEvent, historical = false) {
+    slot.querySelector('[data-rating-stars]').style.width = `${rating.average * 10}%`;
+    slot.querySelector('[data-rating-score]').textContent = `${rating.average.toFixed(1)}/10`;
+    const staffReported = rating.source === 'staff_reported';
+    const unit = staffReported
+      ? (rating.count === 1 ? 'family' : 'families')
+      : (rating.count === 1 ? 'response' : 'responses');
+    slot.querySelector('[data-rating-count]').textContent = `from ${rating.count} ${unit}`;
+    const source = slot.querySelector('[data-rating-source]');
+    const sourceLabel = previousEvent
+      ? `From ${normalizeEventTitle(previousEvent.title)} · ${previousEvent.date.slice(0, 4)}`
+      : '';
+    const sourceNote = staffReported ? 'Family feedback reported by CYP staff' : historical ? 'Survey matched by response date' : '';
+    source.textContent = [sourceLabel || 'Recommendation score', sourceNote].filter(Boolean).join(' · ');
+    source.hidden = false;
+    slot.hidden = false;
+  }
+
+  const historicalByEdition = new Map(historicalEvents.map((event) => [
+    event.date + ':' + eventReviewSeries(event), event,
+  ]));
+  const rankedRatings = [
+    ...relevantEvents.flatMap((event) => {
+      const rating = ratings.get(event.adminId.toLowerCase());
+      return rating ? [{ event, rating, historical: false }] : [];
+    }),
+    ...historicalEvents.map((event) => ({ event, rating: event, historical: true })),
+  ].sort((a, b) => b.event.date.localeCompare(a.event.date));
+  const latestRatingBySeries = new Map();
+  for (const review of rankedRatings) {
+    const series = eventReviewSeries(review.event);
+    if (series && !latestRatingBySeries.has(series)) latestRatingBySeries.set(series, review);
+  }
+  for (const slot of pastSlots) {
+    const rating = ratings.get(slot.dataset.eventRating.toLowerCase());
+    const historical = historicalByEdition.get(slot.dataset.ratingEdition);
+    if (rating) showRating(slot, rating);
+    else if (historical) showRating(slot, historical, null, true);
+  }
+  for (const slot of upcomingSlots) {
+    const previous = latestRatingBySeries.get(slot.dataset.eventRatingSeries);
+    if (previous) showRating(slot, previous.rating, previous.event, previous.historical);
+  }
+}
+
+async function loadOverallEventRating() {
+  const target = document.querySelector('[data-overall-event-rating]');
+  if (!target) return;
+  try {
+    const response = await fetch('/api/event-ratings?overall=true');
+    if (!response.ok) return;
+    const { overall } = await response.json();
+    if (!Number.isFinite(overall?.average) || overall.average < 0 || overall.average > 10 ||
+        !Number.isInteger(overall.count) || overall.count < 1) return;
+    target.querySelector('[data-rating-stars]').style.width = `${overall.average * 10}%`;
+    target.querySelector('[data-rating-score]').textContent = `${overall.average.toFixed(1)}/10`;
+    target.querySelector('[data-rating-count]').textContent = `From ${overall.count.toLocaleString()} event survey ${overall.count === 1 ? 'response' : 'responses'}`;
+    target.hidden = false;
+  } catch {
+    // The event listings remain usable while the rating is unavailable.
+  }
+}
+
 async function renderEvents() {
   const upcomingTarget = document.getElementById('eventsList');
   if (!upcomingTarget) return;
+  void loadOverallEventRating();
 
   upcomingTarget.setAttribute('aria-busy', 'true');
 
@@ -789,10 +892,18 @@ async function renderEvents() {
     const today = centralDate();
     const upcomingEvents = normalizeProgramEvents(eventList.filter((event) => (event.endDate || event.date) >= today), programYear);
     const pastTarget = document.getElementById('pastEventsList');
+    const pastEvents = [...eventList, ...(data.lastYearEvents || [])].filter((event) =>
+      event.date && (event.endDate || event.date) < today && event.showOnWebsite !== false
+    );
+    const pastByDateAndTitle = new Map();
+    for (const event of pastEvents) {
+      const key = `${event.date}-${eventReviewSeries(event)}`;
+      const previous = pastByDateAndTitle.get(key);
+      pastByDateAndTitle.set(key, { ...event, adminId: event.adminId || previous?.adminId });
+    }
+    const previousEvents = sortEventsByDate([...pastByDateAndTitle.values()], 'desc');
     if (pastTarget) {
-      const pastEvents = [...eventList.filter((event) => (event.endDate || event.date) < today), ...(data.lastYearEvents || [])];
-      const uniquePastEvents = [...new Map(pastEvents.map((event) => [`${event.date}-${event.title}`, event])).values()];
-      pastTarget.innerHTML = sortEventsByDate(uniquePastEvents, 'desc').map((event) => renderEventCard(event, 'completed')).join('');
+      pastTarget.innerHTML = previousEvents.map((event) => renderEventCard(event, 'completed')).join('');
       scrollReveal.init(pastTarget);
     }
 
@@ -802,6 +913,7 @@ async function renderEvents() {
 
     scrollReveal.init(upcomingTarget);
     updateEventStructuredData(upcomingEvents);
+    void loadEventRatings(upcomingTarget, pastTarget, previousEvents);
   } catch (error) {
     console.error(error);
   } finally {
@@ -1299,6 +1411,18 @@ const initGameSignupMemory = () => {
     const formArea = signupPage.querySelector('[data-game-signup-form]');
     const form = formArea?.querySelector('form');
     const signupAgain = signupPage.querySelector('[data-game-signup-again]');
+
+    const ageCounts = Array.from(form?.querySelectorAll('[data-game-age-counts] input') || []);
+    if (ageCounts.length) {
+      form.addEventListener('input', () => ageCounts[0].setCustomValidity(''));
+      form.addEventListener('submit', (event) => {
+        const total = ageCounts.reduce((sum, field) => sum + field.valueAsNumber, 0);
+        if (total >= 1 && total <= 25) return;
+        event.preventDefault();
+        ageCounts[0].setCustomValidity('Enter a total of 1 to 25 kids across the age groups.');
+        ageCounts[0].reportValidity();
+      });
+    }
     let choseToSignUp = false;
 
     const showReturning = (show) => {

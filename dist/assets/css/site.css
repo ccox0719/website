@@ -991,6 +991,9 @@ video {
 .max-w-\[1500px\] {
   max-width: 1500px;
 }
+.max-w-full {
+  max-width: 100%;
+}
 .max-w-lg {
   max-width: 32rem;
 }
@@ -1011,6 +1014,9 @@ video {
 }
 .flex-shrink-0 {
   flex-shrink: 0;
+}
+.shrink {
+  flex-shrink: 1;
 }
 .shrink-0 {
   flex-shrink: 0;
@@ -1104,6 +1110,9 @@ video {
 .grid-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .flex-col {
   flex-direction: column;
 }
@@ -1176,6 +1185,10 @@ video {
 .gap-x-10 {
   -moz-column-gap: 2.5rem;
        column-gap: 2.5rem;
+}
+.gap-x-2 {
+  -moz-column-gap: 0.5rem;
+       column-gap: 0.5rem;
 }
 .gap-x-3 {
   -moz-column-gap: 0.75rem;
@@ -1370,6 +1383,10 @@ video {
 .border-\[\#9cb7da\] {
   --tw-border-opacity: 1;
   border-color: rgb(156 183 218 / var(--tw-border-opacity, 1));
+}
+.border-amber-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(253 230 138 / var(--tw-border-opacity, 1));
 }
 .border-amber-200\/50 {
   border-color: rgb(253 230 138 / 0.5);
@@ -3878,6 +3895,29 @@ footer a:hover {
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem;
+}
+
+.event-rating-stars {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  line-height: 1;
+  --tw-text-opacity: 1;
+  color: rgb(203 213 225 / var(--tw-text-opacity, 1));
+}
+
+.event-rating-stars [data-rating-stars] {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: 0px;
+  overflow: hidden;
+  white-space: nowrap;
+  --tw-text-opacity: 1;
+  color: rgb(217 119 6 / var(--tw-text-opacity, 1));
 }
 
 .event-card:hover,
@@ -6424,6 +6464,12 @@ footer a:hover {
     gap: 0.75rem;
   }
 
+  .sm\:space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-y-reverse: 0;
+    margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+  }
+
   .sm\:p-10 {
     padding: 2.5rem;
   }
@@ -6826,10 +6872,6 @@ footer a:hover {
 
   .lg\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .lg\:grid-cols-\[1\.05fr_\.95fr\] {
-    grid-template-columns: 1.05fr .95fr;
   }
 
   .lg\:grid-cols-\[17rem_minmax\(0\2c 1fr\)\] {

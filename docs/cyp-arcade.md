@@ -44,6 +44,15 @@ Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `out
 
 **Art style.** Storm Breaker and Loot Legends are drawn for all ages: dark, lit scenes and no emoji. Both use the shared icon set in `src/arcade-app/icons.js` (`CYPIcons.html('sword')` in pages, `CYPIcons.draw(ctx, 'sword', x, y, size)` on canvas). Loot Legends' lettering is Cinzel (`src/arcade-app/fonts/`, open license). Its dungeon is darker for older players and brighter for ages 5–7; see `drawLight()` in `brave-quest.html`.
 
+**Enemy behavior.** Every special attack is marked before it lands, and younger age groups get slower, fewer specials.
+
+- Loot Legends: each monster changes its approach (rush, flank, hang back) and has one special. Bosses pick from a move list and add a move below half health. Tuning: `FOE_AGE`, `SPECIAL_RANGE`, `BOSS_MOVES` in `brave-quest.html`.
+- Loot Legends pathfinding: monsters and bosses walk around walls, only shoot when they can see the hero, and only wake if they can see the hero or are a short walk away. See `FLOW`, `sense()` and `follow()` in `brave-quest.html`.
+- Outer Reach: drones change range and direction, and each type has a special (mines, lance, shells, star of lances). They are slow and about steering, not reflexes. Tuning: `spMax`, `spWarn`, `spCd` in `AGEM` in `outer-reach.html`.
+- Outer Reach piracy: pays more than trade, with the risk rising each time. Freighters carry bulk, parts or bonded cargo (`HAULS`). Wanted level raises the sale price (`HOT`), the fine, the patrol size and the odds of a decoy. Patrols jam the jump drive, and losing the ship loses every raided crate. Ages 5–7 get smaller patrols and a short jam.
+- Outer Reach events: distance flown triggers them, so there is no fixed place or time. Weights for mid-system and rim are in `EVENTS`, spacing is `nextRoam()`, and half of all systems hide a signal on the rim (`seedRim()`). Encounter text for them is in `ENC` under `drift` and `deep`.
+- Hold the Line: stressors dart, stall, and rush, and wave order shuffles after wave 3. Big stressors "rattle" a skill; tapping it in time braces it. Tuning: `RATTLE` and `setPace()` in `hold-steady.html`.
+
 ## Questions
 
 `src/arcade-app/questions.js` holds every question: `{ id, topic, ages, prompt, correct, wrong, teach, src }`. Never reuse or renumber an id, because missed-question tracking keys on it. 53 questions tagged `src: "new"` still need a content review. The review page at `/arcade/game/questions.html` filters by age, topic, and "new only".

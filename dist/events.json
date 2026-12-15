@@ -93,41 +93,6 @@
       "showOnWebsite": true
     },
     {
-      "adminId": "0f19c721-953d-4b09-8b94-e3d2f84c3042",
-      "title": "MFE Cedar Falls",
-      "date": "2027-01-17",
-      "endDate": "2027-01-17",
-      "displayDate": "January 17, 2027",
-      "location": "Ninja U",
-      "ctaLabel": "Register",
-      "ctaUrl": "/register/0f19c721-953d-4b09-8b94-e3d2f84c3042",
-      "notes": "Get ready for an active family outing at Get Air, a trampoline park with open-jump spaces and play designed for different ages. Between the movement and shared activities, families will have plenty of natural opportunities to laugh together and make new friends.",
-      "image": "/assets/img/events/mfe-cedar-falls-nerf.webp",
-      "featured": false,
-      "full": false,
-      "registrationCode": "",
-      "ageRange": "",
-      "showOnWebsite": true
-    },
-    {
-      "adminId": "f0673f8b-0172-4773-b927-ddc374e44d66",
-      "title": "MFE Davenport",
-      "date": "2027-01-17",
-      "endDate": "2027-01-17",
-      "displayDate": "January 17, 2027",
-      "location": "The Fun Station",
-      "ctaLabel": "Register",
-      "ctaUrl": "/register/f0673f8b-0172-4773-b927-ddc374e44d66",
-      "notes": "Join the Iowa Army National Guard Child & Youth Program for an exciting Military Family Event in the Quad Cities! Enjoy friendly competition, discover new activities, and connect with other military families while building teamwork, confidence, and lasting memories. More activity details will be announced once the venue is confirmed!",
-      "image": "/assets/img/events/mfe-davenport-funstation.webp",
-      "featured": false,
-      "full": false,
-      "registrationCode": "",
-      "ageRange": "",
-      "showOnWebsite": true,
-      "time": "6:00 PM - 8:00 PM"
-    },
-    {
       "adminId": "da077f60-2d98-4f3d-942b-14f17130c0fd",
       "title": "Military Family Ball",
       "date": "2027-04-17",
@@ -143,7 +108,7 @@
       "registrationCode": "",
       "ageRange": "",
       "showOnWebsite": true,
-      "time": "4:30 PM - 7:00 PM"
+      "time": "4:30 PM - 7:30 PM"
     },
     {
       "adminId": "ae600c2b-e49a-4578-8703-ddac2291d079",
@@ -162,6 +127,42 @@
       "ageRange": "",
       "showOnWebsite": true,
       "time": "12:00 PM - 1:30 PM"
+    },
+    {
+      "adminId": "0f19c721-953d-4b09-8b94-e3d2f84c3042",
+      "title": "MFE Cedar Falls",
+      "date": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "January 17, 2027",
+      "location": "Ninja U",
+      "ctaLabel": "Register",
+      "ctaUrl": "/register/0f19c721-953d-4b09-8b94-e3d2f84c3042",
+      "notes": "This year’s Cedar Falls Military Family Event features a Nerf battle at Ninja U. Come for an evening of active play and a chance to meet other military families.",
+      "image": "/assets/img/events/mfe-cedar-falls-nerf.webp",
+      "featured": false,
+      "full": false,
+      "registrationCode": "",
+      "ageRange": "",
+      "showOnWebsite": true,
+      "time": "6:00 PM - 8:00 PM"
+    },
+    {
+      "adminId": "f0673f8b-0172-4773-b927-ddc374e44d66",
+      "title": "MFE Davenport",
+      "date": "2027-01-17",
+      "endDate": "2027-01-17",
+      "displayDate": "January 17, 2027",
+      "location": "The Fun Station",
+      "ctaLabel": "Register",
+      "ctaUrl": "/register/f0673f8b-0172-4773-b927-ddc374e44d66",
+      "notes": "Join the Iowa Army National Guard Child & Youth Program for an exciting Military Family Event in the Quad Cities! Enjoy friendly competition, discover new activities, and connect with other military families while building teamwork, confidence, and lasting memories. More activity details will be announced once the venue is confirmed!",
+      "image": "/assets/img/events/mfe-davenport-funstation.webp",
+      "featured": false,
+      "full": false,
+      "registrationCode": "",
+      "ageRange": "",
+      "showOnWebsite": true,
+      "time": "6:00 PM - 8:00 PM"
     }
   ],
   "lastYearEvents": [
