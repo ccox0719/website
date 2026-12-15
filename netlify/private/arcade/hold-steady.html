@@ -569,7 +569,7 @@ const REC=(()=>{const KEY='iowacyp-records-hold-steady';let d=null;try{d=JSON.pa
   return{d,
     add(k,n){if(!n)return;d.stats[k]=(d.stats[k]||0)+n;keep()},
     max(k,v){if(v>(d.best[k]||0)){d.best[k]=v;keep()}},
-    score(e){e.at=Date.now();d.scores.push(e);d.scores.sort((a,b)=>b.s-a.s);d.scores=d.scores.slice(0,5);keep();return d.scores.indexOf(e)},
+    score(e){e.at=Date.now();if(e.profiled&&!Array.isArray(d.legacyScores))d.legacyScores=d.scores.filter(row=>row&&!row.profiled);d.scores.push(e);d.scores.sort((a,b)=>b.s-a.s);d.scores=d.scores.slice(0,5);keep();return d.scores.indexOf(e)},
     earn(id){const a=ACH.find(x=>x[0]===id);if(d.ach[id]||!a)return false;d.ach[id]=Date.now();keep();if(S&&S.mode==='play')toast(`<span style="color:var(--warm)">★</span> Achievement unlocked: <b>${a[1]}</b>`,4);return true}}})();
 const achCount=()=>ACH.filter(a=>REC.d.ach[a[0]]).length;
 function recPlaced(type){REC.d.used[type]=1;REC.add('placed',1);if(ORDER.every(t=>REC.d.used[t]))REC.earn('every');if(S.towers.filter(t=>t.type==='hobby').length>=3)REC.earn('hobby3');}
@@ -1198,7 +1198,8 @@ function end(won){
   const score=Math.round((S.kills*10+held*100+(won?500+Math.round(S.calm/D.calm*1000):0))*({easy:1,standard:1.5,challenge:2}[k]||1));
   REC.add('games',1);REC.max('kills',S.kills);
   if(won){ARC.addCoins(ARC.COINS.finish,'holdSteady');REC.add('wins',1);REC.earn('win');if(stars===3)REC.earn('star3');if(S.calm>=D.calm)REC.earn('flawless');if(S.calm<=3)REC.earn('close');if(S.towers.length<=6)REC.earn('simple');if(k==='challenge')REC.earn('challenge');if(MAPS.every((m,i)=>pr.stars[i]>0))REC.earn('maps');if(totalStars(k)>=MAPS.length*3)REC.earn('allstars');}
-  const rank=REC.score({s:score,m:MI,k,w:won?1:0,v:won?S.total:S.wave});
+  const profiled=ARC.recordResult?.('holdSteady', score, MAP.name + ' · ' + D.name + ' · ' + (won ? 'Won' : 'Wave ' + S.wave));
+  const rank=REC.score({s:score,m:MI,k,w:won?1:0,v:won?S.total:S.wave,profiled});
   const gotAch=ACH.filter(a=>REC.d.ach[a[0]]>=(S.t0||t0));
   const tot=Object.values(S.dmgBy).reduce((a,b)=>a+b,0)||1;
   const rows=ORDER.map(t=>({t,v:S.dmgBy[t]})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);

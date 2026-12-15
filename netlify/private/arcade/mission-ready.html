@@ -393,6 +393,10 @@ const REC=(()=>{const KEY='iowacyp-records-mission-ready';let d=null;try{d=JSON.
   max(k,v){if(v>(d.best[k]||0)){d.best[k]=v;keep()}},
   score(e,table='scores'){
    e.at=Date.now();
+   if(e.profiled){
+     const archive=table==='endless'?'legacyEndless':'legacyScores';
+     if(!Array.isArray(d[archive]))d[archive]=d[table].filter(row=>row&&!row.profiled);
+   }
    d[table].push(e);
    d[table].sort((a,b)=>b.s-a.s||(b.boards||0)-(a.boards||0));
    d[table]=d[table].slice(0,5);keep();return d[table].indexOf(e);
@@ -672,7 +676,8 @@ function quiz(){mode='quiz';const age=ARC.age()||MR_AGE[G.diff]||'middle';const 
 function failed(){
  if(storyGame){
   mode='end';G.done=true;B=null;
-  REC.score({s:G.score,d:G.diff,boards:G.stage},'endless');
+  const profiled=ARC.recordResult?.('missionReady', G.score, 'Endless · ' + G.stage + ' boards cleared');
+  REC.score({s:G.score,d:G.diff,boards:G.stage,profiled},'endless');
   show(`<div class="kick">Endless Play</div><h2>Run complete</h2><p>Orbs crossed the line.</p>
   <p><b>${G.score.toLocaleString()}</b> points · ${G.stage} boards cleared</p>
   <button class="go" data-a="endless">Play Endless again</button>
@@ -686,7 +691,8 @@ function failed(){
 
 function ending(nw){mode='end';B=null;const sq=G.squad.filter(Boolean);
  const had=REC.d.scores.length;REC.add('homes',1);ARC.addCoins(ARC.COINS.finish,'missionReady');REC.earn('home');if(G.diff==='hard')REC.earn('hard');if(!G.fEver)REC.earn('steady');if((G.r3||[]).length>=N)REC.earn('perfect');
- const rank=REC.score({s:G.score,d:G.diff,q:G.qRight}),won=ACH.filter(a=>REC.d.ach[a[0]]>=(G.t0||0));
+ const profiled=ARC.recordResult?.('missionReady', G.score, 'Deployment complete');
+ const rank=REC.score({s:G.score,d:G.diff,q:G.qRight,profiled}),won=ACH.filter(a=>REC.d.ach[a[0]]>=(G.t0||0));
  show(`<div class="kick">Deployment complete</div><h2>${XN()} is home.</h2>
  <div class="msg"><div class="from">Message from ${XN()}</div>${esc(msgOf(N-1))}</div>
  ${pageHTML('reconnect',nw)}

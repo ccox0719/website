@@ -78,7 +78,7 @@ button.chip:hover{border-color:var(--cyan)}
 <section class="marquee wrap" aria-labelledby="sign">
   <div class="sign"><h1 id="sign">CYP <span>ARCADE</span></h1><p>FREE PLAY · NO QUARTERS NEEDED</p></div>
   <div class="hello" id="hi">Ready, Player 1?</div>
-  <span class="press" aria-hidden="true">PICK A GAME TO START</span>
+  <a class="score-jump" href="#my-scores">My Scores</a>
   <div class="select" role="group" aria-label="My age"><span>PLAYER SELECT</span><div id="ages" class="select" style="margin:0"></div></div>
 </section>
 
@@ -135,6 +135,28 @@ button.chip:hover{border-color:var(--cyan)}
 .bonus p{margin:4px 0 0;color:#e5e0ff}
 .bonus .go2{font-family:var(--pix);font-size:11px;background:var(--gold);color:#1b1240;padding:14px 16px;border-radius:10px}
 </style>
+<style>
+.score-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--cyan);font-weight:800}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.score-card{border:2px solid var(--line);border-radius:14px;background:#1b1450;padding:14px}
+.score-card h3{margin:0 0 8px;color:var(--gold);font-size:1rem}
+.score-card ul{list-style:none;margin:0;padding:0;max-height:18rem;overflow:auto}
+.score-card li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.score-card li small{display:block;color:var(--sub)}
+.score-card p{margin:4px 0;color:var(--sub)}
+.legacy-scores{margin-top:14px;color:var(--sub)}
+.legacy-scores summary{cursor:pointer;min-height:44px;align-content:center}
+</style>
+<section class="band wrap" id="my-scores" aria-labelledby="scoresTitle">
+  <h2 id="scoresTitle">My Scores</h2>
+  <p class="lede" id="scoresNote"></p>
+  <div class="score-grid" id="scoreCards"></div>
+  <details class="legacy-scores" id="olderScores" hidden>
+    <summary>Older scores saved on this device</summary>
+    <p>These records were saved before scores were tied to a player profile.</p>
+    <div class="score-grid" id="legacyScoreCards"></div>
+  </details>
+</section>
 <section class="band" aria-labelledby="bonusH">
   <div class="wrap">
     <h2 id="bonusH" style="color:var(--gold);text-shadow:0 0 12px rgba(255,211,25,.6)">BONUS ROUND: PLAY WITH YOUR FAMILY</h2>
@@ -243,8 +265,8 @@ body .cypp-note{color:var(--sub)}
 
   // Each game gets its own cabinet color.
   const GAMES = [
-    { key: 'worryStorm', href: 'worry-storm/', icon: 'worry-storm/icon-192.png', name: 'Storm Breaker', ages: 'Ages 5–17', c: '#ffd319', text: 'Worries are coming from everywhere! Dodge, power up, and see how long you can last.', isNew: true },
-    { key: 'braveQuest', href: 'brave-quest/', icon: 'brave-quest/icon-192.png', name: 'Loot Legends', ages: 'Ages 5–17', c: '#ff8a1f', text: 'Pick your hero, crawl through dungeons full of goofy monsters, and grab epic loot.', isNew: true },
+    { key: 'worryStorm', href: 'worry-storm/', icon: 'worry-storm/icon-192.png?v=2', name: 'Storm Breaker', ages: 'Ages 5–17', c: '#ffd319', text: 'Worries are coming from everywhere! Dodge, power up, and see how long you can last.', isNew: true },
+    { key: 'braveQuest', href: 'brave-quest/', icon: 'brave-quest/icon-192.png?v=2', name: 'Loot Legends', ages: 'Ages 5–17', c: '#ff8a1f', text: 'Pick your hero, fight through torchlit dungeons, and claim legendary loot.', isNew: true },
     { key: 'outerReach', href: 'outer-reach/', icon: 'outer-reach/icon-192.png', name: 'Outer Reach', ages: 'Ages 10–17', c: '#9b5cff', text: 'Fly your own ship across 120 star systems. Trade, explore, build a fleet, and crack a very old mystery.', isNew: true },
     { key: 'holdSteady', href: 'hold-steady/', icon: 'hold-steady/icons/icon-192.png', name: 'Hold the Line', ages: 'Ages 6–18', c: '#2de2e6', text: 'Build your defenses and stop wave after wave before they break through. How many maps can you beat?' },
     { key: 'missionReady', href: 'mission-ready/', icon: 'mission-ready/icons/icon-192.png', name: 'Pop Squad', ages: 'Ages 5–14', c: '#ff3cac', text: 'Aim, match, and pop! Clear the board and help your family make it all the way to homecoming.' }
@@ -284,13 +306,66 @@ body .cypp-note{color:var(--sub)}
   const patch = b => '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="' + b.c + '"/><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-dasharray="4 4"/>' + SHAPES[b.shape] + '</svg>';
   const ledNum = n => String(Math.max(0, Math.floor(n))).padStart(4, '0');
 
+  const SCORE_LABELS = {
+    worryStorm: ['star earned', 'stars earned'],
+    outerReach: ['system discovered', 'systems discovered']
+  };
+  const scoreDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  function scoreCard(game, rows) {
+    const labels = SCORE_LABELS[game.key] || ['point', 'points'];
+    const entries = rows.filter(row => row && Number.isFinite(row.score));
+    const list = entries.map(row => {
+      const date = Number.isFinite(row.at) && Math.abs(row.at) <= 8640000000000000 ? scoreDate.format(row.at) : '';
+      const score = row.score.toLocaleString();
+      const result = game.key === 'braveQuest' ? 'Floor ' + score : score + ' ' + labels[row.score === 1 ? 0 : 1];
+      return '<li><div><b>' + result +
+        '</b><small>' + esc(row.detail || '') + '</small></div>' + (date ? '<small>' + esc(date) + '</small>' : '') + '</li>';
+    }).join('');
+    return '<article class="score-card"><h3>' + esc(game.name) + '</h3>' +
+      (list ? '<ul>' + list + '</ul>' : '<p>No scores saved yet.</p>') + '</article>';
+  }
+
+  function deviceScores(slug, includeEndless) {
+    try {
+      const data = JSON.parse(localStorage.getItem('iowacyp-records-' + slug));
+      if (!data) return [];
+      const readRows = (key, detail) => (Array.isArray(data[key]) ? data[key] : [])
+        .filter(row => row && !row.profiled && Number.isFinite(row.s))
+        .map(row => ({ score: row.s, detail, at: row.at }));
+      return readRows(Array.isArray(data.legacyScores) ? 'legacyScores' : 'scores', 'High score')
+        .concat(includeEndless ? readRows(Array.isArray(data.legacyEndless) ? 'legacyEndless' : 'endless', 'Endless high score') : []);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function renderScores(player, games) {
+    const history = A.resultHistory?.() || {};
+    const heroes = Object.values(games.braveQuest?.heroes || {}).filter(Boolean);
+    const deepest = Math.max(0, ...heroes.map(hero => Number(hero.deepest) || 0));
+    const systems = Object.keys(games.outerReach?.vis || {}).length;
+    const milestones = { braveQuest: deepest, outerReach: systems };
+    $('scoresNote').textContent = 'Recent results for ' + player.name + ' on this device.';
+    $('scoreCards').innerHTML = GAMES.map(game => {
+      const rows = Array.isArray(history[game.key]) ? history[game.key].filter(row => row && Number.isFinite(row.score)) : [];
+      const saved = milestones[game.key];
+      const best = rows.reduce((max, row) => Math.max(max, row.score), 0);
+      return scoreCard(game, saved > best ? [{ score: saved, detail: 'Saved progress' }, ...rows] : rows);
+    }).join('');
+    const older = { holdSteady: deviceScores('hold-steady', false), missionReady: deviceScores('mission-ready', true) };
+    const legacyCards = GAMES.filter(game => older[game.key]?.length).map(game => scoreCard(game, older[game.key]));
+    $('olderScores').hidden = !legacyCards.length;
+    $('legacyScoreCards').innerHTML = legacyCards.join('');
+  }
+
   let sure = null;
-  function render() {
+  function render(state = A.get()) {
     const p = A.player(), age = A.age(), coins = A.coins();
     $('whoAv').textContent = p.avatar || '🙂'; $('whoName').textContent = p.name;
     $('coinN').textContent = ledNum(coins); $('coinN2').textContent = ledNum(coins);
     $('coins').setAttribute('aria-label', coins + ' Courage Coins');
     $('hi').textContent = 'Ready, ' + p.name + '?';
+    renderScores(p, state?.games || A.get().games);
     $('ages').innerHTML = A.AGE_ORDER.map(k => '<button type="button" class="lvl" data-age="' + k + '" aria-pressed="' + (age === k) + '">' + A.AGES[k].label + '</button>').join('');
     const d = new Date(), month = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
     const played = new Set(A.playReport(month).filter(r => r.child === p.id).map(r => r.game));

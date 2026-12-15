@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Storm Breaker">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <title>Storm Breaker · CYP Arcade</title>
 <style>
   :root {
@@ -24,18 +24,18 @@
   /* HUD */
   #hud { position: fixed; left: 0; right: 0; top: 0; padding: calc(env(safe-area-inset-top) + 10px) 12px 0; pointer-events: none; display: none; }
   #hud.on { display: block; }
-  .glass { background: rgba(10, 20, 45, .55); border: 1px solid var(--edge); border-radius: 14px;
+  .glass { background: rgba(10, 20, 45, .55); border: 1px solid var(--edge); border-radius: 8px;
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
   .bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.10); overflow: hidden; }
   .bar > i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .15s; }
-  #xpbar > i { background: linear-gradient(90deg, #7fd3ff, #b7a5ff); box-shadow: 0 0 10px #8fb7ff; }
-  #hpbar > i { background: linear-gradient(90deg, #ff5f6d, #ffc371); box-shadow: 0 0 10px #ff7b6b; }
+  #xpbar > i { background: linear-gradient(90deg, #4c9fc4, #a9dce8); }
+  #hpbar > i { background: linear-gradient(90deg, #a63a42, #e0736a); }
   .hudtop { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
   .hudtop .grow { flex: 1; display: grid; gap: 6px; }
   .hudtop .lbl { font-size: 11px; font-weight: 800; letter-spacing: .6px; color: var(--muted); display: flex; justify-content: space-between; }
   #time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 58px; text-align: center; }
-  .hbtn { pointer-events: auto; background: rgba(255,255,255,.10); color: var(--ink); border: 1px solid var(--edge); border-radius: 11px; height: 38px; min-width: 40px; font-size: 17px; font-weight: 800; padding: 0 9px; }
-  #storebtn { background: linear-gradient(180deg, #ffd35c, #f0a81f); color: #3a2400; border: 0; box-shadow: 0 0 14px rgba(255,200,80,.45); }
+  .hbtn { pointer-events: auto; background: rgba(255,255,255,.10); color: var(--ink); border: 1px solid var(--edge); border-radius: 6px; height: 40px; min-width: 40px; font-size: 17px; font-weight: 800; padding: 0 9px; }
+  #storebtn { background: linear-gradient(180deg, #f7d6a0, #dca65c); color: #3a2400; border: 0; box-shadow: 0 0 14px rgba(255,200,80,.45); }
   #storebtn.pulse { animation: pulse 1s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 24px rgba(255,210,90,.95); transform: scale(1.06); } }
   #skillbar { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
@@ -43,7 +43,7 @@
   #bossbar { margin: 8px auto 0; max-width: 420px; padding: 6px 10px 8px; display: none; text-align: center; }
   #bossbar.on { display: block; }
   #bossbar b { font-size: 12px; letter-spacing: 1px; color: #d9c2ff; }
-  #bossbar .bar > i { background: linear-gradient(90deg, #8f5bff, #e05bff); box-shadow: 0 0 10px #b36bff; }
+  #bossbar .bar > i { background: linear-gradient(90deg, #6f55b8, #b69bff); }
   #banner { position: fixed; left: 0; right: 0; top: 36%; text-align: center; font-size: 30px; font-weight: 900; color: var(--gold2);
     text-shadow: 0 0 18px rgba(255,200,80,.6), 0 3px 8px rgba(0,0,0,.7); pointer-events: none; opacity: 0; transform: scale(.9);
     transition: opacity .3s, transform .3s; padding: 0 20px; letter-spacing: .5px; }
@@ -80,15 +80,17 @@
   .btn.alt { background: linear-gradient(180deg, #293e4b, #162630); color: var(--ink); box-shadow: 0 5px 0 #0d1834; border: 1px solid var(--edge); }
   .btn.alt:active { box-shadow: 0 2px 0 #0d1834; }
   .ages { display: flex; gap: 8px; margin: 6px 0 14px; }
-  .ages button { flex: 1; padding: 11px 4px; border-radius: 13px; border: 2px solid var(--edge); background: var(--card); color: var(--ink); font-weight: 800; font-size: 14px; }
+  .ages button { flex: 1; padding: 11px 4px; border-radius: 6px; border: 1px solid var(--edge); background: var(--card); color: var(--ink); font-weight: 800; font-size: 14px; }
   .ages button.sel { border-color: var(--gold); box-shadow: 0 0 16px rgba(255,190,70,.35); background: rgba(70,60,40,.6); }
   .coins { font-weight: 900; color: var(--gold2); }
   .small { font-size: 13px; color: var(--muted); }
   .cards { display: grid; gap: 9px; margin-top: 10px; text-align: left; }
   .sect { font-size: 12px; font-weight: 900; letter-spacing: 1px; color: var(--muted); margin: 14px 2px 0; text-align: left; text-transform: uppercase; }
-  .card { display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 15px; border: 1px solid var(--edge);
+  .card { display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--edge);
     background: linear-gradient(180deg, rgba(34,54,65,.96), rgba(18,31,41,.96)); color: var(--ink); width: 100%; text-align: left; }
-  .card .ic { font-size: 30px; width: 46px; height: 46px; display: grid; place-items: center; flex: none; border-radius: 12px; background: rgba(255,255,255,.07); }
+  .card .ic { font-size: 27px; width: 50px; height: 50px; display: grid; place-items: center; flex: none; border-radius: 7px; background: radial-gradient(circle at 50% 35%, #2f4654, #0d171f); border: 1px solid rgba(242,189,112,.45); }
+  .card .ic .gi { vertical-align: 0; }
+  .price:not([disabled]) .gi, #storebtn .gi, .btn:not(.alt) .gi { filter: brightness(.36); }
   .card .tx { flex: 1; min-width: 0; }
   .card b { font-size: 16px; }
   .card .lv { color: var(--gold2); font-size: 12px; font-weight: 900; margin-left: 6px; }
@@ -100,7 +102,7 @@
   .card p.stat .now { display: block; color: var(--muted); font-weight: 600; font-size: 12px; }
   .tagline { display: inline-block; margin-top: 6px; font-size: 11.5px; color: #9fd0ff; background: rgba(100,170,255,.10); border: 1px solid rgba(100,170,255,.25); padding: 2px 8px; border-radius: 999px; }
   .tagline b { font-size: 11.5px; color: #cfe6ff; }
-  .card .price { flex: none; min-width: 64px; padding: 9px 8px; border-radius: 11px; border: 0; font-weight: 900; font-size: 15px;
+  .card .price { flex: none; min-width: 64px; padding: 9px 8px; border-radius: 6px; border: 0; font-weight: 900; font-size: 15px;
     background: linear-gradient(180deg, #f7d6a0, #dca65c); color: #3a2400; }
   .card .price[disabled] { background: rgba(255,255,255,.08); color: var(--muted); font-size: 12px; }
   .card.owned { border-color: rgba(255,210,100,.45); }
@@ -110,7 +112,7 @@
   .wallet { display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(255,200,80,.12); border: 1px solid rgba(255,200,80,.4); font-weight: 900; font-size: 18px; color: var(--gold2); }
   .qprompt { font-size: 21px; font-weight: 800; margin: 10px 0 6px; line-height: 1.35; }
   .qtag { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #9fd0ff; background: rgba(100,170,255,.12); border: 1px solid rgba(100,170,255,.3); padding: 3px 9px; border-radius: 999px; }
-  .answer { display: block; width: 100%; text-align: left; padding: 14px; margin: 9px 0; border-radius: 13px; border: 2px solid var(--edge);
+  .answer { display: block; width: 100%; text-align: left; padding: 14px; margin: 9px 0; border-radius: 7px; border: 1px solid var(--edge);
     background: var(--card); color: var(--ink); font-size: 16px; font-weight: 700; }
   .answer.right { border-color: var(--good); background: rgba(30,110,75,.75); box-shadow: 0 0 16px rgba(79,209,139,.4); }
   .answer.wrong { border-color: var(--bad); background: rgba(120,30,45,.75); }
@@ -120,7 +122,7 @@
   .earn.on { display: block; animation: pop .35s ease-out; }
   @keyframes pop { from { transform: scale(.6); opacity: 0; } }
   .recap { text-align: left; margin: 12px 0; }
-  .recap div { padding: 10px 12px; border-radius: 13px; background: var(--card); border: 1px solid var(--edge); margin: 8px 0; font-size: 14px; line-height: 1.4; }
+  .recap div { padding: 10px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--edge); margin: 8px 0; font-size: 14px; line-height: 1.4; }
   .recap b { font-size: 15px; }
   .stats { display: flex; gap: 8px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
   .stats span { background: var(--card); border: 1px solid var(--edge); border-radius: 11px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
@@ -142,8 +144,8 @@
       <div id="xpbar" class="bar"><i></i></div>
       <div id="hpbar" class="bar"><i></i></div>
     </div>
-    <button id="storebtn" class="hbtn" aria-label="Store">⭐ <span id="stars">0</span></button>
-    <button id="pausebtn" class="hbtn" aria-label="Pause">⏸</button>
+    <button id="storebtn" class="hbtn" aria-label="Store"><svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> <span id="stars">0</span></button>
+    <button id="pausebtn" class="hbtn" aria-label="Pause"><svg class="gi" aria-hidden="true"><use href="#g-pause"/></svg></button>
   </div>
   <div id="skillbar"></div>
   <div id="bossbar" class="glass"><b id="bossname">THE BIG WHAT-IF</b><div class="bar" style="margin-top:5px"><i></i></div></div>
@@ -170,11 +172,11 @@
   <ul class="how">
     <li><b>Move</b> by dragging anywhere (or WASD / arrow keys). Your skills fire on their own.</li>
     <li><b>Grab the blue sparks</b> worries drop. Fill the bar and you get a <b>Brave Question</b>.</li>
-    <li><b>Answer to earn ⭐ stars.</b> Right answers earn more, and streaks earn bonus stars.</li>
-    <li><b>Spend stars in the Store</b> (tap ⭐ anytime) on powers. Each power comes from a real coping skill or healthy habit. You can hold 4 of each, so choose your build.</li>
+    <li><b>Answer to earn <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> stars.</b> Right answers earn more, and streaks earn bonus stars.</li>
+    <li><b>Spend stars in the Store</b> (tap <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> anytime) on powers. Each power comes from a real coping skill or healthy habit. You can hold 4 of each, so choose your build.</li>
     <li><b>Gold-ringed worries drop treasure chests</b> with double-star questions. Bosses drop triple.</li>
     <li><b>Watch for lightning.</b> Keep moving! Survive the storm to win, then try Endless.</li>
-    <li><b>Courage Coins 🪙</b> from each game upgrade your Base for next time.</li>
+    <li><b>Courage Coins <svg class="gi" aria-hidden="true"><use href="#g-courage"/></svg></b> from each game upgrade your Base for next time.</li>
   </ul>
   <p class="small" style="text-align:left">For parents: every upgrade is a real coping skill (deep breaths, calling a friend, routines, sleep, asking a trusted adult). Questions cover deployment, Guard life, feelings, staying safe, and more. Missed questions come back more often. Try asking: "Which skill did you buy first, and when could you use it for real?"</p>
   <button class="btn" data-back>Back</button>
@@ -184,21 +186,21 @@
 <div id="s-base" class="screen"><div class="panel">
   <h2>Your Base</h2>
   <p class="sub">Upgrades that last every game.</p>
-  <div class="wallet"><span id="coins-base">0</span> 🪙</div>
+  <div class="wallet"><span id="coins-base">0</span> <svg class="gi" aria-hidden="true"><use href="#g-courage"/></svg></div>
   <div class="cards" id="basecards"></div>
   <button class="btn" data-back>Back</button>
 </div></div>
 
 <!-- Question -->
 <div id="s-q" class="screen"><div class="panel">
-  <h2 id="q-title">⭐ Brave Question</h2>
+  <h2 id="q-title"><svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> Brave Question</h2>
   <span class="qtag" id="q-topic"></span>
   <div class="qprompt" id="q-prompt"></div>
   <div id="q-answers"></div>
   <div class="earn" id="q-earn"></div>
   <div class="teach" id="q-teach"></div>
   <div class="row" id="q-next" style="display:none">
-    <button class="btn" id="q-store">Store ⭐</button>
+    <button class="btn" id="q-store">Store <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg></button>
     <button class="btn alt" id="q-go">Keep playing</button>
   </div>
 </div></div>
@@ -206,7 +208,7 @@
 <!-- Store -->
 <div id="s-store" class="screen"><div class="panel">
   <h2>Store</h2>
-  <div class="wallet">⭐ <span id="store-stars">0</span></div>
+  <div class="wallet"><svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> <span id="store-stars">0</span></div>
   <div id="storecards"></div>
   <div class="sticky"><button class="btn" id="b-closestore">Back to the storm</button></div>
 </div></div>
@@ -222,7 +224,7 @@
 
 <!-- Win checkpoint -->
 <div id="s-win" class="screen"><div class="panel">
-  <h2>☀️ The storm passed!</h2>
+  <h2><svg class="gi" aria-hidden="true"><use href="#g-sun"/></svg> The storm passed!</h2>
   <p class="sub">You stood strong the whole way. That's resilience.<br>Want to see how long you can last in Endless? It only gets harder.</p>
   <button class="btn" id="b-endless">Keep going (Endless)</button>
   <button class="btn alt" id="b-finish">Finish</button>
@@ -241,6 +243,7 @@
   </div>
 </div></div>
 
+<script src="../icons.js"></script>
 <script src="../arcade-core.js"></script>
 <script src="../questions.js"></script>
 <script>
@@ -300,62 +303,62 @@ const QUESTIONS = ARC.questions({ age: 'all' });
    Store items: every upgrade is a real coping skill
    ========================================================= */
 const SKILLS = {
-  selftalk: { power: 'Word Blaster', name: 'Positive Self-Talk', icon: '💬', kind: 'skill',
+  selftalk: { power: 'Word Blaster', name: 'Positive Self-Talk', icon: '<svg class="gi" aria-hidden="true"><use href="#g-voice"/></svg>', kind: 'skill',
     desc: l => l === 1 ? 'Auto-fires "I can do this!" at the closest worry.' : `Hits harder${l === 3 || l === 5 ? ' and fires an extra shot' : ''}.`,
     stat: l => `${13 + 5 * (l - 1)} damage${l >= 3 ? ` · ${1 + (l >= 3) + (l >= 5)} shots` : ''}`,
     tip: 'Tell yourself "I can do hard things." Kind words to yourself make tough moments smaller.' },
-  breaths: { power: 'Calm Aura', name: 'Deep Breaths', icon: '🌬️', kind: 'skill',
+  breaths: { power: 'Calm Aura', name: 'Deep Breaths', icon: '<svg class="gi" aria-hidden="true"><use href="#g-breath"/></svg>', kind: 'skill',
     desc: l => l === 1 ? 'A zone around you that damages every worry inside it and blocks some shots.' : 'Bigger zone, more damage.',
     stat: l => `${4 + 3 * l} damage · size ${52 + 14 * l}`,
     tip: 'Breathe in for 4, out for 4. Slow breaths calm your body down.' },
-  friend: { power: 'Buddy Orbit', name: 'Call a Friend', icon: '🤝', kind: 'skill',
+  friend: { power: 'Buddy Orbit', name: 'Call a Friend', icon: '<svg class="gi" aria-hidden="true"><use href="#g-allies"/></svg>', kind: 'skill',
     desc: l => l === 1 ? 'A buddy circles you and knocks worries away.' : (l === 2 || l === 4 || l === 5 ? 'Adds another buddy.' : 'Buddies hit harder.'),
     stat: l => `${FRIEND_N[l]} ${FRIEND_N[l] === 1 ? 'buddy' : 'buddies'} · ${9 + 5 * l} damage`,
     tip: 'Reach out to a friend. You do not have to handle hard days alone.' },
-  journal: { power: 'Page Slicer', name: 'Journal It', icon: '📓', kind: 'skill',
+  journal: { power: 'Page Slicer', name: 'Journal It', icon: '<svg class="gi" aria-hidden="true"><use href="#g-journal"/></svg>', kind: 'skill',
     desc: l => l === 1 ? 'Throws pages the way you move. They cut through every worry in a line.' : `Hits harder${l % 2 === 0 ? ' and throws an extra page' : ''}.`,
     stat: l => `${1 + Math.floor(l / 2)} page${l >= 2 ? 's' : ''} · ${13 + 6 * l} damage`,
     tip: 'Write or draw how you feel. It helps you sort out big feelings.' },
-  shake: { power: 'Energy Burst', name: 'Shake It Out', icon: '🏃', kind: 'skill',
+  shake: { power: 'Energy Burst', name: 'Shake It Out', icon: '<svg class="gi" aria-hidden="true"><use href="#g-shock"/></svg>', kind: 'skill',
     desc: l => l === 1 ? 'A shockwave that blasts nearby worries back.' : 'Bigger, stronger, more often.',
     stat: l => `${16 + 9 * l} damage · every ${(4.2 - 0.45 * l).toFixed(1)}s`,
     tip: 'Run, dance, or shoot hoops. Moving your body burns off stress.' },
-  adult: { power: 'Help Strike', name: 'Ask a Trusted Adult', icon: '🧑‍🏫', kind: 'skill',
+  adult: { power: 'Help Strike', name: 'Ask a Trusted Adult', icon: '<svg class="gi" aria-hidden="true"><use href="#g-beacon"/></svg>', kind: 'skill',
     desc: l => l === 1 ? 'Beams of help hit the toughest worry on screen, wherever it is.' : 'More beams, more often.',
     stat: l => `${30 + 16 * l} damage · ${1 + Math.floor(l / 2)} beam${l >= 2 ? 's' : ''}`,
     tip: 'Tell a parent, teacher, coach, or counselor. Asking for help is a strong move.' },
-  sleep: { power: 'Bigger Heart', name: 'Good Sleep', icon: '😴', kind: 'habit',
+  sleep: { power: 'Bigger Heart', name: 'Good Sleep', icon: '<svg class="gi" aria-hidden="true"><use href="#g-moon"/></svg>', kind: 'habit',
     desc: () => 'Raises your max heart and heals you right away.', stat: l => `+${20 * l} max heart`,
     tip: 'A regular bedtime gives you energy to handle the day.' },
-  snacks: { power: 'Regeneration', name: 'Healthy Fuel', icon: '🍎', kind: 'habit',
+  snacks: { power: 'Regeneration', name: 'Healthy Fuel', icon: '<svg class="gi" aria-hidden="true"><use href="#g-apple"/></svg>', kind: 'habit',
     desc: () => 'Your heart slowly heals by itself.', stat: l => `Heal ${(0.55 * l).toFixed(1)} per second`,
     tip: 'Water and good food help your brain and body stay strong.' },
-  routines: { power: 'Fast Recharge', name: 'Routines', icon: '📅', kind: 'habit',
+  routines: { power: 'Fast Recharge', name: 'Routines', icon: '<svg class="gi" aria-hidden="true"><use href="#g-hourglass"/></svg>', kind: 'habit',
     desc: () => 'Every skill fires more often.', stat: l => `${8 * l}% faster recharge`,
     tip: 'Keeping the same routines makes life feel steady when things change.' },
-  gratitude: { power: 'Spark Magnet', name: 'Gratitude', icon: '💛', kind: 'habit',
+  gratitude: { power: 'Spark Magnet', name: 'Gratitude', icon: '<svg class="gi" aria-hidden="true"><use href="#g-sunrise"/></svg>', kind: 'habit',
     desc: () => 'Pulls sparks from farther away and fills your bar faster, so you get more questions and stars.', stat: l => `+${30 * l}% pickup range`,
     tip: 'Notice three good things each day. It helps you see the bright side.' },
-  active: { power: 'Speed Boost', name: 'Stay Active', icon: '👟', kind: 'habit',
+  active: { power: 'Speed Boost', name: 'Stay Active', icon: '<svg class="gi" aria-hidden="true"><use href="#g-speed"/></svg>', kind: 'habit',
     desc: () => 'Move faster to dodge worries and lightning.', stat: l => `${8 * l}% faster`,
     tip: 'Getting outside and moving every day boosts your mood.' }
 };
 const MAXLV = 5, MAX_SKILLS = 4, MAX_HABITS = 4;
 const COST = [3, 4, 6, 8, 10];
 const QUICK = [
-  { id: 'hug', name: 'Family Hug', icon: '🤗', cost: 2, desc: 'Heal 40% of your heart.' },
-  { id: 'shield', name: 'Calm Bubble', icon: '🫧', cost: 3, desc: '6 seconds where worries cannot hurt you.' }
+  { id: 'hug', name: 'Family Hug', icon: '<svg class="gi" aria-hidden="true"><use href="#g-mend"/></svg>', cost: 2, desc: 'Heal 40% of your heart.' },
+  { id: 'shield', name: 'Calm Bubble', icon: '<svg class="gi" aria-hidden="true"><use href="#g-dome"/></svg>', cost: 3, desc: '6 seconds where worries cannot hurt you.' }
 ];
 
 /* =========================================================
    Base upgrades (permanent, bought with Courage Coins)
    ========================================================= */
 const BASE = [
-  { id: 'hp', name: 'Strong Heart', icon: '❤️', max: 5, cost: r => 30 * (r + 1), desc: '+10 starting heart' },
-  { id: 'stars', name: 'Head Start', icon: '⭐', max: 3, cost: r => 40 * (r + 1), desc: 'Start each game with +3 stars' },
-  { id: 'speed', name: 'Quick Feet', icon: '👟', max: 5, cost: r => 25 * (r + 1), desc: '+5% move speed' },
-  { id: 'magnet', name: 'Big Magnet', icon: '🧲', max: 5, cost: r => 25 * (r + 1), desc: '+15% spark pickup range' },
-  { id: 'armor', name: 'Thick Skin', icon: '🛡️', max: 5, cost: r => 40 * (r + 1), desc: '-5% damage from worries' }
+  { id: 'hp', name: 'Strong Heart', icon: '<svg class="gi" aria-hidden="true"><use href="#g-heart"/></svg>', max: 5, cost: r => 30 * (r + 1), desc: '+10 starting heart' },
+  { id: 'stars', name: 'Head Start', icon: '<svg class="gi" aria-hidden="true"><use href="#g-star"/></svg>', max: 3, cost: r => 40 * (r + 1), desc: 'Start each game with +3 stars' },
+  { id: 'speed', name: 'Quick Feet', icon: '<svg class="gi" aria-hidden="true"><use href="#g-speed"/></svg>', max: 5, cost: r => 25 * (r + 1), desc: '+5% move speed' },
+  { id: 'magnet', name: 'Big Magnet', icon: '<svg class="gi" aria-hidden="true"><use href="#g-magnet"/></svg>', max: 5, cost: r => 25 * (r + 1), desc: '+15% spark pickup range' },
+  { id: 'armor', name: 'Thick Skin', icon: '<svg class="gi" aria-hidden="true"><use href="#g-shield"/></svg>', max: 5, cost: r => 40 * (r + 1), desc: '-5% damage from worries' }
 ];
 
 /* =========================================================
@@ -547,29 +550,29 @@ const GEM = makeCanvas(16, (x, S) => {
   x.fillStyle = g; x.beginPath(); x.moveTo(c, c - 7); x.lineTo(c + 5, c); x.lineTo(c, c + 7); x.lineTo(c - 5, c); x.closePath(); x.fill();
   x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1; x.stroke();
 });
-const CHEST = makeCanvas(40, (x, S) => {
-  const c = S / 2;
-  const g = x.createLinearGradient(0, c - 10, 0, c + 12);
-  g.addColorStop(0, '#ffe58a'); g.addColorStop(1, '#c47a12');
-  x.fillStyle = g; x.strokeStyle = '#6b3d06'; x.lineWidth = 2;
-  x.beginPath(); x.roundRect ? x.roundRect(c - 13, c - 6, 26, 18, 3) : x.rect(c - 13, c - 6, 26, 18); x.fill(); x.stroke();
-  x.beginPath(); x.moveTo(c - 13, c - 4); x.quadraticCurveTo(c, c - 18, c + 13, c - 4); x.closePath(); x.fill(); x.stroke();
-  x.fillStyle = '#fff6c9'; x.font = '900 12px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('★', c, c + 8);
+const CHEST = makeCanvas(40, (x, S) => { // iron-bound strongbox
+  const c = S / 2, box = (a, b, w, h, c1, c2) => { const g = x.createLinearGradient(0, b, 0, b + h); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fillRect(a, b, w, h); x.strokeStyle = '#0c1218'; x.lineWidth = 1.4; x.strokeRect(a, b, w, h); };
+  box(c - 14, c - 2, 28, 14, '#5d4630', '#2b1f15'); box(c - 15, c - 11, 30, 10, '#8a6a48', '#4a3522');
+  x.fillStyle = '#d9a95a'; x.fillRect(c - 11, c - 11, 3.5, 23); x.fillRect(c + 7.5, c - 11, 3.5, 23); x.fillRect(c - 15, c - 2.5, 30, 2);
+  x.fillStyle = '#ffe3ae'; x.fillRect(c - 3.5, c - 5, 7, 8); x.fillStyle = '#2b1f15'; x.fillRect(c - 1, c - 2, 2, 3.5);
 });
 const HEART = makeCanvas(26, (x, S) => {
   const c = S / 2, s = 9;
-  const g = x.createLinearGradient(0, c - s, 0, c + s); g.addColorStop(0, '#ffb3c4'); g.addColorStop(1, '#ff3f6c');
-  x.fillStyle = g; x.beginPath(); x.moveTo(c, c + s * 0.9);
-  x.bezierCurveTo(c - s * 1.4, c - s * 0.1, c - s * 0.6, c - s * 1.1, c, c - s * 0.35);
-  x.bezierCurveTo(c + s * 0.6, c - s * 1.1, c + s * 1.4, c - s * 0.1, c, c + s * 0.9); x.fill();
-  x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 1.2; x.stroke();
+  const path = () => { x.beginPath(); x.moveTo(c, c + s * 0.95); x.bezierCurveTo(c - s * 1.5, c - s * 0.1, c - s * 0.65, c - s * 1.15, c, c - s * 0.4); x.bezierCurveTo(c + s * 0.65, c - s * 1.15, c + s * 1.5, c - s * 0.1, c, c + s * 0.95); };
+  const g = x.createLinearGradient(0, c - s, 0, c + s); g.addColorStop(0, '#e98a86'); g.addColorStop(1, '#8f2533');
+  path(); x.fillStyle = g; x.fill(); x.strokeStyle = '#ffd9c9'; x.lineWidth = 1.2; x.stroke();
+  x.fillStyle = '#fff3df'; x.fillRect(c - 1.2, c - 4, 2.4, 7); x.fillRect(c - 3.5, c - 1.7, 7, 2.4);
 });
-const PAGE = makeCanvas(26, (x, S) => {
-  const c = S / 2;
-  x.fillStyle = '#fdf8ea'; x.strokeStyle = '#c9b98f'; x.lineWidth = 1;
-  x.beginPath(); x.rect(c - 7, c - 9, 14, 18); x.fill(); x.stroke();
-  x.strokeStyle = '#7aa2e0'; x.beginPath(); for (let i = -4; i <= 6; i += 3.5) { x.moveTo(c - 4.5, c + i); x.lineTo(c + 4.5, c + i); } x.stroke();
-  x.strokeStyle = '#ff7b7b'; x.beginPath(); x.moveTo(c - 3.5, c - 9); x.lineTo(c - 3.5, c + 9); x.stroke();
+const PAGE = makeCanvas(26, (x, S) => { // a torn journal page, sharp as a blade
+  const c = S / 2; x.translate(c, c);
+  x.beginPath(); x.moveTo(-7, -9); x.lineTo(5, -10); x.lineTo(8, -5); x.lineTo(6, 9); x.lineTo(-3, 8); x.lineTo(-8, 10); x.closePath();
+  const g = x.createLinearGradient(-8, -9, 8, 9); g.addColorStop(0, '#f6ecd2'); g.addColorStop(1, '#b9a47c'); x.fillStyle = g; x.fill(); x.strokeStyle = '#3b3021'; x.lineWidth = 1; x.stroke();
+  x.strokeStyle = 'rgba(66,52,34,.65)'; x.beginPath(); for (let i = -5; i <= 5; i += 3) { x.moveTo(-4.5, i); x.lineTo(4 - (i & 1), i - 0.5); } x.stroke();
+});
+const BOLT = makeCanvas(34, (x, S) => { // "Word Blaster" shot: a bright shard, pointing right
+  const c = S / 2; x.translate(c, c);
+  x.beginPath(); x.moveTo(14, 0); x.lineTo(1, -4.6); x.lineTo(-14, 0); x.lineTo(1, 4.6); x.closePath();
+  const g = x.createLinearGradient(-14, 0, 14, 0); g.addColorStop(0, 'rgba(120,200,240,0)'); g.addColorStop(0.5, '#a8e2f5'); g.addColorStop(1, '#ffffff'); x.fillStyle = g; x.fill();
 });
 // Ground tile
 const TILE = 256;
@@ -827,7 +830,7 @@ function hurt(e, dmg, kx, ky) {
   if (G.texts.length < 60) G.texts.push({ x: e.x + rand(-6, 6), y: e.y - e.r, v: Math.round(dmg), t: 0.65, big: dmg >= 60 });
   if (e.hp <= 0) {
     e.dead = true; G.kills++;
-    burst(e.x, e.y, LOOK[e.type].color, e.boss ? 40 : 7, e.boss ? 260 : 140, e.boss ? 6 : 3.5);
+    burst(e.x, e.y, LOOK[e.type][0], e.boss ? 40 : 7, e.boss ? 260 : 140, e.boss ? 6 : 3.5);
     G.gems.push({ x: e.x, y: e.y, v: e.xp, pull: false });
     if (e.type === 'grumble') for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; spawnEnemy('worry', e.x + Math.cos(a) * 14, e.y + Math.sin(a) * 14, { noElite: true }); }
     if (e.elite) G.drops.push({ kind: 'chest', x: e.x, y: e.y, mult: 2 });
@@ -1235,9 +1238,7 @@ function render(now) {
   // shots drawn on top of their glow
   for (const b of G.projs) {
     if (b.kind === 'talk') {
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x, b.y, 6.5, 0, TAU); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(b.x - 3, b.y + 4); ctx.lineTo(b.x - 7, b.y + 10); ctx.lineTo(b.x + 1, b.y + 5); ctx.fill();
-      ctx.fillStyle = '#2a3b6a'; ctx.fillRect(b.x - 4, b.y - 1, 2, 2); ctx.fillRect(b.x - 1, b.y - 1, 2, 2); ctx.fillRect(b.x + 2, b.y - 1, 2, 2);
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(b.vy, b.vx)); ctx.drawImage(BOLT, -17, -17, 34, 34); ctx.restore();
     } else { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.spin); ctx.drawImage(PAGE, -13, -13, 26, 26); ctx.restore(); }
   }
   for (const b of G.eprojs) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.55, 0, TAU); ctx.fill(); }
@@ -1310,7 +1311,7 @@ function hud(force) {
   const p = G.p;
   $('xpbar').firstElementChild.style.width = (G.xp / G.need * 100).toFixed(1) + '%';
   $('hpbar').firstElementChild.style.width = (p.hp / p.maxHp * 100).toFixed(1) + '%';
-  $('hptext').textContent = '❤ ' + Math.ceil(p.hp) + ' / ' + p.maxHp;
+  $('hptext').innerHTML = '<svg class="gi" aria-hidden="true"><use href="#g-heart"/></svg> ' + Math.ceil(p.hp) + ' / ' + p.maxHp;
   $('lvl').textContent = 'LEVEL ' + G.level;
   if (G.endless) $('time').textContent = '+' + fmt(G.t - G.endlessStart);
   else { const left = Math.max(0, G.age.runSec - G.t); $('time').textContent = fmt(left); }
@@ -1350,7 +1351,7 @@ function renderBase() {
   $('basecards').innerHTML = BASE.map(b => {
     const r = up[b.id], maxed = r >= b.max, cost = b.cost(r), can = !maxed && save.coins >= cost;
     return `<div class="card"><span class="ic">${b.icon}</span><span class="tx"><b>${b.name}</b><span class="lv">${r}/${b.max}</span><p>${b.desc}</p></span>
-      <button class="price" data-up="${b.id}" ${can ? '' : 'disabled'}>${maxed ? 'Max' : cost + ' 🪙'}</button></div>`;
+      <button class="price" data-up="${b.id}" ${can ? '' : 'disabled'}>${maxed ? 'Max' : cost + ' <svg class="gi" aria-hidden="true"><use href="#g-courage"/></svg>'}</button></div>`;
   }).join('');
 }
 $('basecards').addEventListener('click', e => {
@@ -1379,11 +1380,11 @@ function askQuestion(mult) {
   G.seen.add(q.id); G.asked++;
   const wrong = q.wrong.slice().sort(() => Math.random() - 0.5).slice(0, G.age.answers - 1);
   const answers = [q.correct, ...wrong].sort(() => Math.random() - 0.5);
-  $('q-title').textContent = mult >= 3 ? '👑 Boss Chest Question' : mult === 2 ? '🎁 Treasure Question' : '⭐ Brave Question';
-  $('q-topic').textContent = TOPIC[q.topic] + (mult > 1 ? ` · ${mult}× stars` : '') + (G.streak >= 2 ? ` · 🔥 ${G.streak} streak` : '');
+  $('q-title').innerHTML = mult >= 3 ? '<svg class="gi" aria-hidden="true"><use href="#g-crown"/></svg> Boss Chest Question' : mult === 2 ? '<svg class="gi" aria-hidden="true"><use href="#g-chest"/></svg> Treasure Question' : '<svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> Brave Question';
+  $('q-topic').innerHTML = TOPIC[q.topic] + (mult > 1 ? ` · ${mult}× stars` : '') + (G.streak >= 2 ? ` · <svg class="gi" aria-hidden="true"><use href="#g-flame"/></svg> ${G.streak} streak` : '');
   $('q-prompt').textContent = q.prompt;
   let say = document.getElementById('q-say');
-  if (!say) { say = document.createElement('button'); say.id = 'q-say'; say.type = 'button'; say.className = 'answer'; say.style.cssText = 'min-height:44px;margin:4px 0 8px;width:auto;padding:0 14px'; say.textContent = '🔊 Read it to me'; $('q-prompt').after(say); }
+  if (!say) { say = document.createElement('button'); say.id = 'q-say'; say.type = 'button'; say.className = 'answer'; say.style.cssText = 'min-height:44px;margin:4px 0 8px;width:auto;padding:0 14px'; say.innerHTML = '<svg class="gi" aria-hidden="true"><use href="#g-sound"/></svg> Read it to me'; $('q-prompt').after(say); }
   say.style.display = save.age === 'little' && ARC.canSpeak() ? '' : 'none';
   say.onclick = () => ARC.speak(q.prompt + '. ' + answers.map((a, i) => 'Answer ' + (i + 1) + ': ' + a).join('. '));
   $('q-answers').innerHTML = answers.map(a => `<button class="answer"></button>`).join('');
@@ -1408,12 +1409,12 @@ function askQuestion(mult) {
     }
     persist();
     G.stars += earn; G.starsEarned += earn;
-    $('q-earn').textContent = `+${earn} ⭐` + (right && G.streak >= 3 ? `  🔥 ${G.streak} in a row!` : '');
+    $('q-earn').innerHTML = `+${earn} <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg>` + (right && G.streak >= 3 ? `  <svg class="gi" aria-hidden="true"><use href="#g-flame"/></svg> ${G.streak} in a row!` : '');
     $('q-earn').classList.add('on');
-    $('q-teach').innerHTML = (right ? '✅ <b>Brave answer!</b> ' : '💡 <b>Good try.</b> ') + q.teach;
+    $('q-teach').innerHTML = (right ? '<svg class="gi" aria-hidden="true"><use href="#g-check"/></svg> <b>Brave answer!</b> ' : '<svg class="gi" aria-hidden="true"><use href="#g-lantern"/></svg> <b>Good try.</b> ') + q.teach;
     $('q-teach').classList.add('on');
     $('q-next').style.display = 'flex';
-    $('q-store').textContent = `Store · ⭐ ${G.stars}`;
+    $('q-store').innerHTML = `Store · <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> ${G.stars}`;
     $('q-go').textContent = G.queue.length ? 'Next question' : 'Keep playing';
   };
   show('s-q');
@@ -1431,7 +1432,7 @@ function buyState(id) {
   if (l >= MAXLV) return { ok: false, label: 'Max' };
   if (!l && slotsUsed(s.kind) >= (s.kind === 'skill' ? MAX_SKILLS : MAX_HABITS)) return { ok: false, label: 'Full' };
   const cost = COST[l];
-  return { ok: G.stars >= cost, cost, label: cost + ' ⭐' };
+  return { ok: G.stars >= cost, cost, label: cost + ' <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg>' };
 }
 function canAffordSomething() {
   return Object.keys(SKILLS).some(id => buyState(id).ok);
@@ -1445,7 +1446,7 @@ function storeCard(id) {
   const lvTag = l ? (maxed ? 'MAX' : `Lv ${l} → ${l + 1}`) : 'NEW';
   const benefit = maxed ? 'Fully powered up.' : s.desc(l + 1);
   const stat = maxed ? `<b>${s.stat(l)}</b>` : `<b>${s.stat(l + 1)}</b>` + (l ? `<span class="now">Now: ${s.stat(l)}</span>` : '');
-  const tag = s.kind === 'skill' ? '🧠 Coping skill' : '💪 Healthy habit';
+  const tag = s.kind === 'skill' ? 'Coping skill' : 'Healthy habit';
   return `<div class="card ${l ? 'owned' : ''}" data-card="${id}"><span class="ic">${s.icon}</span>
     <span class="tx"><b class="power">${s.power}</b><span class="lv">${lvTag}</span>
       <p class="benefit">${benefit}</p><p class="stat">${stat}</p>
@@ -1460,7 +1461,7 @@ function renderStore(flash) {
     `<div class="sect">Coping skills · ${slotsUsed('skill')}/${MAX_SKILLS} slots</div><div class="cards">${sort('skill').map(storeCard).join('')}</div>` +
     `<div class="sect">Healthy habits · ${slotsUsed('habit')}/${MAX_HABITS} slots</div><div class="cards">${sort('habit').map(storeCard).join('')}</div>` +
     `<div class="sect">Quick help</div><div class="cards">${QUICK.map(q => `<div class="card"><span class="ic">${q.icon}</span><span class="tx"><b>${q.name}</b><p>${q.desc}</p></span>
-      <button class="price" data-quick="${q.id}" ${G.stars >= q.cost ? '' : 'disabled'}>${q.cost} ⭐</button></div>`).join('')}</div>`;
+      <button class="price" data-quick="${q.id}" ${G.stars >= q.cost ? '' : 'disabled'}>${q.cost} <svg class="gi" aria-hidden="true"><use href="#g-star"/></svg></button></div>`).join('')}</div>`;
   if (flash) { const c = document.querySelector(`[data-card="${flash}"]`); if (c) c.classList.add('bought'); }
 }
 $('storecards').addEventListener('click', e => {
@@ -1513,11 +1514,12 @@ function endGame(quit) {
   save.coins += coins; g.runs++; g.best = Math.max(g.best, Math.min(G.t, G.age.runSec)); if (G.won) g.wins++;
   if (extra) g.endless = Math.max(g.endless, extra);
   persist();
+  ARC.recordResult?.(GAME, G.starsEarned, G.endless ? 'Endless' : G.won ? 'Storm beaten' : quit ? 'Ended early' : 'Run complete');
   $('hud').classList.remove('on'); $('banner').classList.remove('on');
   if (quit) { G = null; renderTitle(); show('s-title'); return; }
-  $('end-title').textContent = G.won ? (G.endless ? `☀️ Storm beaten, +${fmt(extra)} in Endless!` : '☀️ The storm passed!') : '🌧️ The storm got heavy';
+  $('end-title').innerHTML = G.won ? (G.endless ? `<svg class="gi" aria-hidden="true"><use href="#g-sun"/></svg> Storm beaten, +${fmt(extra)} in Endless!` : '<svg class="gi" aria-hidden="true"><use href="#g-sun"/></svg> The storm passed!') : '<svg class="gi" aria-hidden="true"><use href="#g-storm"/></svg> The storm got heavy';
   $('end-sub').textContent = G.won ? 'You stood strong the whole way. That is resilience.' : 'Hard days happen. Rest up, choose your skills, and try again. Every try makes you stronger.';
-  $('end-stats').innerHTML = `<span>⏱ ${fmt(G.t)}</span><span>⭐ ${G.starsEarned} stars earned</span><span>🧠 ${G.correct}/${G.asked} right</span><span>🔥 best streak ${G.bestStreak}</span><span>💨 ${G.kills} worries</span><span class="coins">+${coins} 🪙</span>`;
+  $('end-stats').innerHTML = `<span><svg class="gi" aria-hidden="true"><use href="#g-timer"/></svg> ${fmt(G.t)}</span><span><svg class="gi" aria-hidden="true"><use href="#g-star"/></svg> ${G.starsEarned} stars earned</span><span><svg class="gi" aria-hidden="true"><use href="#g-mind"/></svg> ${G.correct}/${G.asked} right</span><span><svg class="gi" aria-hidden="true"><use href="#g-flame"/></svg> best streak ${G.bestStreak}</span><span><svg class="gi" aria-hidden="true"><use href="#g-worry"/></svg> ${G.kills} worries</span><span class="coins">+${coins} <svg class="gi" aria-hidden="true"><use href="#g-courage"/></svg></span>`;
   skillList($('end-recap'));
   show('s-end');
   beep(G.won ? 880 : 300, 0.5, 'triangle', 0.06, G.won ? 1320 : 200);
