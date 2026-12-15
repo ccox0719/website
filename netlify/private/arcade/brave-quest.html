@@ -956,7 +956,16 @@ const zoneOf = f => Math.floor((f-1)/5) % ZONES.length;
 const hpScale = f => (1 + .24*(f-1)) * Math.pow(1.03, f-1);
 const dmgScale = f => (1 + .13*(f-1)) * Math.pow(1.015, f-1);
 function solidAt(px, py){ const M = G.M, tx = Math.floor(px/T), ty = Math.floor(py/T); if (tx < 0 || ty < 0 || tx >= M.w || ty >= M.h) return true; return M.t[ty*M.w+tx] === 0; }
-function blocked(x, y, r){ return solidAt(x-r,y-r) || solidAt(x+r,y-r) || solidAt(x-r,y+r) || solidAt(x+r,y+r); }
+function blocked(x, y, r){
+  if (r < T/2) return solidAt(x-r,y-r) || solidAt(x+r,y-r) || solidAt(x-r,y+r) || solidAt(x+r,y+r);
+  const M = G.M, left = Math.floor((x-r)/T), right = Math.floor((x+r)/T);
+  const top = Math.floor((y-r)/T), bottom = Math.floor((y+r)/T);
+  if (left < 0 || top < 0 || right >= M.w || bottom >= M.h) return true;
+  for (let ty=top;ty<=bottom;ty++) for (let tx=left;tx<=right;tx++){
+    if (!M.t[ty*M.w+tx]) return true;
+  }
+  return false;
+}
 function moveCirc(e, dx, dy){
   const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 12));
   dx /= steps; dy /= steps;
@@ -986,47 +995,120 @@ function near(x, y, r, out){
   return out;
 }
 const NB = [], NB2 = [], NB3 = [], NB4 = [];
-/* ---- finding a way around walls ----
-   FLOW holds how many tiles every spot is from the hero, refreshed whenever the hero steps onto a new tile.
-   Monsters walk straight at a hero they can reach, and otherwise follow the numbers down, cutting corners where they fit.
-   `wide` is the same map for elites and bosses, which only fit where there is floor on all sides. */
-const FLOW = {M:null, at:-1, slim:null, wide:null, fits:null, q:null};
-function flowFill(d, seeds, ok){
-  const M = G.M, w = M.w, q = FLOW.q; let n = 0; d.fill(-1);
-  for (const i of seeds) if (d[i] < 0){ d[i] = 0; q[n++] = i; }
-  for (let k=0;k<n;k++){ const i = q[k]; for (const j of [i+1, i-1, i+w, i-w]) if (ok[j] && d[j] < 0){ d[j] = d[i] + 1; q[n++] = j; } }
+/* ---- finding a way around walls ---- */
+const NAV_STEP = T / 2;
+const NAV_DIRS = [[1,0], [0,1], [-1,0], [0,-1]];
+const FLOW = {M:null, w:0, h:0, q:null, fields:new Map()};
+function resetFlow(){
+  if (FLOW.M === G.M) return;
+  FLOW.M = G.M;
+  FLOW.w = G.M.w * 2;
+  FLOW.h = G.M.h * 2;
+  FLOW.q = new Int32Array(FLOW.w * FLOW.h);
+  FLOW.fields.clear();
 }
-function flowUpdate(){
-  const M = G.M, w = M.w, N = w*M.h;
-  if (FLOW.M !== M){ FLOW.M = M; FLOW.at = -1; FLOW.slim = new Int32Array(N); FLOW.wide = new Int32Array(N); FLOW.q = new Int32Array(N); FLOW.fits = new Uint8Array(N);
-    for (let y=1;y<M.h-1;y++) for (let x=1;x<w-1;x++){ let ok = 1; for (let b=-1;b<=1;b++) for (let a=-1;a<=1;a++) if (!M.t[(y+b)*w+x+a]) ok = 0; FLOW.fits[y*w+x] = ok; } }
-  const at = Math.floor(G.P.y/T)*w + Math.floor(G.P.x/T); if (at === FLOW.at) return; FLOW.at = at;
-  flowFill(FLOW.slim, [at], M.t);
-  flowFill(FLOW.wide, [at, at+1, at-1, at+w, at-w, at+w+1, at+w-1, at-w+1, at-w-1].filter(i => FLOW.fits[i]), FLOW.fits);
+function clearWalk(x0, y0, x1, y1, r, stop=0){
+  const dx = x1 - x0, dy = y1 - y0, length = Math.hypot(dx, dy);
+  const travel = length - stop;
+  if (travel <= 0) return true;
+  const steps = Math.ceil(travel / 5);
+  for (let i=1;i<=steps;i++){
+    const k = travel * i / (length * steps);
+    if (blocked(x0 + dx*k, y0 + dy*k, r)) return false;
+  }
+  return true;
 }
-function walkTiles(x, y){ const d = FLOW.slim[Math.floor(y/T)*G.M.w + Math.floor(x/T)]; return d < 0 ? 1e9 : d; } // steps to the hero on foot
-function clearWalk(x0, y0, x1, y1, r, stop=0){ // can something this wide go straight there?
-  const L = Math.hypot(x1-x0, y1-y0), n = Math.ceil(L/12); for (let i=1;i<=n;i++){ const k = i/n; if (L*(1-k) < stop) break; if (blocked(x0 + (x1-x0)*k, y0 + (y1-y0)*k, r)) return false; } return true; }
-function sense(e, dt){ // a few times a second: can it see the hero, and where should it walk next?
-  if ((e.navT -= dt) > 0) return; e.navT = rand(.12, .22);
-  const P = G.P, M = G.M, w = M.w; e.see = clearShot(e.x, e.y, P.x, P.y); e.way = null;
+function flowField(radius, ranged=false){
+  resetFlow();
+  const {w, h, q} = FLOW, P = G.P, key = ranged ? -radius : radius;
+  let field = FLOW.fields.get(key);
+  if (!field){
+    const fits = new Uint8Array(w*h);
+    // Half-tile positions let large monsters turn through halls with different centerlines.
+    for (let y=1;y<h-1;y++) for (let x=1;x<w-1;x++){
+      fits[y*w+x] = !blocked(x*NAV_STEP, y*NAV_STEP, radius);
+    }
+    field = {fits, dist:new Int32Array(w*h), at:-1};
+    FLOW.fields.set(key, field);
+  }
+  const px = Math.round(P.x/NAV_STEP), py = Math.round(P.y/NAV_STEP);
+  const at = py*w+px, {fits, dist} = field;
+  if (field.at === at) return dist;
+  field.at = at;
+  dist.fill(-1);
+  const reach = ranged ? 180 : radius + P.r;
+  const span = Math.ceil((reach + NAV_STEP)/NAV_STEP);
+  let end = 0;
+  for (let y=Math.max(1,py-span);y<=Math.min(h-2,py+span);y++){
+    for (let x=Math.max(1,px-span);x<=Math.min(w-2,px+span);x++){
+      const i = y*w+x, wx = x*NAV_STEP, wy = y*NAV_STEP;
+      if (!fits[i] || Math.hypot(wx-P.x, wy-P.y) > reach + NAV_STEP) continue;
+      if (clearShot(wx, wy, P.x, P.y) && (ranged || clearWalk(wx, wy, P.x, P.y, radius, reach))){
+        dist[i] = 0;
+        q[end++] = i;
+      }
+    }
+  }
+  for (let head=0;head<end;head++){
+    const i = q[head];
+    for (const [dx, dy] of NAV_DIRS){
+      const j = i + dx + dy*w;
+      if (!fits[j] || dist[j] >= 0) continue;
+      dist[j] = dist[i] + 1;
+      q[end++] = j;
+    }
+  }
+  return dist;
+}
+function walkTiles(x, y){
+  const dist = flowField(G.P.r);
+  const steps = dist[Math.round(y/NAV_STEP)*FLOW.w + Math.round(x/NAV_STEP)];
+  return steps >= 0 ? steps * NAV_STEP / T : Infinity;
+}
+function sense(e, dt){
+  if ((e.navT -= dt) > 0) return;
+  e.navT = rand(.12, .22);
+  const P = G.P, ranged = e.ai === 'ranged' || e.ai === 'burst' || e.type === 'storm';
+  e.see = clearShot(e.x, e.y, P.x, P.y);
+  e.way = null;
   if (e.see && clearWalk(e.x, e.y, P.x, P.y, e.r, e.r + P.r)) return;
-  const D = e.r > T/2 - 2 ? FLOW.wide : FLOW.slim; let i = Math.floor(e.y/T)*w + Math.floor(e.x/T);
-  if (D[i] < 0){ // a big one squeezed against a wall: step back to the nearest spot it fits
-    let best = -1, bd = 1e9; for (let b=-1;b<=1;b++) for (let a=-1;a<=1;a++){ const j = i + b*w + a; if (D[j] >= 0 && D[j] + Math.hypot(a, b) < bd){ bd = D[j] + Math.hypot(a, b); best = j; } }
-    if (best >= 0) e.way = {x:(best%w + .5)*T, y:(Math.floor(best/w) + .5)*T}; return; }
-  e.way = {x:(i%w + .5)*T, y:(Math.floor(i/w) + .5)*T};
-  for (let k=0;k<9 && D[i]>0;k++){
-    let to = -1; const turn = e.id & 3; // ties break differently for each monster, so a pack spreads across the hall
-    for (let n=0;n<4;n++){ const j = i + [1, w, -1, -w][(n + turn) & 3]; if (D[j] >= 0 && D[j] < D[i]){ to = j; break; } }
-    if (to < 0) break; i = to;
-    const x = (i%w + .5)*T, y = (Math.floor(i/w) + .5)*T, ox = x + (e.id*7 % 5 - 2)*6, oy = y + (e.id*11 % 5 - 2)*6;
-    if (clearWalk(e.x, e.y, ox, oy, e.r)) e.way = {x:ox, y:oy}; else if (clearWalk(e.x, e.y, x, y, e.r)) e.way = {x, y}; else if (k) break;
+  const dist = flowField(e.r, ranged && !e.see), {w, h} = FLOW;
+  const cx = Math.round(e.x/NAV_STEP), cy = Math.round(e.y/NAV_STEP);
+  let best = -1, cost = Infinity;
+  for (let y=Math.max(1,cy-2);y<=Math.min(h-2,cy+2);y++){
+    for (let x=Math.max(1,cx-2);x<=Math.min(w-2,cx+2);x++){
+      const i = y*w+x, wx = x*NAV_STEP, wy = y*NAV_STEP;
+      const score = dist[i] + Math.hypot(wx-e.x, wy-e.y)/NAV_STEP;
+      if (dist[i] < 0 || score >= cost || !clearWalk(e.x, e.y, wx, wy, e.r)) continue;
+      best = i;
+      cost = score;
+    }
+  }
+  if (best < 0) return;
+  let i = best;
+  const point = j => ({x:(j%w)*NAV_STEP, y:Math.floor(j/w)*NAV_STEP});
+  e.way = point(i);
+  // Skip nodes only when the monster's full collision box can take the shortcut.
+  for (let k=0;k<12 && dist[i]>0;k++){
+    let next = -1;
+    for (let n=0;n<NAV_DIRS.length;n++){
+      const [dx, dy] = NAV_DIRS[(n + e.id) % NAV_DIRS.length];
+      const j = i + dx + dy*w;
+      if (dist[j] === dist[i]-1){ next = j; break; }
+    }
+    if (next < 0) break;
+    const to = point(next);
+    if (!clearWalk(e.x, e.y, to.x, to.y, e.r)) break;
+    i = next;
+    e.way = to;
   }
 }
-function follow(e, s, dt){ // walk toward the next waypoint
-  const dx = e.way.x - e.x, dy = e.way.y - e.y, L = Math.hypot(dx, dy), go = Math.min(L, s*dt);
-  if (L < 5) e.navT = 0; if (L > .1) moveCirc(e, dx/L*go, dy/L*go);
+function follow(e, speed, dt){
+  const dx = e.way.x - e.x, dy = e.way.y - e.y, length = Math.hypot(dx, dy);
+  if (length <= .1){ e.navT = 0; return; }
+  const x = e.x, y = e.y, step = Math.min(length, speed*dt);
+  moveCirc(e, dx/length*step, dy/length*step);
+  if (Math.hypot(e.x-x, e.y-y) < step*.25 || step === length) e.navT = 0;
 }
 
 /* ---- town ---- */
@@ -1304,7 +1386,7 @@ function update(dt){
   if (input.joy){ const j = input.joy, dx = j.x - j.ox, dy = j.y - j.oy, l = Math.hypot(dx,dy); if (l > 6){ mx += dx/55; my += dy/55; } }
   const ml = Math.hypot(mx, my); if (ml > 1){ mx /= ml; my /= ml; }
   input.vx = mx; input.vy = my;
-  gridBuild(); if (G.mode === 'dungeon') flowUpdate();
+  gridBuild();
   while (input.sq.length){ const s = input.sq.shift(); if (s === 'pot') drinkPotion(); else useSkill(s); }
   if (!G.dead){
     if (P.dash){
@@ -1332,7 +1414,7 @@ function update(dt){
   for (let i=0;i<E.length;i++){ const e = E[i]; if (e.dead) continue; const dd = (e.x-P.x)**2 + (e.y-P.y)**2; if (dd > ACT2 && !e.boss) continue; updEnemy(e, dt, Math.sqrt(dd)); }
   // separation
   for (let i=0;i<E.length;i++){ const e = E[i]; if (e.dead || !e.awake) continue;
-    for (const o of near(e.x, e.y, e.r*2 + 6, NB2)){ if (o === e || o.boss) continue; const dx = o.x - e.x, dy = o.y - e.y, d2 = dx*dx + dy*dy, rr_ = e.r + o.r; if (d2 > 0.01 && d2 < rr_*rr_){ const d = Math.sqrt(d2), push = (rr_ - d) * .5; moveCirc(o, dx/d*push, dy/d*push); } } }
+    for (const o of near(e.x, e.y, e.r*2 + 6, NB2)){ if (o === e || o.boss || !o.awake) continue; const dx = o.x - e.x, dy = o.y - e.y, d2 = dx*dx + dy*dy, rr_ = e.r + o.r; if (d2 > 0.01 && d2 < rr_*rr_ && clearShot(e.x, e.y, o.x, o.y)){ const d = Math.sqrt(d2), push = (rr_ - d) * Math.min(.5, dt*8); moveCirc(o, dx/d*push, dy/d*push); } } }
   // ---- player projectiles
   for (let i=G.pb.length-1;i>=0;i--){
     const p = G.pb[i]; p.x += p.vx*dt; p.y += p.vy*dt; p.life -= dt; let dead = p.life <= 0 || solidAt(p.x, p.y + 10);
@@ -1526,12 +1608,12 @@ function updEnemy(e, dt, d){
     }
     if (e.state === 'walk'){
       if (e.ai === 'ranged' || e.ai === 'burst'){
-        if (!e.see && e.way) follow(e, sp*e.pace, dt);                                         // lost sight of the hero: come around for a clear shot
+        if (!e.see){ if (e.way) follow(e, sp*e.pace, dt); }                                         // lost sight of the hero: come around for a clear shot
         else if (d > 280){ if (e.way) follow(e, sp, dt); else mv(ux, uy, sp); }
         else if (d < 160 && open(-ux, -uy)) mv(-ux, -uy, sp*.8);
         else { if (!open(-uy*e.side, ux*e.side)) e.side *= -1; mv(-uy*e.side, ux*e.side, sp*.55*e.pace); }
         e.st -= dt;
-        if (e.st <= 0 && d < 430 && e.see){ const to = Math.random() < .5 ? heroAt(d/190) : P, a = Math.atan2(to.y - e.y, to.x - e.x);
+        if (e.st <= 0 && d < 430 && e.see && clearShot(e.x, e.y, P.x, P.y)){ const to = Math.random() < .5 ? heroAt(d/190) : P, a = Math.atan2(to.y - e.y, to.x - e.x);
           if (e.ai === 'ranged'){ e.st = rand(1.9, 3); enemyShoot(e, a, 190, e.dmg); if (ageK !== 'young' && Math.random() < .3) later(.28, () => { if (!e.dead && e.stun <= 0) enemyShoot(e, Math.atan2(P.y - e.y, P.x - e.x), 190, e.dmg*.7); }); }
           else { e.st = rand(2.5, 3.6); if (Math.random() < .5) for (const o of [-.25,0,.25]) enemyShoot(e, a + o, 170, e.dmg*.8); else for (let k=0;k<3;k++) later(k*.2, () => { if (!e.dead && e.stun <= 0) enemyShoot(e, a, 205, e.dmg*.7); }); } }
       } else if (e.way) follow(e, sp*e.pace*(e.mind === 'rush' ? 1.12 : 1), dt);               // a wall is in the way: go around it
@@ -1546,7 +1628,7 @@ function updEnemy(e, dt, d){
       }
     }
   }
-  if (e.state !== 'dash' && !(e.z > 8) && d < touch + (e.boss ? 6 : 0) && e.atkT <= 0){ e.atkT = e.boss ? 1.1 : .95; hurtPlayer(e.dmg); }
+  if (e.state !== 'dash' && !(e.z > 8) && d < touch + (e.boss ? 6 : 0) && e.atkT <= 0 && clearShot(e.x, e.y, P.x, P.y)){ e.atkT = e.boss ? 1.1 : .95; hurtPlayer(e.dmg); }
 }
 /* Bosses pick from a list of moves, never the same one twice in a row. Below half health they speed up and add one more. */
 const BOSS_MOVES = {
