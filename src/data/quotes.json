@@ -47,7 +47,7 @@
       "role": "Guard parent, 2025",
       "section": "stories",
       "useCase": "camp",
-      "featureOrder": 2
+      "featureOrder": 4
     },
     {
       "id": "Q008",
@@ -64,7 +64,7 @@
       "role": "Guard family",
       "section": "stories",
       "useCase": "adventure kits",
-      "featureOrder": 3
+      "featureOrder": 5
     },
     {
       "id": "Q010",
@@ -81,7 +81,7 @@
       "role": "Guard youth",
       "section": "stories",
       "useCase": "community events",
-      "featureOrder": 1
+      "featureOrder": 3
     },
     {
       "id": "Q012",
@@ -90,7 +90,7 @@
       "role": "Guard family",
       "section": "stories",
       "useCase": "community events",
-      "featureOrder": 4
+      "featureOrder": 6
     },
     {
       "id": "Q013",
@@ -107,7 +107,7 @@
       "role": "Guard youth",
       "section": "stories",
       "useCase": "deployment",
-      "featureOrder": 6
+      "featureOrder": 8
     },
     {
       "id": "Q015",
@@ -116,7 +116,7 @@
       "role": "Guard spouse",
       "section": "stories",
       "useCase": "deployment",
-      "featureOrder": 5
+      "featureOrder": 7
     },
     {
       "id": "Q016",
@@ -133,6 +133,24 @@
       "role": "Guard leadership",
       "section": "stories",
       "useCase": "readiness"
+    },
+    {
+      "id": "Q019",
+      "text": "My children have had the opportunity to connect with other military children!",
+      "author": null,
+      "role": "Event survey respondent",
+      "section": "stories",
+      "useCase": "Cookies with Santa",
+      "featureOrder": 1
+    },
+    {
+      "id": "Q020",
+      "text": "CYP has been wonderful to support my kids and they love that it’s only for military kids.",
+      "author": null,
+      "role": "Event survey respondent",
+      "section": "stories",
+      "useCase": "Fall Family Festival",
+      "featureOrder": 2
     }
   ]
 }
