@@ -559,7 +559,7 @@ const mergeEventRecords = (existing, incoming) => {
   return merged;
 };
 
-const normalizeEventTitle = (title = '') => String(title).replace(/^MFE\s+/i, 'Military Family Event: ');
+const normalizeEventTitle = (title = '') => String(title).replace(/^MFE(?::\s*|\s+)/i, 'Military Family Event: ');
 
 const eventReviewSeries = (event) => normalizeEventTitle(event.title)
   .toLowerCase()
@@ -616,7 +616,7 @@ const groupEventsBySeason = (events, programYear) => {
     group.events.push(event);
   });
 
-  return groups;
+  return groups.filter((group) => group.events.length > 0);
 };
 
 const EVENT_IMAGE_BY_ADMIN_ID = Object.freeze({
@@ -699,17 +699,16 @@ const renderEventCard = (event, variant = 'upcoming') => {
   }
 
   const ratingAttribute = variant === 'completed'
-    ? (event.adminId ? `data-event-rating="${escapeEventHtml(event.adminId)}"` : '')
+    ? `data-event-rating="${escapeEventHtml(event.adminId || '')}" data-rating-edition="${escapeEventHtml(event.date + ':' + eventReviewSeries(event))}"`
     : `data-event-rating-series="${escapeEventHtml(eventReviewSeries(event))}"`;
-  const ratingSlot = ratingAttribute
-    ? `<div class="space-y-1 text-sm text-slate-600" ${ratingAttribute} hidden>
-        <p class="font-medium" data-rating-source hidden></p>
+  const ratingSlot = `<div class="space-y-1 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-slate-900" ${ratingAttribute} hidden>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span class="event-rating-stars" aria-hidden="true"><span>★★★★★</span><span data-rating-stars>★★★★★</span></span>
-          <p data-rating-score></p>
+          <strong class="text-xl font-bold leading-none" data-rating-score></strong>
+          <span class="text-sm text-slate-700" data-rating-count></span>
         </div>
-      </div>`
-    : '';
+        <p class="text-xs leading-snug text-slate-700" data-rating-source hidden></p>
+      </div>`;
   const wrapperAccent = variant !== 'completed'
     ? `${event.featured ? ' ring-2 ring-secondary/60 shadow-lg' : ''}${eventFull ? ' shadow-none' : ''}`
     : '';
@@ -728,13 +727,13 @@ const renderEventCard = (event, variant = 'upcoming') => {
             <h3 class="${titleClass}">${escapeEventHtml(event.title)}</h3>
             ${variant === 'completed' ? '<span class="inline-flex items-center rounded-full bg-slate-200 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-700">Completed</span>' : `${featuredBadge}${fullBadge}`}
           </div>
+          ${ratingSlot}
           ${
             displayDate || event.time
               ? `<p class="${variant === 'completed' ? 'text-sm text-slate-600' : 'text-gray-700'}"><time${datetimeAttr}>${escapeEventHtml(displayDate || event.date || '')}</time>${event.time ? ` &middot; ${escapeEventHtml(event.time)}` : ''}</p>`
               : ''
           }
           ${event.location ? `<p class="${locationClass}">${escapeEventHtml(event.location)}</p>` : ''}
-          ${ratingSlot}
           ${
             variant === 'completed'
               ? '<p class="text-sm text-slate-600 leading-relaxed">Thanks to all who joined us.</p>'
@@ -762,9 +761,7 @@ const renderEventSeasonGroup = (group) => {
         </div>
         <span class="event-quarter-meta">${eventCount} event${eventCount === 1 ? '' : 's'}</span>
       </div>
-      ${eventCount
-        ? `<div class="event-quarter-grid">${eventGrid}</div>`
-        : '<p class="event-season__empty">More events will be added as details are finalized.</p>'}
+      <div class="event-quarter-grid">${eventGrid}</div>
     </section>
   `;
 };
@@ -790,10 +787,8 @@ const updateEventStructuredData = (events) => {
 async function loadEventRatings(upcomingTarget, pastTarget, pastEvents) {
   const pastSlots = [...(pastTarget?.querySelectorAll('[data-event-rating]') || [])];
   const upcomingSlots = [...upcomingTarget.querySelectorAll('[data-event-rating-series]')];
-  const upcomingSeries = new Set(upcomingSlots.map((slot) => slot.dataset.eventRatingSeries));
-  const pastIds = new Set(pastSlots.map((slot) => slot.dataset.eventRating.toLowerCase()));
-  const relevantEvents = pastEvents.filter((event) => event.adminId &&
-    (pastIds.has(event.adminId.toLowerCase()) || upcomingSeries.has(eventReviewSeries(event))));
+  const historicalEvents = JSON.parse(upcomingTarget.dataset.historicalEventRatings || '[]');
+  const relevantEvents = pastEvents.filter((event) => event.adminId);
   const ids = [...new Set(relevantEvents.map((event) => event.adminId.toLowerCase()))];
   const ratings = new Map();
   for (let index = 0; index < ids.length; index += 50) {
@@ -811,30 +806,43 @@ async function loadEventRatings(upcomingTarget, pastTarget, pastEvents) {
     }
   }
 
-  function showRating(slot, rating, previousEvent) {
+  function showRating(slot, rating, previousEvent, historical = false) {
     slot.querySelector('[data-rating-stars]').style.width = `${rating.average * 10}%`;
-    slot.querySelector('[data-rating-score]').textContent = `${rating.average.toFixed(1)}/10 recommendation score (${rating.count} ${rating.count === 1 ? 'response' : 'responses'})`;
-    if (previousEvent) {
-      const source = slot.querySelector('[data-rating-source]');
-      source.textContent = `From ${normalizeEventTitle(previousEvent.title)} · ${previousEvent.date.slice(0, 4)}`;
-      source.hidden = false;
-    }
+    slot.querySelector('[data-rating-score]').textContent = `${rating.average.toFixed(1)}/10`;
+    slot.querySelector('[data-rating-count]').textContent = `from ${rating.count} ${rating.count === 1 ? 'response' : 'responses'}`;
+    const source = slot.querySelector('[data-rating-source]');
+    const sourceLabel = previousEvent
+      ? `From ${normalizeEventTitle(previousEvent.title)} · ${previousEvent.date.slice(0, 4)}`
+      : '';
+    source.textContent = [sourceLabel || 'Recommendation score', historical ? 'Survey matched by response date' : ''].filter(Boolean).join(' · ');
+    source.hidden = false;
     slot.hidden = false;
   }
 
+  const historicalByEdition = new Map(historicalEvents.map((event) => [
+    event.date + ':' + eventReviewSeries(event), event,
+  ]));
+  const rankedRatings = [
+    ...relevantEvents.flatMap((event) => {
+      const rating = ratings.get(event.adminId.toLowerCase());
+      return rating ? [{ event, rating, historical: false }] : [];
+    }),
+    ...historicalEvents.map((event) => ({ event, rating: event, historical: true })),
+  ].sort((a, b) => b.event.date.localeCompare(a.event.date));
   const latestRatingBySeries = new Map();
-  for (const event of relevantEvents) {
-    const rating = ratings.get(event.adminId.toLowerCase());
-    const series = eventReviewSeries(event);
-    if (rating && series && !latestRatingBySeries.has(series)) latestRatingBySeries.set(series, { event, rating });
+  for (const review of rankedRatings) {
+    const series = eventReviewSeries(review.event);
+    if (series && !latestRatingBySeries.has(series)) latestRatingBySeries.set(series, review);
   }
   for (const slot of pastSlots) {
     const rating = ratings.get(slot.dataset.eventRating.toLowerCase());
+    const historical = historicalByEdition.get(slot.dataset.ratingEdition);
     if (rating) showRating(slot, rating);
+    else if (historical) showRating(slot, historical, null, true);
   }
   for (const slot of upcomingSlots) {
     const previous = latestRatingBySeries.get(slot.dataset.eventRatingSeries);
-    if (previous) showRating(slot, previous.rating, previous.event);
+    if (previous) showRating(slot, previous.rating, previous.event, previous.historical);
   }
 }
 

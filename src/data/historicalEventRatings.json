@@ -1,0 +1,32 @@
+[
+  {
+    "title": "MFE: Des Moines",
+    "date": "2024-05-18",
+    "average": 9.75,
+    "count": 4
+  },
+  {
+    "title": "MFE: Davenport",
+    "date": "2025-02-23",
+    "average": 10,
+    "count": 2
+  },
+  {
+    "title": "MFE: Sioux City",
+    "date": "2025-04-06",
+    "average": 8.5,
+    "count": 2
+  },
+  {
+    "title": "Summer Camp",
+    "date": "2025-07-20",
+    "average": 8.555555555555555,
+    "count": 9
+  },
+  {
+    "title": "MFE: Cedar Rapids",
+    "date": "2026-02-15",
+    "average": 8,
+    "count": 4
+  }
+]

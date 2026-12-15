@@ -464,7 +464,7 @@ footer a {
 }
 
 .event-rating-stars {
-  @apply relative inline-block shrink-0 whitespace-nowrap text-lg leading-none text-slate-300;
+  @apply relative inline-block shrink-0 whitespace-nowrap text-2xl leading-none text-slate-300;
 }
 
 .event-rating-stars [data-rating-stars] {

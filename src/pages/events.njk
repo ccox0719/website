@@ -55,7 +55,7 @@ permalink: /events/
       <p class="text-slate-700 leading-relaxed">Browse events by season. Check each listing for dates and registration details as they’re posted.</p>
       {% include "partials/form-network-notice.njk" %}
     </div>
-    <div id="eventsList" class="space-y-6" aria-live="polite" aria-busy="false">
+    <div id="eventsList" data-historical-event-ratings="{{ historicalEventRatings | dump | escape }}" class="space-y-6" aria-live="polite" aria-busy="false">
       {% for event in events.events | upcomingEvents %}
         {% if event.showOnWebsite %}
           <article class="rounded-3xl border border-primary/15 bg-white p-6 shadow-sm" data-reveal>
