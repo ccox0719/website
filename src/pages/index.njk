@@ -273,15 +273,14 @@ permalink: /
   </div>
 </section>
 
-{% set storyQuoteIds = ['Q006', 'Q007', 'Q008', 'Q009', 'Q010', 'Q011', 'Q012', 'Q013', 'Q014', 'Q015', 'Q016', 'Q017'] %}
-{% set homeVoiceQuotes = quotes.items | selectattr('id', 'in', storyQuoteIds) | list %}
+{% set featuredQuotes = quotes.items | selectattr('featureOrder') | sort(false, false, 'featureOrder') %}
+{% set homeVoiceQuotes = featuredQuotes.slice(0, 4) %}
 {% if homeVoiceQuotes | length %}
 <section class="bg-primary/5 py-16" data-reveal>
   <div class="container space-y-10">
     <div class="max-w-3xl space-y-4">
       <p class="text-sm uppercase tracking-[0.15em] text-primary/70">What families are saying</p>
-      <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">Why consistent support matters statewide</h2>
-      <p class="text-slate-700 leading-relaxed">Parents, teens, youth, and caregivers keep us honest. These quotes highlight what sticks with them long after an event or program ends.</p>
+      <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">What Iowa CYP means to Guard families</h2>
     </div>
     <div class="quote-carousel" data-quote-carousel>
       <div class="content-card quote-carousel__slides" role="region" aria-live="polite">

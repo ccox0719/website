@@ -4,8 +4,8 @@ title: Iowa National Guard Family & Youth Stories | Iowa CYP
 description: Read how Iowa National Guard kids make friends at camp, teens speak up for military youth, and parents meet other Guard families through Iowa CYP.
 permalink: /stories/index.html
 ---
-{% set storyQuoteIds = ['Q006', 'Q007', 'Q008', 'Q009', 'Q010', 'Q011', 'Q012', 'Q013', 'Q014', 'Q015', 'Q016', 'Q017'] %}
-{% set voiceQuotes = quotes.items | selectattr('id', 'in', storyQuoteIds) | list %}
+{% set featuredQuotes = quotes.items | selectattr('featureOrder') | sort(false, false, 'featureOrder') %}
+{% set voiceQuotes = featuredQuotes %}
 
 <section class="relative isolate overflow-hidden">
   <img

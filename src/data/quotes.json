@@ -46,7 +46,8 @@
       "author": null,
       "role": "Guard parent, 2025",
       "section": "stories",
-      "useCase": "camp"
+      "useCase": "camp",
+      "featureOrder": 2
     },
     {
       "id": "Q008",
@@ -62,7 +63,8 @@
       "author": null,
       "role": "Guard family",
       "section": "stories",
-      "useCase": "adventure kits"
+      "useCase": "adventure kits",
+      "featureOrder": 3
     },
     {
       "id": "Q010",
@@ -78,7 +80,8 @@
       "author": null,
       "role": "Guard youth",
       "section": "stories",
-      "useCase": "community events"
+      "useCase": "community events",
+      "featureOrder": 1
     },
     {
       "id": "Q012",
@@ -86,7 +89,8 @@
       "author": null,
       "role": "Guard family",
       "section": "stories",
-      "useCase": "community events"
+      "useCase": "community events",
+      "featureOrder": 4
     },
     {
       "id": "Q013",
@@ -102,7 +106,8 @@
       "author": null,
       "role": "Guard youth",
       "section": "stories",
-      "useCase": "deployment"
+      "useCase": "deployment",
+      "featureOrder": 6
     },
     {
       "id": "Q015",
@@ -110,7 +115,8 @@
       "author": null,
       "role": "Guard spouse",
       "section": "stories",
-      "useCase": "deployment"
+      "useCase": "deployment",
+      "featureOrder": 5
     },
     {
       "id": "Q016",
