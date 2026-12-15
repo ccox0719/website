@@ -561,6 +561,13 @@ const mergeEventRecords = (existing, incoming) => {
 
 const normalizeEventTitle = (title = '') => String(title).replace(/^MFE\s+/i, 'Military Family Event: ');
 
+const eventReviewSeries = (event) => normalizeEventTitle(event.title)
+  .toLowerCase()
+  .replace(/^20\d{2}\b[\s:–—-]*/, '')
+  .replace(/[\s(–—-]+20\d{2}\)?$/, '')
+  .replace(/[^a-z0-9]+/g, ' ')
+  .trim();
+
 const normalizeProgramEvents = (events, programYear) => {
   const uniqueEvents = new Map();
 
@@ -691,8 +698,17 @@ const renderEventCard = (event, variant = 'upcoming') => {
     }
   }
 
-  const ratingSlot = variant === 'completed' && event.adminId
-    ? `<p class="text-sm text-slate-600" data-event-rating="${escapeEventHtml(event.adminId)}" hidden></p>`
+  const ratingAttribute = variant === 'completed'
+    ? (event.adminId ? `data-event-rating="${escapeEventHtml(event.adminId)}"` : '')
+    : `data-event-rating-series="${escapeEventHtml(eventReviewSeries(event))}"`;
+  const ratingSlot = ratingAttribute
+    ? `<div class="space-y-1 text-sm text-slate-600" ${ratingAttribute} hidden>
+        <p class="font-medium" data-rating-source hidden></p>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="event-rating-stars" aria-hidden="true"><span>★★★★★</span><span data-rating-stars>★★★★★</span></span>
+          <p data-rating-score></p>
+        </div>
+      </div>`
     : '';
   const wrapperAccent = variant !== 'completed'
     ? `${event.featured ? ' ring-2 ring-secondary/60 shadow-lg' : ''}${eventFull ? ' shadow-none' : ''}`
@@ -771,25 +787,54 @@ const updateEventStructuredData = (events) => {
   });
 };
 
-async function loadPastEventRatings(target) {
-  const slots = [...target.querySelectorAll('[data-event-rating]')];
-  const ids = [...new Set(slots.map((slot) => slot.dataset.eventRating.toLowerCase()))];
+async function loadEventRatings(upcomingTarget, pastTarget, pastEvents) {
+  const pastSlots = [...(pastTarget?.querySelectorAll('[data-event-rating]') || [])];
+  const upcomingSlots = [...upcomingTarget.querySelectorAll('[data-event-rating-series]')];
+  const upcomingSeries = new Set(upcomingSlots.map((slot) => slot.dataset.eventRatingSeries));
+  const pastIds = new Set(pastSlots.map((slot) => slot.dataset.eventRating.toLowerCase()));
+  const relevantEvents = pastEvents.filter((event) => event.adminId &&
+    (pastIds.has(event.adminId.toLowerCase()) || upcomingSeries.has(eventReviewSeries(event))));
+  const ids = [...new Set(relevantEvents.map((event) => event.adminId.toLowerCase()))];
+  const ratings = new Map();
   for (let index = 0; index < ids.length; index += 50) {
-    const batch = ids.slice(index, index + 50);
     try {
-      const query = new URLSearchParams({ ids: batch.join(',') });
+      const query = new URLSearchParams({ ids: ids.slice(index, index + 50).join(',') });
       const response = await fetch(`/api/event-ratings?${query}`);
       if (!response.ok) continue;
-      const { ratings } = await response.json();
-      for (const slot of slots) {
-        const rating = ratings?.[slot.dataset.eventRating.toLowerCase()];
-        if (!Number.isFinite(rating?.average) || !Number.isInteger(rating.count) || rating.count < 1) continue;
-        slot.textContent = `${rating.average.toFixed(1)}/10 average recommendation score (${rating.count} ${rating.count === 1 ? 'response' : 'responses'})`;
-        slot.hidden = false;
+      const { ratings: batch } = await response.json();
+      for (const [id, rating] of Object.entries(batch || {})) {
+        if (Number.isFinite(rating?.average) && rating.average >= 0 && rating.average <= 10 &&
+            Number.isInteger(rating.count) && rating.count > 0) ratings.set(id, rating);
       }
     } catch {
       // Event cards still work when ratings are temporarily unavailable.
     }
+  }
+
+  function showRating(slot, rating, previousEvent) {
+    slot.querySelector('[data-rating-stars]').style.width = `${rating.average * 10}%`;
+    slot.querySelector('[data-rating-score]').textContent = `${rating.average.toFixed(1)}/10 recommendation score (${rating.count} ${rating.count === 1 ? 'response' : 'responses'})`;
+    if (previousEvent) {
+      const source = slot.querySelector('[data-rating-source]');
+      source.textContent = `From ${normalizeEventTitle(previousEvent.title)} · ${previousEvent.date.slice(0, 4)}`;
+      source.hidden = false;
+    }
+    slot.hidden = false;
+  }
+
+  const latestRatingBySeries = new Map();
+  for (const event of relevantEvents) {
+    const rating = ratings.get(event.adminId.toLowerCase());
+    const series = eventReviewSeries(event);
+    if (rating && series && !latestRatingBySeries.has(series)) latestRatingBySeries.set(series, { event, rating });
+  }
+  for (const slot of pastSlots) {
+    const rating = ratings.get(slot.dataset.eventRating.toLowerCase());
+    if (rating) showRating(slot, rating);
+  }
+  for (const slot of upcomingSlots) {
+    const previous = latestRatingBySeries.get(slot.dataset.eventRatingSeries);
+    if (previous) showRating(slot, previous.rating, previous.event);
   }
 }
 
@@ -815,18 +860,19 @@ async function renderEvents() {
     const today = centralDate();
     const upcomingEvents = normalizeProgramEvents(eventList.filter((event) => (event.endDate || event.date) >= today), programYear);
     const pastTarget = document.getElementById('pastEventsList');
+    const pastEvents = [...eventList, ...(data.lastYearEvents || [])].filter((event) =>
+      event.date && (event.endDate || event.date) < today && event.showOnWebsite !== false
+    );
+    const pastByDateAndTitle = new Map();
+    for (const event of pastEvents) {
+      const key = `${event.date}-${eventReviewSeries(event)}`;
+      const previous = pastByDateAndTitle.get(key);
+      pastByDateAndTitle.set(key, { ...event, adminId: event.adminId || previous?.adminId });
+    }
+    const previousEvents = sortEventsByDate([...pastByDateAndTitle.values()], 'desc');
     if (pastTarget) {
-      const pastEvents = [...eventList.filter((event) => (event.endDate || event.date) < today), ...(data.lastYearEvents || [])];
-      const pastByDateAndTitle = new Map();
-      for (const event of pastEvents) {
-        const key = `${event.date}-${event.title}`;
-        const previous = pastByDateAndTitle.get(key);
-        pastByDateAndTitle.set(key, { ...event, adminId: event.adminId || previous?.adminId });
-      }
-      const uniquePastEvents = [...pastByDateAndTitle.values()];
-      pastTarget.innerHTML = sortEventsByDate(uniquePastEvents, 'desc').map((event) => renderEventCard(event, 'completed')).join('');
+      pastTarget.innerHTML = previousEvents.map((event) => renderEventCard(event, 'completed')).join('');
       scrollReveal.init(pastTarget);
-      void loadPastEventRatings(pastTarget);
     }
 
     upcomingTarget.innerHTML = upcomingEvents.length
@@ -835,6 +881,7 @@ async function renderEvents() {
 
     scrollReveal.init(upcomingTarget);
     updateEventStructuredData(upcomingEvents);
+    void loadEventRatings(upcomingTarget, pastTarget, previousEvents);
   } catch (error) {
     console.error(error);
   } finally {

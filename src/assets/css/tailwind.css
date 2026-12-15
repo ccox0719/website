@@ -463,6 +463,14 @@ footer a {
   @apply flex min-w-0 flex-1 flex-col gap-3 p-5;
 }
 
+.event-rating-stars {
+  @apply relative inline-block shrink-0 whitespace-nowrap text-lg leading-none text-slate-300;
+}
+
+.event-rating-stars [data-rating-stars] {
+  @apply absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-amber-600;
+}
+
 .event-card:hover,
 .event-card:focus-within {
   @apply border-secondary shadow-md bg-white;
