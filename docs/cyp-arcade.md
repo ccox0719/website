@@ -47,6 +47,7 @@ Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `out
 **Enemy behavior.** Every special attack is marked before it lands, and younger age groups get slower, fewer specials.
 
 - Loot Legends: each monster changes its approach (rush, flank, hang back) and has one special. Bosses pick from a move list and add a move below half health. Tuning: `FOE_AGE`, `SPECIAL_RANGE`, `BOSS_MOVES` in `brave-quest.html`.
+- Loot Legends pathfinding: monsters and bosses walk around walls, only shoot when they can see the hero, and only wake if they can see the hero or are a short walk away. See `FLOW`, `sense()` and `follow()` in `brave-quest.html`.
 - Outer Reach: drones change range and direction, and each type has a special (mines, lance, shells, star of lances). They are slow and about steering, not reflexes. Tuning: `spMax`, `spWarn`, `spCd` in `AGEM` in `outer-reach.html`.
 - Outer Reach piracy: pays more than trade, with the risk rising each time. Freighters carry bulk, parts or bonded cargo (`HAULS`). Wanted level raises the sale price (`HOT`), the fine, the patrol size and the odds of a decoy. Patrols jam the jump drive, and losing the ship loses every raided crate. Ages 5–7 get smaller patrols and a short jam.
 - Outer Reach events: distance flown triggers them, so there is no fixed place or time. Weights for mid-system and rim are in `EVENTS`, spacing is `nextRoam()`, and half of all systems hide a signal on the rim (`seedRim()`). Encounter text for them is in `ENC` under `drift` and `deep`.

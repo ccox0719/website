@@ -986,6 +986,48 @@ function near(x, y, r, out){
   return out;
 }
 const NB = [], NB2 = [], NB3 = [], NB4 = [];
+/* ---- finding a way around walls ----
+   FLOW holds how many tiles every spot is from the hero, refreshed whenever the hero steps onto a new tile.
+   Monsters walk straight at a hero they can reach, and otherwise follow the numbers down, cutting corners where they fit.
+   `wide` is the same map for elites and bosses, which only fit where there is floor on all sides. */
+const FLOW = {M:null, at:-1, slim:null, wide:null, fits:null, q:null};
+function flowFill(d, seeds, ok){
+  const M = G.M, w = M.w, q = FLOW.q; let n = 0; d.fill(-1);
+  for (const i of seeds) if (d[i] < 0){ d[i] = 0; q[n++] = i; }
+  for (let k=0;k<n;k++){ const i = q[k]; for (const j of [i+1, i-1, i+w, i-w]) if (ok[j] && d[j] < 0){ d[j] = d[i] + 1; q[n++] = j; } }
+}
+function flowUpdate(){
+  const M = G.M, w = M.w, N = w*M.h;
+  if (FLOW.M !== M){ FLOW.M = M; FLOW.at = -1; FLOW.slim = new Int32Array(N); FLOW.wide = new Int32Array(N); FLOW.q = new Int32Array(N); FLOW.fits = new Uint8Array(N);
+    for (let y=1;y<M.h-1;y++) for (let x=1;x<w-1;x++){ let ok = 1; for (let b=-1;b<=1;b++) for (let a=-1;a<=1;a++) if (!M.t[(y+b)*w+x+a]) ok = 0; FLOW.fits[y*w+x] = ok; } }
+  const at = Math.floor(G.P.y/T)*w + Math.floor(G.P.x/T); if (at === FLOW.at) return; FLOW.at = at;
+  flowFill(FLOW.slim, [at], M.t);
+  flowFill(FLOW.wide, [at, at+1, at-1, at+w, at-w, at+w+1, at+w-1, at-w+1, at-w-1].filter(i => FLOW.fits[i]), FLOW.fits);
+}
+function walkTiles(x, y){ const d = FLOW.slim[Math.floor(y/T)*G.M.w + Math.floor(x/T)]; return d < 0 ? 1e9 : d; } // steps to the hero on foot
+function clearWalk(x0, y0, x1, y1, r, stop=0){ // can something this wide go straight there?
+  const L = Math.hypot(x1-x0, y1-y0), n = Math.ceil(L/12); for (let i=1;i<=n;i++){ const k = i/n; if (L*(1-k) < stop) break; if (blocked(x0 + (x1-x0)*k, y0 + (y1-y0)*k, r)) return false; } return true; }
+function sense(e, dt){ // a few times a second: can it see the hero, and where should it walk next?
+  if ((e.navT -= dt) > 0) return; e.navT = rand(.12, .22);
+  const P = G.P, M = G.M, w = M.w; e.see = clearShot(e.x, e.y, P.x, P.y); e.way = null;
+  if (e.see && clearWalk(e.x, e.y, P.x, P.y, e.r, e.r + P.r)) return;
+  const D = e.r > T/2 - 2 ? FLOW.wide : FLOW.slim; let i = Math.floor(e.y/T)*w + Math.floor(e.x/T);
+  if (D[i] < 0){ // a big one squeezed against a wall: step back to the nearest spot it fits
+    let best = -1, bd = 1e9; for (let b=-1;b<=1;b++) for (let a=-1;a<=1;a++){ const j = i + b*w + a; if (D[j] >= 0 && D[j] + Math.hypot(a, b) < bd){ bd = D[j] + Math.hypot(a, b); best = j; } }
+    if (best >= 0) e.way = {x:(best%w + .5)*T, y:(Math.floor(best/w) + .5)*T}; return; }
+  e.way = {x:(i%w + .5)*T, y:(Math.floor(i/w) + .5)*T};
+  for (let k=0;k<9 && D[i]>0;k++){
+    let to = -1; const turn = e.id & 3; // ties break differently for each monster, so a pack spreads across the hall
+    for (let n=0;n<4;n++){ const j = i + [1, w, -1, -w][(n + turn) & 3]; if (D[j] >= 0 && D[j] < D[i]){ to = j; break; } }
+    if (to < 0) break; i = to;
+    const x = (i%w + .5)*T, y = (Math.floor(i/w) + .5)*T, ox = x + (e.id*7 % 5 - 2)*6, oy = y + (e.id*11 % 5 - 2)*6;
+    if (clearWalk(e.x, e.y, ox, oy, e.r)) e.way = {x:ox, y:oy}; else if (clearWalk(e.x, e.y, x, y, e.r)) e.way = {x, y}; else if (k) break;
+  }
+}
+function follow(e, s, dt){ // walk toward the next waypoint
+  const dx = e.way.x - e.x, dy = e.way.y - e.y, L = Math.hypot(dx, dy), go = Math.min(L, s*dt);
+  if (L < 5) e.navT = 0; if (L > .1) moveCirc(e, dx/L*go, dy/L*go);
+}
 
 /* ---- town ---- */
 function buildTown(){
@@ -1021,9 +1063,9 @@ function genFloor(floor){
   if (boss){ for (let a=0;a<200;a++){ const r = {w:16, h:13, x:rint(2,w-18), y:rint(2,h-15)}; if (fits(r)){ r.bossRoom = true; rooms.push(r); break; } } }
   for (let a=0; a<600 && rooms.length < nRooms; a++){ const r = {w:rint(7,12), h:rint(6,10)}; r.x = rint(2, w-r.w-2); r.y = rint(2, h-r.h-2); if (fits(r)) rooms.push(r); }
   for (const r of rooms){ r.cx = r.x + (r.w>>1); r.cy = r.y + (r.h>>1); for (let y=r.y;y<r.y+r.h;y++) for (let x=r.x;x<r.x+r.w;x++) t[y*w+x] = 1; }
-  const carve = (x0,y0,x1,y1) => {
-    const hz = (xa,xb,y) => { for (let x=Math.min(xa,xb); x<=Math.max(xa,xb); x++) for (let d=-1; d<=1; d++) t[(y+d)*w+x] = 1; };
-    const vt = (ya,yb,x) => { for (let y=Math.min(ya,yb); y<=Math.max(ya,yb); y++) for (let d=-1; d<=1; d++) t[y*w+x+d] = 1; };
+  const carve = (x0,y0,x1,y1) => { // each hall runs one tile past its ends, so corners are full width and a boss can turn them
+    const hz = (xa,xb,y) => { for (let x=Math.min(xa,xb)-1; x<=Math.max(xa,xb)+1; x++) for (let d=-1; d<=1; d++) t[(y+d)*w+x] = 1; };
+    const vt = (ya,yb,x) => { for (let y=Math.min(ya,yb)-1; y<=Math.max(ya,yb)+1; y++) for (let d=-1; d<=1; d++) t[y*w+x+d] = 1; };
     if (Math.random() < .5){ hz(x0,x1,y0); vt(y0,y1,x1); } else { vt(y0,y1,x0); hz(x0,x1,y1); }
   };
   const order = rooms.filter(r => !r.bossRoom); const conn = [order[0]], rest = rooms.filter(r => r !== order[0]);
@@ -1087,14 +1129,14 @@ function spawnEnemy(type, x, y, o={}){
     maxHp:Math.round(b.hp * A.hp * hpScale(f) * (elite ? 3 : 1)), dmg:b.dmg * A.dmg * dmgScale(f) * (elite ? 1.4 : 1),
     spd:b.spd * (ageK === 'teen' ? 1.08 : ageK === 'young' ? .88 : 1) * rand(.9, 1.1), xp:b.xp * (elite ? 4 : 1),
     atkT:rand(.3,1), t:rand(0,3), st:rand(.5,2), state:'walk', stun:0, slow:0, kx:0, ky:0, flash:0, wob:rand(0,TAU), dead:false,
-    spT:rand(1.5,7), mind:'rush', mindT:rand(0,2), side:pick([-1,1]), pace:1, z:0};
+    navT:0, see:false, way:null, spT:rand(1.5,7), mind:'rush', mindT:rand(0,2), side:pick([-1,1]), pace:1, z:0};
   e.hp = e.maxHp; G.enemies.push(e); return e;
 }
 function spawnBoss(def, x, y){
   const f = G.floor, A = AGES[ageK], cyc = Math.floor((f-1)/15);
   const e = {id:++eid, type:def.id, boss:def, x, y, r:def.r, ai:'boss', awake:false, color:def.color, spr:monSprite(def.id, def.color, def.r),
     maxHp:Math.round(def.hp * A.hp * hpScale(f) * (1 + cyc*.2)), dmg:def.dmg * A.dmg * dmgScale(f), spd:def.spd, xp:120,
-    atkT:1, t:0, st:2, st2:5, st3:4, state:'walk', stun:0, slow:0, kx:0, ky:0, flash:0, wob:0, dead:false, splits:0, mindT:1, side:0, z:0, rage:false, last:''};
+    atkT:1, t:0, st:2, st2:5, st3:4, state:'walk', stun:0, slow:0, kx:0, ky:0, flash:0, wob:0, dead:false, splits:0, navT:0, see:false, way:null, mindT:1, side:0, z:0, rage:false, last:''};
   e.hp = e.maxHp; G.enemies.push(e); G.boss = e; return e;
 }
 
@@ -1204,7 +1246,7 @@ function hitEnemy(e, base, o={}){
   sfx('hit');
   if (e.hp <= 0) killEnemy(e);
 }
-function wake(e){ if (e.awake) return; e.awake = true; for (const o of near(e.x, e.y, 170, NB4)) o.awake = true; }
+function wake(e){ if (e.awake) return; e.awake = true; for (const o of near(e.x, e.y, 170, NB4)) if (clearShot(e.x, e.y, o.x, o.y)) o.awake = true; } // its own room only, not through walls
 function killEnemy(e){
   e.dead = true; const S = G.S, f = G.floor;
   poof(e.x, e.y, e.r); sfx('poof'); hero.kills++;
@@ -1262,7 +1304,7 @@ function update(dt){
   if (input.joy){ const j = input.joy, dx = j.x - j.ox, dy = j.y - j.oy, l = Math.hypot(dx,dy); if (l > 6){ mx += dx/55; my += dy/55; } }
   const ml = Math.hypot(mx, my); if (ml > 1){ mx /= ml; my /= ml; }
   input.vx = mx; input.vy = my;
-  gridBuild();
+  gridBuild(); if (G.mode === 'dungeon') flowUpdate();
   while (input.sq.length){ const s = input.sq.shift(); if (s === 'pot') drinkPotion(); else useSkill(s); }
   if (!G.dead){
     if (P.dash){
@@ -1344,7 +1386,7 @@ function update(dt){
         r.trig = true; showBanner('Worry Swarm!', 'Stay calm, keep moving, and use your skills!');
         const types = Object.keys(MONSTERS).filter(k => MONSTERS[k].zone <= Math.min(3, G.M.zone)).filter(k => k !== 'beetle');
         const n = AGES[ageK].swarm + G.floor;
-        for (let k=0;k<n;k++){ for (let tries=0; tries<6; tries++){ const a = rand(0,TAU), dd = rand(220, 420); const x = P.x + Math.cos(a)*dd, y = P.y + Math.sin(a)*dd; if (!blocked(x, y, 14)){ spawnEnemy(pick(types), x, y, {awake:true}); break; } } }
+        for (let k=0;k<n;k++){ for (let tries=0; tries<7; tries++){ const a = rand(0,TAU), dd = rand(220, 420); const x = P.x + Math.cos(a)*dd, y = P.y + Math.sin(a)*dd; if (!blocked(x, y, 14) && walkTiles(x, y) < 18){ spawnEnemy(pick(types), x, y, {awake:true}); break; } } }
       }
     }
     if (G.boss && !G.boss.awake && Math.hypot(G.boss.x - P.x, G.boss.y - P.y) < 470){ G.boss.awake = true; setBoss(G.boss); sfx('boss'); showBanner(G.boss.boss.n, 'You can do this, hero!'); }
@@ -1463,7 +1505,7 @@ function startSpecial(e, d, a){
 }
 function updEnemy(e, dt, d){
   const P = G.P;
-  if (!e.awake){ if (d < 340 && !e.boss) wake(e); else return; }
+  if (!e.awake){ if (d < 340 && !e.boss && (walkTiles(e.x, e.y) < 11 || clearShot(e.x, e.y, P.x, P.y))) wake(e); else return; }
   if (e.flash > 0) e.flash -= dt;
   if (e.kx || e.ky){ moveCirc(e, e.kx*dt, e.ky*dt); const f = Math.max(0, 1 - 9*dt); e.kx *= f; e.ky *= f; if (Math.abs(e.kx) + Math.abs(e.ky) < 4) e.kx = e.ky = 0; }
   if (e.stun > 0){ if (!e.boss && e.state !== 'walk'){ e.then = null; stopSpecial(e); } e.stun -= dt; return; }
@@ -1471,29 +1513,35 @@ function updEnemy(e, dt, d){
   let sm = 1; if (e.slow > 0){ e.slow -= dt; sm = .5; }
   e.atkT -= dt; e.t += dt;
   const dx = P.x - e.x, dy = P.y - e.y, ux = dx/(d||1), uy = dy/(d||1), sp = e.spd*sm, touch = e.r + P.r + 2, A = tune();
-  const mv = (x, y, s) => moveCirc(e, x*s*dt, y*s*dt);
+  const mv = (x, y, s) => moveCirc(e, x*s*dt, y*s*dt), open = (x, y) => !blocked(e.x + x*16, e.y + y*16, e.r);
+  sense(e, dt);
   if (e.ai === 'boss') bossAI(e, dt, d, ux, uy, sm);
   else if (!runSpecial(e, dt, d, sm)){
     e.spT -= dt; e.mindT -= dt;
     if (e.mindT <= 0){ e.mindT = rand(1.6, 4); e.mind = pick(ageK === 'young' ? ['rush','rush','flank'] : ['rush','flank','flank','wary']); e.side = pick([-1,1]); e.pace = rand(.88, 1.15); }
     const R = SPECIAL_RANGE[e.type];
     if (e.spT <= 0){
-      if (G.spN < A.max && d > R[0] && d < R[1] && clearShot(e.x, e.y, P.x, P.y) && startSpecial(e, d, Math.atan2(dy, dx))){ G.spN++; if (!hero.seenSp){ hero.seenSp = 1; toast('Watch the floor! Marks show where a special will land. Step off them.', 4200); } e.spT = rand(4.5, 9)*A.cd*(e.elite ? .6 : 1); }
+      if (G.spN < A.max && d > R[0] && d < R[1] && e.see && clearShot(e.x, e.y, P.x, P.y) && startSpecial(e, d, Math.atan2(dy, dx))){ G.spN++; if (!hero.seenSp){ hero.seenSp = 1; toast('Watch the floor! Marks show where a special will land. Step off them.', 4200); } e.spT = rand(4.5, 9)*A.cd*(e.elite ? .6 : 1); }
       else e.spT = rand(.3, .9);
     }
     if (e.state === 'walk'){
       if (e.ai === 'ranged' || e.ai === 'burst'){
-        if (d > 280) mv(ux, uy, sp); else if (d < 160) mv(-ux, -uy, sp*.8); else mv(-uy*e.side, ux*e.side, sp*.55*e.pace);
+        if (!e.see && e.way) follow(e, sp*e.pace, dt);                                         // lost sight of the hero: come around for a clear shot
+        else if (d > 280){ if (e.way) follow(e, sp, dt); else mv(ux, uy, sp); }
+        else if (d < 160 && open(-ux, -uy)) mv(-ux, -uy, sp*.8);
+        else { if (!open(-uy*e.side, ux*e.side)) e.side *= -1; mv(-uy*e.side, ux*e.side, sp*.55*e.pace); }
         e.st -= dt;
-        if (e.st <= 0 && d < 430){ const to = Math.random() < .5 ? heroAt(d/190) : P, a = Math.atan2(to.y - e.y, to.x - e.x);
+        if (e.st <= 0 && d < 430 && e.see){ const to = Math.random() < .5 ? heroAt(d/190) : P, a = Math.atan2(to.y - e.y, to.x - e.x);
           if (e.ai === 'ranged'){ e.st = rand(1.9, 3); enemyShoot(e, a, 190, e.dmg); if (ageK !== 'young' && Math.random() < .3) later(.28, () => { if (!e.dead && e.stun <= 0) enemyShoot(e, Math.atan2(P.y - e.y, P.x - e.x), 190, e.dmg*.7); }); }
           else { e.st = rand(2.5, 3.6); if (Math.random() < .5) for (const o of [-.25,0,.25]) enemyShoot(e, a + o, 170, e.dmg*.8); else for (let k=0;k<3;k++) later(k*.2, () => { if (!e.dead && e.stun <= 0) enemyShoot(e, a, 205, e.dmg*.7); }); } }
-      } else if (d > touch - 2){
+      } else if (e.way) follow(e, sp*e.pace*(e.mind === 'rush' ? 1.12 : 1), dt);               // a wall is in the way: go around it
+      else if (d > touch - 2){
         let a = Math.atan2(dy, dx), s = sp*e.pace;
         if (e.mind === 'flank') a += e.side*Math.min(1, Math.max(0, (d - 60)/150))*.95;       // come in from the side
         else if (e.mind === 'wary' && d > 95 && d < 190){ a += e.side*1.45; s *= .8; }        // circle, waiting for a chance
         else if (e.mind === 'rush' && d < 170) s *= 1.12;
         if (e.ai === 'flit') a += Math.sin(e.t*6 + e.wob)*.75;
+        if (!open(Math.cos(a), Math.sin(a))){ e.side *= -1; a = Math.atan2(dy, dx); }            // no room on that side: try the other
         mv(Math.cos(a), Math.sin(a), s);
       }
     }
@@ -1534,9 +1582,10 @@ function bossAI(e, dt, d, ux, uy, sm){
     for (let k=0;k<(young ? 3 : 5);k++){ const a = k/5*TAU; spawnEnemy('blob', e.x + Math.cos(a)*70, e.y + Math.sin(a)*70, {awake:true}); } } }
   if (runSpecial(e, dt, d, sm)) return;
   e.mindT -= dt; if (e.mindT <= 0){ e.mindT = rand(1.5, 3.5); e.side = pick([-1,0,1]); }
-  if (id === 'storm'){ if (d > 290) go(ux, uy, 1); else if (d < 190) go(-ux, -uy, 1); else go(-uy*(e.side || 1), ux*(e.side || 1), .7); }
+  if (e.way && (!e.see || d > 290 || id !== 'storm')) follow(e, e.spd*sm, dt);
+  else if (id === 'storm'){ if (d > 290) go(ux, uy, 1); else if (d < 190) go(-ux, -uy, 1); else go(-uy*(e.side || 1), ux*(e.side || 1), .7); }
   else if (d > e.r + G.P.r){ const a = Math.atan2(uy, ux) + e.side*(d > 130 ? .7 : 0); go(Math.cos(a), Math.sin(a), 1); }
-  e.st -= dt; if (e.st > 0) return;
+  e.st -= dt; if (e.st > 0 || !e.see) return; // no moves through walls: it comes to find the hero first
   const M = BOSS_MOVES[id], list = M.base.concat(e.rage ? M.late : []).filter(m => m !== e.last && !(m === 'bats' && G.enemies.length > 24) && !(m === 'charge' && d > 420));
   const m = pick(list); e.last = m; e.st = (young ? 4 : ageK === 'teen' ? 2.5 : 3) * (e.rage ? .8 : 1) * rand(.85, 1.2);
   bossMove[m](e, A, ring);
