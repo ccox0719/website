@@ -16,9 +16,6 @@
 
 # Install support: the app manifest, and the address an installed app opens
 # first (it carries the family's access, since iPhone apps don't share Safari's cookies).
-[functions."arcade"]
-  included_files = ["netlify/private/arcade/*.webmanifest", "netlify/private/arcade/*.html"]
-
 [[redirects]]
   from = "/hold-steady/"
   to = "/arcade/"
