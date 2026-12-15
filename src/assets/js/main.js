@@ -851,9 +851,28 @@ async function loadEventRatings(upcomingTarget, pastTarget, pastEvents) {
   }
 }
 
+async function loadOverallEventRating() {
+  const target = document.querySelector('[data-overall-event-rating]');
+  if (!target) return;
+  try {
+    const response = await fetch('/api/event-ratings?overall=true');
+    if (!response.ok) return;
+    const { overall } = await response.json();
+    if (!Number.isFinite(overall?.average) || overall.average < 0 || overall.average > 10 ||
+        !Number.isInteger(overall.count) || overall.count < 1) return;
+    target.querySelector('[data-rating-stars]').style.width = `${overall.average * 10}%`;
+    target.querySelector('[data-rating-score]').textContent = `${overall.average.toFixed(1)}/10`;
+    target.querySelector('[data-rating-count]').textContent = `From ${overall.count.toLocaleString()} event survey ${overall.count === 1 ? 'response' : 'responses'}`;
+    target.hidden = false;
+  } catch {
+    // The event listings remain usable while the rating is unavailable.
+  }
+}
+
 async function renderEvents() {
   const upcomingTarget = document.getElementById('eventsList');
   if (!upcomingTarget) return;
+  void loadOverallEventRating();
 
   upcomingTarget.setAttribute('aria-busy', 'true');
 

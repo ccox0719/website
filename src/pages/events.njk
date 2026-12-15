@@ -38,6 +38,14 @@ permalink: /events/
         <p class="text-sm uppercase tracking-[0.15em] text-secondary">Iowa CYP Events</p>
         <h1 class="text-3xl md:text-4xl font-semibold text-white">Events for Guard families</h1>
         <p class="text-white/90 text-base md:text-lg leading-relaxed">Find camps, family events, and workshops for Iowa Guard kids and teens.</p>
+        <div class="mx-auto w-fit max-w-full space-y-1 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-slate-900" data-overall-event-rating hidden>
+          <p class="text-sm font-semibold">Overall event recommendation</p>
+          <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span class="event-rating-stars" aria-hidden="true"><span>★★★★★</span><span data-rating-stars>★★★★★</span></span>
+            <strong class="text-2xl font-bold leading-none" data-rating-score></strong>
+          </div>
+          <p class="text-sm text-slate-700" data-rating-count></p>
+        </div>
         <div class="flex flex-wrap justify-center gap-3">
           <a class="hero-cta" href="#upcoming">Browse upcoming events</a>
           <a class="hero-cta-secondary" href="{{ site.links.eventsSubscribe }}">Subscribe for updates</a>
