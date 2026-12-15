@@ -1,7 +1,7 @@
 /* CYP Arcade offline support. Bump VERSION whenever you upload new arcade files.
    One worker covers the arcade screen and every game inside /arcade/game/.
    It only deletes caches that start with "cyp-arcade-", so other iowacyp.com games are never touched. */
-const VERSION = 'cyp-arcade-v2';
+const VERSION = 'cyp-arcade-v3';
 const SHELL = ['./arcade-core.js', './questions.js', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png', './icons/apple-touch-icon.png'];
 const HOME = new URL('./', self.registration.scope).href;
 
