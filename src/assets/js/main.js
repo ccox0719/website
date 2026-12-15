@@ -784,7 +784,7 @@ async function loadPastEventRatings(target) {
       for (const slot of slots) {
         const rating = ratings?.[slot.dataset.eventRating.toLowerCase()];
         if (!Number.isFinite(rating?.average) || !Number.isInteger(rating.count) || rating.count < 1) continue;
-        slot.textContent = `Would recommend: ${rating.average.toFixed(1)}/10 · ${rating.count} ${rating.count === 1 ? 'response' : 'responses'}`;
+        slot.textContent = `${rating.average.toFixed(1)}/10 average recommendation score (${rating.count} ${rating.count === 1 ? 'response' : 'responses'})`;
         slot.hidden = false;
       }
     } catch {
