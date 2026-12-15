@@ -1,0 +1,43 @@
+{
+  "name": "Mission READY",
+  "short_name": "Mission READY",
+  "description": "A bubble-popping game about getting through a parent's deployment, from the Iowa Army National Guard Child & Youth Program.",
+  "start_url": "/arcade/mission-ready/",
+  "scope": "/arcade/mission-ready/",
+  "id": "/arcade/mission-ready/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1730",
+  "theme_color": "#0f1730",
+  "categories": [
+    "games",
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "/arcade/mission-ready/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/arcade/mission-ready/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/arcade/mission-ready/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/arcade/mission-ready/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

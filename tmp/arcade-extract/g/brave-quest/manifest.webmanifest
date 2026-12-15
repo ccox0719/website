@@ -1,0 +1,16 @@
+{
+  "name": "Brave Quest · CYP Arcade",
+  "short_name": "Brave Quest",
+  "description": "A kid-friendly dungeon adventure from the Iowa National Guard Child & Youth Program CYP Arcade.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1d2b53",
+  "theme_color": "#1d2b53",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

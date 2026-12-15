@@ -1,0 +1,510 @@
+{
+ "hs": [
+  {
+   "q": "Box breathing is one way to steady yourself. What’s the pattern?",
+   "a": "In for 4, hold for 4, out for 4, hold for 4",
+   "w": [
+    "In for 10, then out as fast as you can",
+    "Hold your breath as long as you can"
+   ],
+   "why": "Box breathing evens out your breathing, and pilots and athletes use it under pressure."
+  },
+  {
+   "q": "Which part of a breath does the most to calm your body down?",
+   "a": "A long, slow breath out",
+   "w": [
+    "A quick gasp in",
+    "Holding it in"
+   ],
+   "why": "A longer exhale is what tells your nervous system it can switch the alarm off."
+  },
+  {
+   "q": "What does MFLC stand for?",
+   "a": "Military & Family Life Counselor",
+   "w": [
+    "Military Fitness Leadership Course",
+    "Mobile Field Logistics Center"
+   ],
+   "why": "MFLCs are counselors who work with military kids and families, often right at schools and youth programs."
+  },
+  {
+   "q": "Military OneSource is…",
+   "a": "Free, confidential support for military families, 24/7",
+   "w": [
+    "A paid app for officers only",
+    "A website for buying military gear"
+   ],
+   "why": "Military OneSource offers free counseling and resources any time, day or night."
+  },
+  {
+   "q": "A friend has gone quiet in the group chat for a week. What’s the best move?",
+   "a": "Check in with them directly",
+   "w": [
+    "Wait until they post again",
+    "Leave the group chat"
+   ],
+   "why": "Lonely is hard to spot from the inside. A direct “hey, you good?” can mean a lot."
+  },
+  {
+   "q": "Why does a routine help when a lot is changing?",
+   "a": "It gives you things you can count on",
+   "w": [
+    "It makes time go faster",
+    "It means nothing else will change"
+   ],
+   "why": "Routine doesn’t stop change. It gives you steady ground while change happens."
+  },
+  {
+   "q": "What is rumination?",
+   "a": "Replaying the same worry over and over",
+   "w": [
+    "A kind of homework",
+    "Talking a problem through with a friend"
+   ],
+   "why": "Like the green swirl in the game, rumination grows back if you just let it sit."
+  },
+  {
+   "q": "Which of these is a good trusted adult to go to?",
+   "a": "A coach, teacher, school counselor, or chaplain",
+   "w": [
+    "Someone you only know online",
+    "Nobody. Handle it yourself"
+   ],
+   "why": "Trusted adults are people you know in real life who are there to help."
+  },
+  {
+   "q": "About how much sleep do experts recommend for teens (13 to 18)?",
+   "a": "8 to 10 hours a night",
+   "w": [
+    "5 to 6 hours a night",
+    "12 to 14 hours a night"
+   ],
+   "why": "Teens need 8 to 10 hours. Kids 6 to 12 need even more: 9 to 12."
+  },
+  {
+   "q": "How much physical activity do experts recommend for kids and teens?",
+   "a": "About 60 minutes a day",
+   "w": [
+    "About 10 minutes a week",
+    "Only on weekends"
+   ],
+   "why": "An hour a day of moving, including sports, biking, or playing outside, helps your body handle stress."
+  },
+  {
+   "q": "Writing down three good things each day can…",
+   "a": "Train your brain to notice what’s going right",
+   "w": [
+    "Make the bad stuff disappear",
+    "Replace sleep"
+   ],
+   "why": "Gratitude doesn’t erase hard things. It makes the good things easier to see too."
+  },
+  {
+   "q": "Why can writing about what’s bugging you help?",
+   "a": "Getting it out of your head makes it easier to sort out",
+   "w": [
+    "It makes you forget it forever",
+    "It only works if someone grades it"
+   ],
+   "why": "Once it’s on paper, it’s easier to see which part to deal with first."
+  },
+  {
+   "q": "When a parent deploys, feeling mad, sad, and proud all at the same time is…",
+   "a": "Normal",
+   "w": [
+    "A sign something is wrong with you",
+    "Something only little kids feel"
+   ],
+   "why": "Mixed feelings are one of the most common parts of deployment, at any age."
+  },
+  {
+   "q": "After a parent comes home, routines might feel off for a while. That stage is often called…",
+   "a": "Reintegration",
+   "w": [
+    "Retirement",
+    "Recruitment"
+   ],
+   "why": "Reintegration takes time. Everyone is adjusting, and that’s normal."
+  },
+  {
+   "q": "A big change like moving feels less overwhelming when you…",
+   "a": "Break it into smaller steps",
+   "w": [
+    "Try to handle it all at once",
+    "Ignore it until moving day"
+   ],
+   "why": "Big changes are a pile of small ones. You handle them one at a time, just like the game."
+  },
+  {
+   "q": "Asking for help is…",
+   "a": "A skill strong people use",
+   "w": [
+    "A sign you failed",
+    "Only for emergencies"
+   ],
+   "why": "Knowing when to ask is one of the most useful skills there is."
+  },
+  {
+   "q": "Which of these is NOT a healthy way to handle stress?",
+   "a": "Bottling it up and never telling anyone",
+   "w": [
+    "Talking to a friend",
+    "Going for a run"
+   ],
+   "why": "Bottled-up stress doesn’t disappear. It comes out somewhere else."
+  },
+  {
+   "q": "Your parent is deployed 9 hours ahead of you. It’s 8 p.m. where you are. What time is it for them?",
+   "a": "5 a.m. the next day",
+   "w": [
+    "11 a.m. the same day",
+    "8 p.m. the same day"
+   ],
+   "why": "8 p.m. plus 9 hours is 5 a.m. Time zones are why calls sometimes happen at odd hours."
+  },
+  {
+   "q": "Stress doesn’t always look like stress. It can show up as…",
+   "a": "Being tired, snappy, or getting stomachaches",
+   "w": [
+    "Only crying",
+    "Nothing at all, ever"
+   ],
+   "why": "That’s the Hidden trait in real life. Noticing it is the first step."
+  },
+  {
+   "q": "Which month is the Month of the Military Child?",
+   "a": "April",
+   "w": [
+    "July",
+    "November"
+   ],
+   "why": "April celebrates military kids, and many schools hold Purple Up! days."
+  },
+  {
+   "q": "Why do people wear purple to support military kids?",
+   "a": "Purple blends the colors of the military branches",
+   "w": [
+    "It’s the Army’s only color",
+    "It was picked at random"
+   ],
+   "why": "Purple represents every branch together."
+  },
+  {
+   "q": "Why keep up a hobby when life gets busy?",
+   "a": "It gives you a place to recharge",
+   "w": [
+    "It keeps you from having to talk to anyone",
+    "Hobbies only matter if you win at them"
+   ],
+   "why": "Like Hobby in the game, it pays you back over time."
+  },
+  {
+   "q": "Laughing with someone during a hard week…",
+   "a": "Can lower the tension and give you room to think",
+   "w": [
+    "Means you don’t care",
+    "Fixes the problem completely"
+   ],
+   "why": "Laughter doesn’t solve everything, but it buys you some room."
+  },
+  {
+   "q": "Who can you talk to at school if something’s weighing on you?",
+   "a": "The school counselor",
+   "w": [
+    "Nobody. School is only for classes",
+    "Only the principal, and only in emergencies"
+   ],
+   "why": "School counselors are there for exactly this, no appointment drama needed."
+  }
+ ],
+ "hsEasy": [
+  {
+   "q": "Which one helps you calm down?",
+   "a": "Slow breaths in and out",
+   "w": [
+    "Yelling really loud",
+    "Holding your breath"
+   ],
+   "why": "Slow breaths tell your body it’s okay to relax."
+  },
+  {
+   "q": "Who can you talk to when you feel worried?",
+   "a": "A grown-up you trust",
+   "w": [
+    "Nobody",
+    "A stranger"
+   ],
+   "why": "Grown-ups you trust, like parents, teachers, and counselors, are there to help."
+  },
+  {
+   "q": "What helps when big changes happen?",
+   "a": "Keeping your regular routine, like bedtime",
+   "w": [
+    "Staying up all night",
+    "Skipping breakfast"
+   ],
+   "why": "Doing the same things every day makes big changes feel smaller."
+  },
+  {
+   "q": "Feeling sad when a parent is away is…",
+   "a": "Okay and normal",
+   "w": [
+    "Wrong",
+    "Silly"
+   ],
+   "why": "Lots of military kids feel that way. All your feelings are okay."
+  },
+  {
+   "q": "What’s a good way to shake out stress?",
+   "a": "Run, jump, or dance",
+   "w": [
+    "Sit very still all day",
+    "Stay mad"
+   ],
+   "why": "Moving your body helps stress leave."
+  },
+  {
+   "q": "What can you do if you feel lonely?",
+   "a": "Call or play with a friend",
+   "w": [
+    "Hide in your room forever",
+    "Nothing"
+   ],
+   "why": "People help us feel less alone."
+  },
+  {
+   "q": "Laughing with your family can…",
+   "a": "Help everyone feel better",
+   "w": [
+    "Make things worse",
+    "Only work on birthdays"
+   ],
+   "why": "Laughing together reminds you you’re a team."
+  },
+  {
+   "q": "Why is sleep important?",
+   "a": "It helps your body and brain work their best",
+   "w": [
+    "It isn’t important",
+    "It makes you hungry"
+   ],
+   "why": "Good sleep makes every other skill work better."
+  },
+  {
+   "q": "Drawing a picture about your feelings can…",
+   "a": "Help the feeling get smaller",
+   "w": [
+    "Make it bigger",
+    "Get you in trouble"
+   ],
+   "why": "Getting feelings out on paper helps."
+  },
+  {
+   "q": "Which month celebrates military kids?",
+   "a": "April",
+   "w": [
+    "December",
+    "August"
+   ],
+   "why": "April is the Month of the Military Child!"
+  },
+  {
+   "q": "What color do people wear to support military kids?",
+   "a": "Purple",
+   "w": [
+    "Orange",
+    "Brown"
+   ],
+   "why": "Purple mixes the colors of all the military branches."
+  },
+  {
+   "q": "If a friend looks sad, you could…",
+   "a": "Ask if they’re okay",
+   "w": [
+    "Ignore them",
+    "Laugh at them"
+   ],
+   "why": "Checking on a friend is a great way to Connect."
+  },
+  {
+   "q": "When you’re really mad, a good first step is…",
+   "a": "Take a few slow breaths",
+   "w": [
+    "Throw something",
+    "Yell at someone"
+   ],
+   "why": "Breathing first gives your brain time to catch up."
+  },
+  {
+   "q": "A hobby is…",
+   "a": "Something you love to do",
+   "w": [
+    "A kind of chore",
+    "A type of vegetable"
+   ],
+   "why": "Hobbies help you recharge."
+  }
+ ],
+ "mr": [
+  {
+   "q": "What does it mean when a parent \"deploys\"?",
+   "a": "They go away for a while to do their military job",
+   "w": [
+    "They go on a long vacation",
+    "The whole family moves away",
+    "They're going to summer camp"
+   ],
+   "e": "The family usually stays home while the Soldier goes where the mission is."
+  },
+  {
+   "q": "Your parent is deploying. Whose fault is that?",
+   "a": "Nobody's. It's part of their job.",
+   "w": [
+    "Your teacher's",
+    "The family dog's",
+    "The mail carrier's"
+   ],
+   "e": "Nothing you did caused it."
+  },
+  {
+   "q": "Which feelings are okay during a deployment?",
+   "a": "All of them",
+   "w": [
+    "Only proud",
+    "Only happy ones",
+    "None. Hide them."
+   ],
+   "e": "Naming feelings by talking, writing or drawing makes them feel smaller."
+  },
+  {
+   "q": "Homecoming moves back two weeks. What's true?",
+   "a": "Plans change, and it's okay to be frustrated",
+   "w": [
+    "The calendar is broken",
+    "You should stop being excited",
+    "Nobody needs to tell you"
+   ],
+   "e": "Dates move for lots of normal reasons."
+  },
+  {
+   "q": "Which is in your circle of control?",
+   "a": "How you treat people today",
+   "w": [
+    "When your parent can call",
+    "Where your parent is sent",
+    "When the deployment ends"
+   ],
+   "e": "Put your energy into what you can control."
+  },
+  {
+   "q": "Is it okay to have an awesome day while your parent is away?",
+   "a": "Yes. They want you to have fun.",
+   "w": [
+    "No, be sad the whole time",
+    "Only on weekends",
+    "Only if you call them first"
+   ],
+   "e": "Enjoying life isn't disloyal."
+  },
+  {
+   "q": "How many trusted people should be in your support squad?",
+   "a": "At least three",
+   "w": [
+    "Zero. Handle it alone.",
+    "Just one",
+    "Only your deployed parent"
+   ],
+   "e": "Parents, grandparents, teachers, coaches and counselors all count."
+  },
+  {
+   "q": "Which is a good calm-down tool?",
+   "a": "Breathe in for 4, out for 6",
+   "w": [
+    "Eat a whole bag of candy",
+    "Watch the clock until it passes",
+    "Count backward from a million"
+   ],
+   "e": "Slow breathing tells your body it's safe."
+  },
+  {
+   "q": "You miss your parent a lot today. Which is the best self-talk?",
+   "a": "\"This is hard, and I can handle hard things.\"",
+   "w": [
+    "\"I should pretend I'm fine.\"",
+    "\"Feelings are silly.\"",
+    "\"I'll think about it never.\""
+   ],
+   "e": "Good self-talk is honest and kind."
+  },
+  {
+   "q": "Someone says, \"You're the man of the house now!\" What's true?",
+   "a": "You're important, and the grown-ups still handle grown-up jobs",
+   "w": [
+    "You have to do everything your parent did",
+    "You can't have feelings anymore",
+    "You're in charge of your siblings"
+   ],
+   "e": "You don't have to replace your parent. You still get to be a kid."
+  },
+  {
+   "q": "Is it okay to ask your parent, \"Will you be safe?\"",
+   "a": "Yes. You can ask hard questions.",
+   "w": [
+    "No, never ask that",
+    "Only once",
+    "Only grown-ups can ask that"
+   ],
+   "e": "Grown-ups would rather know what you're worried about."
+  },
+  {
+   "q": "Calls are spotty this month. How can you stay connected?",
+   "a": "Write letters, draw or keep a journal to share later",
+   "w": [
+    "Wait until they're home",
+    "Wait by the phone all day",
+    "Only connect on holidays"
+   ],
+   "e": "Connection doesn't need Wi-Fi."
+  },
+  {
+   "q": "What is \"reintegration\"?",
+   "a": "Getting used to being together again after homecoming",
+   "w": [
+    "A type of military training",
+    "The flight home",
+    "The goodbye ceremony"
+   ],
+   "e": "Adjusting together takes time."
+  },
+  {
+   "q": "Where can you meet other kids with a deployed parent?",
+   "a": "Child & Youth Program events",
+   "w": [
+    "Only at the mall",
+    "Only online",
+    "Only at the airport"
+   ],
+   "e": "CYP events bring military kids together so nobody has to explain."
+  },
+  {
+   "q": "A classmate asks where your parent is. How much do you have to share?",
+   "a": "Only what you want to",
+   "w": [
+    "Everything, or it's lying",
+    "Nothing. Never talk about it.",
+    "Only if a teacher says so"
+   ],
+   "e": "\"They're deployed with the National Guard\" is plenty."
+  },
+  {
+   "q": "What should you NOT post online during a deployment?",
+   "a": "Where your parent is and when they're coming home",
+   "w": [
+    "That you miss them",
+    "A picture you drew",
+    "That you made the team"
+   ],
+   "e": "Keeping that private is called OPSEC."
+  }
+ ]
+}

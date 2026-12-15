@@ -1,0 +1,1852 @@
+[
+ {
+  "id": "dep-001",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "What is a deployment?",
+  "correct": "When a service member goes away on a mission for a while",
+  "wrong": [
+   "A family vacation",
+   "Starting a new school",
+   "A birthday party"
+  ],
+  "teach": "During a deployment, your parent serves somewhere else for a while, then comes home."
+ },
+ {
+  "id": "dep-002",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Who can you talk to when you miss your parent?",
+  "correct": "A trusted adult",
+  "wrong": [
+   "Nobody",
+   "Keep it all inside",
+   "Only your video games"
+  ],
+  "teach": "Talking to a trusted adult helps big feelings feel smaller."
+ },
+ {
+  "id": "dep-003",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "Which is a way to stay close to a parent who is deployed?",
+  "correct": "Writing letters or recording videos",
+  "wrong": [
+   "Forgetting about them",
+   "Never talking about them",
+   "Only waiting for them to call"
+  ],
+  "teach": "Letters, drawings, and videos keep you close, even far apart."
+ },
+ {
+  "id": "dep-004",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "What does \"homecoming\" mean?",
+  "correct": "When the service member comes back home",
+  "wrong": [
+   "The first day of school",
+   "Moving to a new house",
+   "A football game"
+  ],
+  "teach": "Homecoming is a big day. Getting used to being together again can take a little time."
+ },
+ {
+  "id": "dep-005",
+  "topic": "dep",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "After a parent comes home, family life might…",
+  "correct": "Take some time to adjust",
+  "wrong": [
+   "Be exactly the same right away",
+   "Never feel normal again",
+   "Not change at all"
+  ],
+  "teach": "Everyone changed a bit. Patience and talking help the family settle back in."
+ },
+ {
+  "id": "dep-006",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "A countdown chain to homecoming helps because…",
+  "correct": "You can see time passing",
+  "wrong": [
+   "It makes time go faster",
+   "It's homework",
+   "It brings presents"
+  ],
+  "teach": "Seeing the days go by makes a long wait easier."
+ },
+ {
+  "id": "dep-007",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Is it OK to have fun while your parent is deployed?",
+  "correct": "Yes. Your parent wants you to enjoy life",
+  "wrong": [
+   "No, you should be sad the whole time",
+   "Only on weekends",
+   "Only if they say so first"
+  ],
+  "teach": "Having fun doesn't mean you forgot them. It helps you stay strong."
+ },
+ {
+  "id": "dep-008",
+  "topic": "dep",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Before, during, and after a deployment are often called…",
+  "correct": "The deployment cycle",
+  "wrong": [
+   "The family circle",
+   "The mission map",
+   "The Army loop"
+  ],
+  "teach": "Each part of the cycle can bring different feelings, and that is normal."
+ },
+ {
+  "id": "dep-009",
+  "topic": "dep",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Before a deployment, a good family step is…",
+  "correct": "Making a plan for how you'll stay in touch",
+  "wrong": [
+   "Pretending it isn't happening",
+   "Skipping goodbyes",
+   "Keeping kids out of it"
+  ],
+  "teach": "A plan for calls, letters, and videos makes the time apart easier."
+ },
+ {
+  "id": "dep-010",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "What is a great thing to put in a care package?",
+  "correct": "A drawing or letter from you",
+  "wrong": [
+   "A pet goldfish",
+   "Your homework",
+   "An ice cream cone"
+  ],
+  "teach": "Things you make yourself mean the most to someone far away."
+ },
+ {
+  "id": "dep-011",
+  "topic": "dep",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "When a deployed parent can't call for a while, it usually means…",
+  "correct": "They're busy or can't reach a phone",
+  "wrong": [
+   "They forgot about you",
+   "They are mad at you",
+   "Something is always wrong"
+  ],
+  "teach": "Calls can be limited on a mission. If you're worried, ask a trusted adult."
+ },
+ {
+  "id": "dep-012",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "If your routine changes during a deployment, you can…",
+  "correct": "Talk about it and help make a new routine",
+  "wrong": [
+   "Refuse to do anything",
+   "Hide in your room",
+   "Pretend nothing changed"
+  ],
+  "teach": "New routines help everyone feel steady again."
+ },
+ {
+  "id": "dep-013",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "While a parent is away, helping at home…",
+  "correct": "Is a great way to be part of the team",
+  "wrong": [
+   "Is only the grown-ups' job",
+   "Doesn't matter",
+   "Is a punishment"
+  ],
+  "teach": "Every family member helps the team get through a deployment."
+ },
+ {
+  "id": "dep-014",
+  "topic": "dep",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Time zones can make calls tricky because…",
+  "correct": "It can be day for you and night for them",
+  "wrong": [
+   "Phones don't work far away",
+   "Calls cost a million dollars",
+   "Time stops during deployment"
+  ],
+  "teach": "Ask your family to help you figure out the best time to talk."
+ },
+ {
+  "id": "dep-015",
+  "topic": "dep",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "A healthy way to handle scary news during a deployment is to…",
+  "correct": "Ask a trusted adult and limit news time",
+  "wrong": [
+   "Search every rumor online",
+   "Keep the worry secret",
+   "Assume the worst"
+  ],
+  "teach": "Rumors spread fast. Trusted adults can tell you what is really going on."
+ },
+ {
+  "id": "dep-016",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "A pillow or doll with your parent's photo helps because…",
+  "correct": "It's a cozy way to feel close",
+  "wrong": [
+   "It talks back",
+   "It's only for school",
+   "It does your chores"
+  ],
+  "teach": "Hugging something that reminds you of them can help on hard nights."
+ },
+ {
+  "id": "dep-017",
+  "topic": "dep",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "A parent recording bedtime stories before leaving helps because…",
+  "correct": "You can hear their voice anytime",
+  "wrong": [
+   "It makes you sleepy forever",
+   "It's a school rule",
+   "It replaces calling"
+  ],
+  "teach": "Hearing a loved voice is comforting, even far away."
+ },
+ {
+  "id": "dep-018",
+  "topic": "dep",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "\"Reintegration\" means…",
+  "correct": "Getting used to living together again after deployment",
+  "wrong": [
+   "A type of training",
+   "A school subject",
+   "A military rank"
+  ],
+  "teach": "Reintegration takes time. Talking and patience help."
+ },
+ {
+  "id": "dep-019",
+  "topic": "dep",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Which is a feeling kids often have right before a parent deploys?",
+  "correct": "Worried or sad",
+  "wrong": [
+   "Always only excited",
+   "Nothing at all",
+   "Sleepy"
+  ],
+  "teach": "Mixed feelings before a deployment are normal. Share them."
+ },
+ {
+  "id": "mil-001",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "What is \"drill\" for the National Guard?",
+  "correct": "Training, usually one weekend a month",
+  "wrong": [
+   "A tool for building things",
+   "A test at school",
+   "A holiday"
+  ],
+  "teach": "Guard members train on drill weekends most months, plus a longer training time each year."
+ },
+ {
+  "id": "mil-002",
+  "topic": "mil",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "What is \"Annual Training\" for the Guard?",
+  "correct": "A longer training period, usually once a year",
+  "wrong": [
+   "A monthly paycheck",
+   "A sports camp",
+   "A school field trip"
+  ],
+  "teach": "Besides drill weekends, Guard members train for a longer stretch each year."
+ },
+ {
+  "id": "mil-003",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "What does the Iowa National Guard do here at home?",
+  "correct": "Helps Iowa in emergencies like floods",
+  "wrong": [
+   "Runs the schools",
+   "Delivers the mail",
+   "Plays in the NFL"
+  ],
+  "teach": "The Guard serves Iowa in disasters and the nation when called."
+ },
+ {
+  "id": "mil-004",
+  "topic": "mil",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "What do service members wear when they work?",
+  "correct": "A uniform",
+  "wrong": [
+   "A costume",
+   "Pajamas",
+   "A swimsuit"
+  ],
+  "teach": "Uniforms help service members work as one team."
+ },
+ {
+  "id": "mil-005",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "The National Guard serves…",
+  "correct": "Both its state and the nation",
+  "wrong": [
+   "Only other countries",
+   "Only the beach",
+   "Only one town"
+  ],
+  "teach": "That is why the Guard is special: it serves at home and away."
+ },
+ {
+  "id": "mil-006",
+  "topic": "mil",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Who commands a state's National Guard when it serves the state?",
+  "correct": "The governor",
+  "wrong": [
+   "The mayor",
+   "A school principal",
+   "The class president"
+  ],
+  "teach": "When the Guard serves Iowa, the governor is in charge."
+ },
+ {
+  "id": "mil-007",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "What does \"CYP\" stand for?",
+  "correct": "Child and Youth Program",
+  "wrong": [
+   "Cool Young People",
+   "Camp Yearly Party",
+   "Children's Yoga Program"
+  ],
+  "teach": "CYP is here for Guard kids and families, with events, camps, and support."
+ },
+ {
+  "id": "mil-008",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Military time uses a 24-hour clock. What is 1500?",
+  "correct": "3:00 in the afternoon",
+  "wrong": [
+   "1:50 in the morning",
+   "5:00 in the morning",
+   "10:05 at night"
+  ],
+  "teach": "After noon, subtract 12. 1500 minus 1200 is 3:00 PM."
+ },
+ {
+  "id": "mil-009",
+  "topic": "mil",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "In the military alphabet, \"Alpha, Bravo, Charlie\" stand for…",
+  "correct": "A, B, C",
+  "wrong": [
+   "Three famous soldiers",
+   "Three ranks",
+   "Three cities"
+  ],
+  "teach": "The phonetic alphabet keeps letters clear over the radio."
+ },
+ {
+  "id": "mil-010",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "In the Army, \"Hooah\" can mean…",
+  "correct": "\"Yes,\" \"got it,\" or \"let's go!\"",
+  "wrong": [
+   "A type of food",
+   "A dance move",
+   "A vehicle"
+  ],
+  "teach": "Soldiers say it to show energy and agreement."
+ },
+ {
+  "id": "mil-011",
+  "topic": "mil",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "The Guard helps people during…",
+  "correct": "Floods, storms, and emergencies",
+  "wrong": [
+   "Only birthday parties",
+   "Only movies",
+   "Nothing"
+  ],
+  "teach": "Guard members are neighbors helping neighbors."
+ },
+ {
+  "id": "mil-012",
+  "topic": "mil",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "\"Family readiness\" means…",
+  "correct": "Families being prepared for deployments and emergencies",
+  "wrong": [
+   "Families racing each other",
+   "Being ready for school photos",
+   "Packing for vacation"
+  ],
+  "teach": "Ready families have plans, contacts, and kits before they need them."
+ },
+ {
+  "id": "mil-013",
+  "topic": "mil",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Most Guard \"citizen soldiers\" also…",
+  "correct": "Have regular jobs or go to school",
+  "wrong": [
+   "Live on a ship",
+   "Never go home",
+   "Only work at night"
+  ],
+  "teach": "Your Guard parent may be a teacher, nurse, or mechanic during the week."
+ },
+ {
+  "id": "mil-014",
+  "topic": "mil",
+  "ages": [
+   "little"
+  ],
+  "prompt": "People who serve in the Army are called…",
+  "correct": "Soldiers",
+  "wrong": [
+   "Pirates",
+   "Astronauts",
+   "Chefs"
+  ],
+  "teach": "Soldiers in the Iowa National Guard help Iowa and our country."
+ },
+ {
+  "id": "mil-015",
+  "topic": "mil",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "If a Guard member is activated for a flood, that means…",
+  "correct": "They could be called to help on short notice",
+  "wrong": [
+   "They get a vacation",
+   "Nothing changes",
+   "They stay home"
+  ],
+  "teach": "Having a family plan helps when the call comes fast."
+ },
+ {
+  "id": "fee-001",
+  "topic": "fee",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Feeling sad, mad, or worried while a parent is away is…",
+  "correct": "Normal. Lots of kids feel that way",
+  "wrong": [
+   "Something to hide",
+   "Your fault",
+   "Weird"
+  ],
+  "teach": "All feelings are OK. What matters is what you do with them."
+ },
+ {
+  "id": "fee-002",
+  "topic": "fee",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Which one of these is a feeling?",
+  "correct": "Worried",
+  "wrong": [
+   "Table",
+   "Purple",
+   "Pizza"
+  ],
+  "teach": "Naming a feeling is the first step to handling it."
+ },
+ {
+  "id": "fee-003",
+  "topic": "fee",
+  "ages": [
+   "little"
+  ],
+  "prompt": "When you feel worried, you can…",
+  "correct": "Tell a grown-up how you feel",
+  "wrong": [
+   "Hide it forever",
+   "Be mean to others",
+   "Run away"
+  ],
+  "teach": "Saying \"I feel worried\" out loud is brave."
+ },
+ {
+  "id": "fee-004",
+  "topic": "fee",
+  "ages": [
+   "little"
+  ],
+  "prompt": "What does a happy face usually have?",
+  "correct": "A big smile",
+  "wrong": [
+   "A frown",
+   "Tears",
+   "A yawn"
+  ],
+  "teach": "Faces help us know how people feel."
+ },
+ {
+  "id": "fee-005",
+  "topic": "fee",
+  "ages": [
+   "little"
+  ],
+  "prompt": "When someone cries, they might be feeling…",
+  "correct": "Sad",
+  "wrong": [
+   "Hungry",
+   "Sleepy",
+   "Purple"
+  ],
+  "teach": "If a friend is sad, you can sit with them or get a grown-up."
+ },
+ {
+  "id": "fee-006",
+  "topic": "fee",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "Your heart beats fast and your tummy feels tight. You might be…",
+  "correct": "Nervous or worried",
+  "wrong": [
+   "Bored",
+   "Sleepy",
+   "Full"
+  ],
+  "teach": "Your body gives clues about your feelings. Slow breaths help."
+ },
+ {
+  "id": "fee-007",
+  "topic": "fee",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Is it OK to cry when you are sad?",
+  "correct": "Yes. Crying is a normal feeling",
+  "wrong": [
+   "No, never",
+   "Only babies cry",
+   "Only at night"
+  ],
+  "teach": "Crying helps let feelings out. Everyone does it."
+ },
+ {
+  "id": "fee-008",
+  "topic": "fee",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Naming your feeling out loud helps because…",
+  "correct": "It makes the feeling easier to handle",
+  "wrong": [
+   "It makes it bigger",
+   "It is against the rules",
+   "It does nothing"
+  ],
+  "teach": "\"Name it to tame it.\" Putting words to a feeling calms your brain."
+ },
+ {
+  "id": "fee-009",
+  "topic": "fee",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Which is a healthy way to let out anger?",
+  "correct": "Go for a run or shoot hoops",
+  "wrong": [
+   "Break something",
+   "Post something mean",
+   "Yell at a sibling"
+  ],
+  "teach": "Moving your body burns off angry energy safely."
+ },
+ {
+  "id": "fee-010",
+  "topic": "fee",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Feeling happy AND sad at the same time is…",
+  "correct": "Normal and common",
+  "wrong": [
+   "Impossible",
+   "Wrong",
+   "A sickness"
+  ],
+  "teach": "Homecomings and goodbyes often bring mixed feelings."
+ },
+ {
+  "id": "fee-011",
+  "topic": "fee",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "When a friend says they feel down, a good first step is to…",
+  "correct": "Listen without judging",
+  "wrong": [
+   "Change the subject",
+   "Tell everyone",
+   "Tell them to get over it"
+  ],
+  "teach": "Listening is one of the most helpful things you can do."
+ },
+ {
+  "id": "fee-012",
+  "topic": "fee",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "When you are angry, a good first step is to…",
+  "correct": "Stop and take a breath",
+  "wrong": [
+   "Hit something",
+   "Yell louder",
+   "Throw a toy"
+  ],
+  "teach": "A pause gives your brain time to choose what to do next."
+ },
+ {
+  "id": "fee-013",
+  "topic": "fee",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Jealousy, frustration, and embarrassment are…",
+  "correct": "Normal feelings everyone has",
+  "wrong": [
+   "Bad feelings you should hide",
+   "Only for little kids",
+   "Very rare"
+  ],
+  "teach": "Every feeling is information. You get to choose your actions."
+ },
+ {
+  "id": "fee-014",
+  "topic": "fee",
+  "ages": [
+   "little"
+  ],
+  "prompt": "If you feel scared at night, you can…",
+  "correct": "Ask for a night-light or a hug",
+  "wrong": [
+   "Stay scared alone",
+   "Watch a scary show",
+   "Go outside"
+  ],
+  "teach": "Grown-ups want to help you feel safe at night."
+ },
+ {
+  "id": "fee-015",
+  "topic": "fee",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Stress that lasts a long time and makes daily life hard is a sign to…",
+  "correct": "Talk to a counselor or trusted adult",
+  "wrong": [
+   "Push through alone",
+   "Ignore it",
+   "Wait a year"
+  ],
+  "teach": "Counselors are trained to help. Reaching out is a strong move."
+ },
+ {
+  "id": "fee-016",
+  "topic": "fee",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "A \"feelings thermometer\" helps you…",
+  "correct": "Notice how big a feeling is",
+  "wrong": [
+   "Check for a fever",
+   "Measure the weather",
+   "Bake cookies"
+  ],
+  "teach": "Knowing if a feeling is a 2 or a 9 helps you pick the right skill."
+ },
+ {
+  "id": "fee-017",
+  "topic": "fee",
+  "ages": [
+   "little"
+  ],
+  "prompt": "You miss someone. Which helps?",
+  "correct": "Look at photos and talk about them",
+  "wrong": [
+   "Pretend you don't care",
+   "Stay mad",
+   "Break something"
+  ],
+  "teach": "Talking about people you miss keeps them close."
+ },
+ {
+  "id": "fee-018",
+  "topic": "fee",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Which word means feeling nervous about what might happen?",
+  "correct": "Anxious",
+  "wrong": [
+   "Hungry",
+   "Grateful",
+   "Curious"
+  ],
+  "teach": "Anxious feelings shrink when you breathe slowly and talk about them."
+ },
+ {
+  "id": "res-001",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "Which one is a calm-down skill?",
+  "correct": "Taking slow, deep breaths",
+  "wrong": [
+   "Yelling",
+   "Slamming a door",
+   "Kicking the couch"
+  ],
+  "teach": "Slow breaths tell your body it is safe. Try in for 4, out for 4."
+ },
+ {
+  "id": "res-002",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "A good way to handle a stressful thought is to…",
+  "correct": "Notice it and ask, \"Is this really true?\"",
+  "wrong": [
+   "Assume the worst",
+   "Ignore everyone",
+   "Keep replaying it"
+  ],
+  "teach": "Thoughts are not facts. Checking them can shrink a worry."
+ },
+ {
+  "id": "res-003",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "What is a \"trusted adult\"?",
+  "correct": "A grown-up who is safe and helps you",
+  "wrong": [
+   "Any stranger online",
+   "Someone who keeps scary secrets",
+   "Anyone taller than you"
+  ],
+  "teach": "Parents, teachers, coaches, and counselors can all be trusted adults."
+ },
+ {
+  "id": "res-004",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Which helps your body handle stress?",
+  "correct": "Sleep, healthy food, and moving",
+  "wrong": [
+   "Staying up all night",
+   "Only eating candy",
+   "Sitting still all day"
+  ],
+  "teach": "A rested, fed, active body handles hard feelings better."
+ },
+ {
+  "id": "res-005",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Resilience means…",
+  "correct": "Bouncing back after hard things",
+  "wrong": [
+   "Never feeling sad",
+   "Doing everything alone",
+   "Always winning"
+  ],
+  "teach": "Resilient people still have hard days. They use skills to bounce back."
+ },
+ {
+  "id": "res-006",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "When things feel too big, what can you control?",
+  "correct": "How you take care of yourself",
+  "wrong": [
+   "The weather",
+   "Where the mission goes",
+   "What other people do"
+  ],
+  "teach": "Focus on what you can control: your choices, your words, your self-care."
+ },
+ {
+  "id": "res-007",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Asking for help is…",
+  "correct": "A strong, smart choice",
+  "wrong": [
+   "A sign of weakness",
+   "Only for little kids",
+   "Embarrassing"
+  ],
+  "teach": "Strong people ask for help. That includes soldiers."
+ },
+ {
+  "id": "res-008",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Gratitude means…",
+  "correct": "Noticing the good things in your life",
+  "wrong": [
+   "Getting presents",
+   "Winning games",
+   "Saying sorry"
+  ],
+  "teach": "Naming three good things each day can lift your mood."
+ },
+ {
+  "id": "res-009",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Journaling can help because…",
+  "correct": "Writing feelings down helps you sort them out",
+  "wrong": [
+   "It fixes everything right away",
+   "It's only for school",
+   "Nobody can read it"
+  ],
+  "teach": "Putting feelings on paper makes them easier to understand."
+ },
+ {
+  "id": "res-010",
+  "topic": "res",
+  "ages": [
+   "little"
+  ],
+  "prompt": "What helps you feel calm at bedtime?",
+  "correct": "A cozy routine, like a story",
+  "wrong": [
+   "Scary videos",
+   "Lots of candy",
+   "Jumping on the bed"
+  ],
+  "teach": "The same bedtime steps each night help your body rest."
+ },
+ {
+  "id": "res-011",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "\"Box breathing\" means you…",
+  "correct": "Breathe in, hold, out, hold, for 4 counts each",
+  "wrong": [
+   "Breathe inside a box",
+   "Hold your breath as long as you can",
+   "Breathe as fast as you can"
+  ],
+  "teach": "Picture tracing the sides of a square as you breathe."
+ },
+ {
+  "id": "res-012",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "Which is a good way to calm down?",
+  "correct": "Count slowly to 10",
+  "wrong": [
+   "Run into traffic",
+   "Shout at a friend",
+   "Eat a whole cake"
+  ],
+  "teach": "Counting slowly gives your feelings time to settle."
+ },
+ {
+  "id": "res-013",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Positive self-talk sounds like…",
+  "correct": "\"I can try my best.\"",
+  "wrong": [
+   "\"I'm terrible at everything.\"",
+   "\"Why even bother?\"",
+   "\"I always mess up.\""
+  ],
+  "teach": "Talk to yourself like you would talk to a good friend."
+ },
+ {
+  "id": "res-014",
+  "topic": "res",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "A \"growth mindset\" means…",
+  "correct": "Believing you can get better with practice",
+  "wrong": [
+   "You are born smart or not",
+   "Never making mistakes",
+   "Only doing easy things"
+  ],
+  "teach": "Your brain grows when you practice hard things."
+ },
+ {
+  "id": "res-015",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "When something goes wrong, a resilient thought is…",
+  "correct": "\"This is hard, but I can figure it out.\"",
+  "wrong": [
+   "\"Everything is ruined.\"",
+   "\"It's all my fault.\"",
+   "\"Nothing will ever work.\""
+  ],
+  "teach": "Hard is not the same as impossible."
+ },
+ {
+  "id": "res-016",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "A \"calm-down corner\" is…",
+  "correct": "A cozy spot to reset when feelings get big",
+  "wrong": [
+   "A timeout jail",
+   "A place to hide forever",
+   "A closet for toys"
+  ],
+  "teach": "Taking a short break to reset is a smart skill."
+ },
+ {
+  "id": "res-017",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Mistakes are…",
+  "correct": "A chance to learn",
+  "wrong": [
+   "Proof you're not smart",
+   "Something to hide",
+   "Never OK"
+  ],
+  "teach": "Every expert made lots of mistakes first."
+ },
+ {
+  "id": "res-018",
+  "topic": "res",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Setting a small goal and finishing it helps because…",
+  "correct": "It builds confidence step by step",
+  "wrong": [
+   "It's a waste of time",
+   "Only big goals matter",
+   "It makes you lazy"
+  ],
+  "teach": "Small wins add up to big confidence."
+ },
+ {
+  "id": "res-019",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "The \"5-4-3-2-1\" calm-down trick uses your…",
+  "correct": "Five senses",
+  "wrong": [
+   "Fingers to count to a nap",
+   "Favorite numbers",
+   "Math homework"
+  ],
+  "teach": "Notice 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste."
+ },
+ {
+  "id": "res-020",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Getting outside and moving helps…",
+  "correct": "Your mood and your body",
+  "wrong": [
+   "Only your shoes",
+   "Nothing at all",
+   "Only on sunny days"
+  ],
+  "teach": "Even a short walk can make a big feeling smaller."
+ },
+ {
+  "id": "res-021",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Laughing with friends can…",
+  "correct": "Lower stress",
+  "wrong": [
+   "Make you sick",
+   "Waste your time",
+   "Make worries bigger"
+  ],
+  "teach": "Laughter is good medicine for stress."
+ },
+ {
+  "id": "res-022",
+  "topic": "res",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "Helping someone else can make you feel…",
+  "correct": "Good and proud",
+  "wrong": [
+   "Worse",
+   "Nothing",
+   "Tired forever"
+  ],
+  "teach": "Kindness helps the person you help and you too."
+ },
+ {
+  "id": "res-023",
+  "topic": "res",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Which is a healthy coping skill?",
+  "correct": "Talking it out with someone",
+  "wrong": [
+   "Bottling it up",
+   "Lashing out online",
+   "Skipping meals"
+  ],
+  "teach": "Healthy coping skills help now and do not cause new problems later."
+ },
+ {
+  "id": "res-024",
+  "topic": "res",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Bubble breathing means you…",
+  "correct": "Breathe out slowly, like blowing bubbles",
+  "wrong": [
+   "Hold your breath forever",
+   "Breathe super fast",
+   "Pop the bubbles"
+  ],
+  "teach": "Slow breaths out help your body calm down."
+ },
+ {
+  "id": "res-025",
+  "topic": "res",
+  "ages": [
+   "little"
+  ],
+  "prompt": "What can you say when you need help?",
+  "correct": "\"Can you help me, please?\"",
+  "wrong": [
+   "Nothing",
+   "\"Go away!\"",
+   "\"I'm fine\" when you're not"
+  ],
+  "teach": "Asking for help is always OK."
+ },
+ {
+  "id": "res-026",
+  "topic": "res",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Saying \"thank you\" shows…",
+  "correct": "You're grateful",
+  "wrong": [
+   "You're angry",
+   "You're sleepy",
+   "Nothing"
+  ],
+  "teach": "Thank-yous make people feel good, and you too."
+ },
+ {
+  "id": "res-027",
+  "topic": "res",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "When a worry keeps popping up, you can…",
+  "correct": "Write it down and talk about it later",
+  "wrong": [
+   "Let it boss you around",
+   "Stay up all night thinking",
+   "Keep it secret forever"
+  ],
+  "teach": "Some people set a \"worry time\" so worries do not take over the day."
+ },
+ {
+  "id": "fri-001",
+  "topic": "fri",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "If a friend's parent is deployed, you can…",
+  "correct": "Include them and be kind",
+  "wrong": [
+   "Leave them out",
+   "Tease them",
+   "Ignore them"
+  ],
+  "teach": "Being a good friend is one of the best things you can do."
+ },
+ {
+  "id": "fri-002",
+  "topic": "fri",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "If you see someone sitting alone at lunch, you can…",
+  "correct": "Invite them to sit with you",
+  "wrong": [
+   "Laugh at them",
+   "Ignore them",
+   "Take their seat"
+  ],
+  "teach": "One kind invite can change someone's whole day."
+ },
+ {
+  "id": "fri-003",
+  "topic": "fri",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Being a good friend means…",
+  "correct": "Listening and being kind",
+  "wrong": [
+   "Always getting your way",
+   "Keeping score",
+   "Teasing a lot"
+  ],
+  "teach": "Good friends make each other feel safe."
+ },
+ {
+  "id": "fri-004",
+  "topic": "fri",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "If someone is being bullied, you should…",
+  "correct": "Tell a trusted adult and support them",
+  "wrong": [
+   "Join in",
+   "Film it",
+   "Walk away and say nothing"
+  ],
+  "teach": "Standing up for others takes courage."
+ },
+ {
+  "id": "fri-005",
+  "topic": "fri",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "When you join a new group, a friendly first step is to…",
+  "correct": "Say hi and ask their name",
+  "wrong": [
+   "Wait for them to talk",
+   "Brag a lot",
+   "Hide"
+  ],
+  "teach": "Most people are glad when someone says hi first."
+ },
+ {
+  "id": "fri-006",
+  "topic": "fri",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Kids at school might not understand Guard life. You could…",
+  "correct": "Share a little about it if you want",
+  "wrong": [
+   "Feel ashamed",
+   "Never talk about it",
+   "Make up stories"
+  ],
+  "teach": "You get to choose what to share. Your story matters."
+ },
+ {
+  "id": "fri-007",
+  "topic": "fri",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "CYP events help you…",
+  "correct": "Meet other kids who get Guard life",
+  "wrong": [
+   "Do homework",
+   "Get grades",
+   "Skip school"
+  ],
+  "teach": "Other military kids understand what you are going through."
+ },
+ {
+  "id": "fri-008",
+  "topic": "fri",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Sharing with a friend shows…",
+  "correct": "Kindness",
+  "wrong": [
+   "Weakness",
+   "Nothing",
+   "Rudeness"
+  ],
+  "teach": "Sharing makes friendships stronger."
+ },
+ {
+  "id": "fri-009",
+  "topic": "fri",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Taking turns is…",
+  "correct": "Fair and kind",
+  "wrong": [
+   "Boring",
+   "Mean",
+   "Silly"
+  ],
+  "teach": "Taking turns helps everyone have fun."
+ },
+ {
+  "id": "fri-010",
+  "topic": "fri",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "If you and a friend disagree, a good move is to…",
+  "correct": "Listen, then share your side calmly",
+  "wrong": [
+   "Stop being friends",
+   "Yell until you win",
+   "Talk about them behind their back"
+  ],
+  "teach": "Friends can disagree and still be friends."
+ },
+ {
+  "id": "rdy-001",
+  "topic": "rdy",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "What goes in a family emergency kit?",
+  "correct": "Water, food, a flashlight, and first aid",
+  "wrong": [
+   "Video games and candy only",
+   "Just a phone",
+   "Nothing"
+  ],
+  "teach": "Help your family build a kit and check it twice a year."
+ },
+ {
+  "id": "rdy-002",
+  "topic": "rdy",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "During a tornado warning, you should go…",
+  "correct": "To a basement or inside room with no windows",
+  "wrong": [
+   "Outside to watch",
+   "To the car",
+   "Upstairs by a window"
+  ],
+  "teach": "Get low, stay away from windows, and cover your head."
+ },
+ {
+  "id": "rdy-003",
+  "topic": "rdy",
+  "ages": [
+   "little",
+   "middle",
+   "teen"
+  ],
+  "prompt": "In an emergency, you should call…",
+  "correct": "911",
+  "wrong": [
+   "411",
+   "123",
+   "Your best friend"
+  ],
+  "teach": "Call 911 when someone is hurt or in danger."
+ },
+ {
+  "id": "rdy-004",
+  "topic": "rdy",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Why should you know a parent's phone number by heart?",
+  "correct": "So you can reach them if your phone is lost",
+  "wrong": [
+   "It's a password",
+   "It's homework",
+   "For fun only"
+  ],
+  "teach": "Practice it until you can say it without looking."
+ },
+ {
+  "id": "rdy-005",
+  "topic": "rdy",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "A family meeting place in an emergency is…",
+  "correct": "A spot everyone agrees to go if you get separated",
+  "wrong": [
+   "The mall",
+   "A secret hideout only you know",
+   "Your school bus"
+  ],
+  "teach": "Pick one near home and one farther away."
+ },
+ {
+  "id": "rdy-006",
+  "topic": "rdy",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "If there is a fire, you should…",
+  "correct": "Get low and get out",
+  "wrong": [
+   "Hide under the bed",
+   "Go back for your toys",
+   "Open a hot door"
+  ],
+  "teach": "Smoke rises, so stay low. Once out, stay out."
+ },
+ {
+  "id": "rdy-007",
+  "topic": "rdy",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "In a power outage, a flashlight is better than a candle because…",
+  "correct": "It's safer and won't start a fire",
+  "wrong": [
+   "It smells nicer",
+   "It is brighter in the day",
+   "Candles are illegal"
+  ],
+  "teach": "Keep flashlights and extra batteries in your kit."
+ },
+ {
+  "id": "rdy-008",
+  "topic": "rdy",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "If you get lost in a store, you should…",
+  "correct": "Stay put and ask a worker or police officer for help",
+  "wrong": [
+   "Wander around",
+   "Hide",
+   "Leave with a stranger"
+  ],
+  "teach": "Safe helpers wear uniforms or name tags."
+ },
+ {
+  "id": "rdy-009",
+  "topic": "rdy",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Why practice a fire drill at home?",
+  "correct": "So everyone knows what to do fast",
+  "wrong": [
+   "It's a fun game only",
+   "It's not useful",
+   "To wake up the neighbors"
+  ],
+  "teach": "Practice makes your brain ready even when you are scared."
+ },
+ {
+  "id": "dig-001",
+  "topic": "dig",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Before posting a photo, think about…",
+  "correct": "Who can see it and whether it shows where you are",
+  "wrong": [
+   "Only how many likes it will get",
+   "Nothing",
+   "Whether it is blurry"
+  ],
+  "teach": "Once it is online, it can be hard to take back."
+ },
+ {
+  "id": "dig-002",
+  "topic": "dig",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Military families should be careful posting…",
+  "correct": "Deployment details, locations, or dates",
+  "wrong": [
+   "Pet pictures",
+   "Sports scores",
+   "Birthday wishes"
+  ],
+  "teach": "Keeping mission details private helps keep service members safe."
+ },
+ {
+  "id": "dig-003",
+  "topic": "dig",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "\"OPSEC\" means…",
+  "correct": "Keeping mission details private to keep people safe",
+  "wrong": [
+   "A video game",
+   "An Army sandwich",
+   "A kind of truck"
+  ],
+  "teach": "OPSEC stands for operations security. Families help by not oversharing."
+ },
+ {
+  "id": "dig-004",
+  "topic": "dig",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "If someone online makes you uncomfortable, you should…",
+  "correct": "Stop chatting and tell a trusted adult",
+  "wrong": [
+   "Keep it secret",
+   "Send them a photo",
+   "Agree to meet them"
+  ],
+  "teach": "You never have to keep an online secret that feels wrong."
+ },
+ {
+  "id": "dig-005",
+  "topic": "dig",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "A strong password should be…",
+  "correct": "Long and hard to guess",
+  "wrong": [
+   "Your name",
+   "123456",
+   "Your birthday"
+  ],
+  "teach": "Try a phrase of random words. Never share it."
+ },
+ {
+  "id": "dig-006",
+  "topic": "dig",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Scrolling for hours when you are stressed can…",
+  "correct": "Make you feel worse",
+  "wrong": [
+   "Fix the problem",
+   "Help you sleep better",
+   "Help you focus"
+  ],
+  "teach": "Set the phone down and try a coping skill instead."
+ },
+ {
+  "id": "dig-007",
+  "topic": "dig",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Too much screen time right before bed can…",
+  "correct": "Make it harder to fall asleep",
+  "wrong": [
+   "Help you sleep",
+   "Make you taller",
+   "Charge your brain"
+  ],
+  "teach": "Try putting screens away 30 to 60 minutes before bed."
+ },
+ {
+  "id": "hlt-001",
+  "topic": "hlt",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "How much sleep do most kids ages 6 to 12 need each night?",
+  "correct": "9 to 12 hours",
+  "wrong": [
+   "4 to 5 hours",
+   "6 hours",
+   "15 to 18 hours"
+  ],
+  "teach": "Sleep helps you grow, learn, and handle feelings."
+ },
+ {
+  "id": "hlt-002",
+  "topic": "hlt",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "How much sleep do most teens need each night?",
+  "correct": "8 to 10 hours",
+  "wrong": [
+   "5 to 6 hours",
+   "4 hours",
+   "12 to 14 hours"
+  ],
+  "teach": "Most teens get less than they need. Protect your sleep."
+ },
+ {
+  "id": "hlt-003",
+  "topic": "hlt",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "Drinking water helps your…",
+  "correct": "Brain and body work well",
+  "wrong": [
+   "Toes get longer",
+   "Homework disappear",
+   "Hair turn blue"
+  ],
+  "teach": "Keep a water bottle with you, especially when you play."
+ },
+ {
+  "id": "hlt-004",
+  "topic": "hlt",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Which helps you grow strong?",
+  "correct": "Fruits and veggies",
+  "wrong": [
+   "Only cookies",
+   "Only soda",
+   "Skipping meals"
+  ],
+  "teach": "Try a fruit or veggie with every meal."
+ },
+ {
+  "id": "hlt-005",
+  "topic": "hlt",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Before bed, it helps to…",
+  "correct": "Brush your teeth and read a story",
+  "wrong": [
+   "Eat lots of candy",
+   "Watch scary shows",
+   "Jump on the bed"
+  ],
+  "teach": "The same bedtime steps help your body know it is time to rest."
+ },
+ {
+  "id": "hlt-006",
+  "topic": "hlt",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Eating breakfast helps you…",
+  "correct": "Focus and have energy at school",
+  "wrong": [
+   "Fall asleep in class",
+   "Grow a beard",
+   "Nothing"
+  ],
+  "teach": "Your brain needs fuel to start the day."
+ },
+ {
+  "id": "hlt-007",
+  "topic": "hlt",
+  "ages": [
+   "little"
+  ],
+  "prompt": "Who helps keep you safe?",
+  "correct": "Your family, teachers, and helpers",
+  "wrong": [
+   "Monsters",
+   "Strangers online",
+   "Nobody"
+  ],
+  "teach": "Lots of grown-ups are on your team."
+ },
+ {
+  "id": "mon-001",
+  "topic": "mon",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "Saving a little money every week…",
+  "correct": "Adds up over time",
+  "wrong": [
+   "Never makes a difference",
+   "Is only for adults",
+   "Is a waste"
+  ],
+  "teach": "Small amounts saved often become big amounts."
+ },
+ {
+  "id": "mon-002",
+  "topic": "mon",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "When interest grows on top of interest, it is called…",
+  "correct": "Compound interest",
+  "wrong": [
+   "Double money",
+   "Free money",
+   "A loan"
+  ],
+  "teach": "The earlier you start saving, the more compound interest helps."
+ },
+ {
+  "id": "mon-003",
+  "topic": "mon",
+  "ages": [
+   "little",
+   "middle"
+  ],
+  "prompt": "Which one is a \"need\"?",
+  "correct": "Food and a warm coat",
+  "wrong": [
+   "A new video game",
+   "A new toy",
+   "Candy"
+  ],
+  "teach": "Needs come first. Wants can wait."
+ },
+ {
+  "id": "mon-004",
+  "topic": "mon",
+  "ages": [
+   "middle",
+   "teen"
+  ],
+  "prompt": "A budget is…",
+  "correct": "A plan for how you will use your money",
+  "wrong": [
+   "A kind of bank",
+   "A shopping spree",
+   "A tax"
+  ],
+  "teach": "A budget helps your money do what you want it to do."
+ },
+ {
+  "id": "mon-005",
+  "topic": "mon",
+  "ages": [
+   "teen"
+  ],
+  "prompt": "Starting to save early matters because…",
+  "correct": "Your money has more time to grow",
+  "wrong": [
+   "Banks pay less later",
+   "It doesn't matter",
+   "You'll forget later"
+  ],
+  "teach": "Time is the secret ingredient in saving."
+ }
+]

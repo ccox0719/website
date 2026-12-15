@@ -100,7 +100,7 @@ function checkRateLimit(ip, limit, windowMs) {
   return (current?.count || 0) <= limit;
 }
 
-exports.handler = async (event) => {
+async function handleSignup(event, gameSignup) {
   const method = String(event?.httpMethod || 'GET').toUpperCase();
   if (method !== 'POST') {
     return json(405, { ok: false, error: 'Method not allowed. Use POST.' });
@@ -146,7 +146,16 @@ exports.handler = async (event) => {
   const affiliation = normalizeText(body.affiliation || body.program || body.branch || body.military_affiliation);
   const serviceArea = normalizeText(body.service_area || body.serviceArea || body.city);
   const virtualContent = body.virtual_content === true || ['true', 'yes', 'on', '1'].includes(normalizeLower(body.virtual_content));
-  const participantCount = Number.parseInt(String(body.num_participants ?? body.participant_count ?? ''), 10);
+  const ageCounts = gameSignup
+    ? ['age_0_5', 'age_6_11', 'age_12_17'].map((field) => {
+        const value = normalizeText(body[field]);
+        return /^[0-9]+$/.test(value) ? Number(value) : NaN;
+      })
+    : [];
+  const participantCount = gameSignup
+    ? ageCounts.reduce((total, count) => total + count, 0)
+    : Number.parseInt(String(body.num_participants ?? body.participant_count ?? ''), 10);
+  const requiresParticipantCount = gameSignup || virtualContent;
   const consent = String(body.consent || '').toLowerCase();
   if (!affiliation || !serviceArea) {
     return json(400, { ok: false, error: 'Affiliation / program and service area are required.' });
@@ -157,7 +166,7 @@ exports.handler = async (event) => {
   if (!['true', 'yes', 'on', '1'].includes(consent)) {
     return json(400, { ok: false, error: 'Consent is required.' });
   }
-  if (virtualContent && (!Number.isInteger(participantCount) || participantCount < 1 || participantCount > 25)) {
+  if (requiresParticipantCount && (!Number.isInteger(participantCount) || participantCount < 1 || participantCount > 25)) {
     return json(400, { ok: false, error: 'Number of children/youth must be between 1 and 25.' });
   }
 
@@ -171,7 +180,10 @@ exports.handler = async (event) => {
     service_area: serviceArea,
     affiliation,
     virtual_content: virtualContent,
-    num_participants: virtualContent ? participantCount : null,
+    num_participants: requiresParticipantCount ? participantCount : null,
+    ...(gameSignup ? {
+      child_youth_ages: `0-5:${ageCounts[0]},6-11:${ageCounts[1]},12-17:${ageCounts[2]}`,
+    } : {}),
     source: normalizeText(body.source) || normalizeText(process.env.PUBLIC_SUBSCRIBE_SOURCE) || DEFAULT_SOURCE,
     tags: normalizeTags(body.tags),
     event_signup: normalizeText(body.event_signup) || null,
@@ -239,4 +251,7 @@ exports.handler = async (event) => {
       error: 'Unable to complete subscription right now. Please try again.',
     });
   }
-};
+}
+
+exports.handler = (event) => handleSignup(event, false);
+exports.handleGameSignup = (event) => handleSignup(event, true);

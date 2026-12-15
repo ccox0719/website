@@ -1,0 +1,584 @@
+{
+ "young": [
+  [
+   "When you feel mad, what can you do first?",
+   "Take slow, deep breaths",
+   "Yell at a friend",
+   "Throw your toys",
+   "Hide forever",
+   "Deep breaths tell your body it's safe to calm down."
+  ],
+  [
+   "Who can you talk to when you feel sad?",
+   "A grown-up you trust",
+   "Nobody ever",
+   "Your shoes",
+   "A rock",
+   "Grown-ups you trust are there to help with big feelings."
+  ],
+  [
+   "Your parent is away for Guard duty. What can help you feel close?",
+   "Draw them a picture",
+   "Stay grumpy all day",
+   "Never talk about it",
+   "Break a toy",
+   "Pictures and letters are a great way to stay connected."
+  ],
+  [
+   "What does being brave mean?",
+   "Trying even when you feel scared",
+   "Never feeling scared",
+   "Being the biggest kid",
+   "Being loud",
+   "Brave people feel scared too. They try anyway!"
+  ],
+  [
+   "A new kid is sitting alone. What is kind to do?",
+   "Ask them to play",
+   "Laugh at them",
+   "Walk away fast",
+   "Ignore them",
+   "Inviting someone to play is a super kind thing to do."
+  ],
+  [
+   "Which one is a feeling?",
+   "Happy",
+   "Banana",
+   "Chair",
+   "Puddle",
+   "Happy, sad, mad, and scared are all feelings, and all feelings are okay."
+  ],
+  [
+   "What helps your body calm down?",
+   "Smell the flower, blow out the candle",
+   "Run in circles screaming",
+   "Eat ten cookies",
+   "Slam a door",
+   "Breathing in slowly (smell the flower) and out slowly (blow the candle) helps you calm down."
+  ],
+  [
+   "Saying \"thank you\" shows...",
+   "Gratitude",
+   "Grumpiness",
+   "Sleepiness",
+   "Silliness",
+   "Gratitude means noticing the good things and saying thanks."
+  ],
+  [
+   "If a puzzle is hard, you can...",
+   "Keep trying",
+   "Give up right away",
+   "Throw it away",
+   "Cry at it",
+   "Keep trying! That's called perseverance."
+  ],
+  [
+   "Moving to a new home can feel...",
+   "Exciting and a little scary",
+   "Only boring",
+   "Like nothing at all",
+   "Super yucky forever",
+   "It's normal to feel lots of feelings at once when things change."
+  ],
+  [
+   "Who helps keep Iowa safe?",
+   "The National Guard",
+   "The Tooth Fairy",
+   "Pirates",
+   "Dragons",
+   "The Iowa National Guard helps people in Iowa and across the country."
+  ],
+  [
+   "What is a good way to say goodbye before a trip?",
+   "A big hug",
+   "Slamming the door",
+   "Hiding under the bed",
+   "Being mean",
+   "Hugs help everyone feel loved, even when apart."
+  ],
+  [
+   "When you make a mistake, you can say...",
+   "\"I can try again!\"",
+   "\"I'm bad at everything.\"",
+   "\"It's all your fault!\"",
+   "\"I quit!\"",
+   "Mistakes help us learn. You can always try again!"
+  ],
+  [
+   "What can you hold to feel cozy?",
+   "A favorite stuffed animal",
+   "A cactus",
+   "An ice cube",
+   "A muddy shoe",
+   "A comfort item can help you feel safe and calm."
+  ],
+  [
+   "Sharing your snack is being...",
+   "Kind",
+   "Mean",
+   "Sneaky",
+   "Grumpy",
+   "Sharing is a kind way to show you care."
+  ],
+  [
+   "If you feel worried at night, you can...",
+   "Tell a grown-up",
+   "Keep it secret forever",
+   "Stay up all night",
+   "Scare your sibling",
+   "Telling a grown-up helps worries feel smaller."
+  ],
+  [
+   "Being a good teammate means...",
+   "Helping each other",
+   "Only you get to win",
+   "Never passing the ball",
+   "Being bossy",
+   "Teammates help each other. That's teamwork!"
+  ],
+  [
+   "Which helps you sleep well?",
+   "A calm bedtime routine",
+   "Playing games all night",
+   "Drinking soda",
+   "Jumping on the bed",
+   "Doing the same calm things each night helps your body get sleepy."
+  ],
+  [
+   "Your friend fell down. What do you do?",
+   "Help them up",
+   "Laugh",
+   "Keep running",
+   "Take their ball",
+   "Helping a friend shows kindness."
+  ],
+  [
+   "When you miss someone, it's okay to...",
+   "Feel sad and talk about it",
+   "Pretend you feel nothing",
+   "Be mean to others",
+   "Break things",
+   "Missing someone is normal. Talking about it helps."
+  ],
+  [
+   "Which words help you feel strong?",
+   "\"I can do hard things!\"",
+   "\"I can't do anything.\"",
+   "\"Nobody likes me.\"",
+   "\"Why try?\"",
+   "Kind words to yourself are called positive self-talk."
+  ]
+ ],
+ "mid": [
+  [
+   "Which of these is a healthy coping skill?",
+   "Counting slowly to ten",
+   "Bottling up your feelings",
+   "Blaming someone else",
+   "Slamming doors",
+   "Counting slowly gives your brain time to calm down before you react."
+  ],
+  [
+   "What does perseverance mean?",
+   "Not giving up when things are hard",
+   "Always winning",
+   "Doing things fast",
+   "Never needing help",
+   "Perseverance is sticking with it, even when it's tough."
+  ],
+  [
+   "Your parent has a drill weekend. A good way to stay connected is...",
+   "Make a list of things to tell them",
+   "Refuse to say goodbye",
+   "Ignore them when they get back",
+   "Hide their keys",
+   "Saving up stories to share keeps you connected while they're away."
+  ],
+  [
+   "The 5-4-3-2-1 grounding trick uses your...",
+   "Five senses",
+   "Five friends",
+   "Five fingers to count money",
+   "Five favorite foods",
+   "Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste."
+  ],
+  [
+   "Empathy means...",
+   "Understanding how someone else feels",
+   "Always agreeing",
+   "Feeling bad about yourself",
+   "Being the boss",
+   "Empathy is imagining how someone else feels."
+  ],
+  [
+   "Which is a healthy way to handle anger?",
+   "Take a break and cool down",
+   "Break something",
+   "Say hurtful words",
+   "Get even",
+   "Taking a break lets the anger wave pass before you decide what to do."
+  ],
+  [
+   "When a service member deploys, it means they...",
+   "Go away on a mission for a while",
+   "Get a new car",
+   "Move to a new school",
+   "Go on vacation",
+   "Deployment means serving away from home for a while."
+  ],
+  [
+   "A move to a new place can be easier if you...",
+   "Stay in touch with old friends",
+   "Never unpack",
+   "Refuse to meet anyone new",
+   "Stay in your room",
+   "Keeping old friends while making new ones helps a lot."
+  ],
+  [
+   "Gratitude means...",
+   "Noticing and appreciating good things",
+   "Wanting more stuff",
+   "Being jealous",
+   "Getting presents",
+   "Gratitude is noticing what's good, even on hard days."
+  ],
+  [
+   "A friend tells you something that means someone could get hurt. You should...",
+   "Tell a trusted adult",
+   "Keep it secret",
+   "Post it online",
+   "Forget about it",
+   "When someone might get hurt, telling a trusted adult is the right thing to do."
+  ],
+  [
+   "Positive self-talk sounds like...",
+   "\"I'll keep practicing and get better.\"",
+   "\"I'm the worst.\"",
+   "\"Why even try?\"",
+   "\"Everyone is better than me.\"",
+   "Talking to yourself like a good coach helps you keep going."
+  ],
+  [
+   "What helps your brain most before a big test?",
+   "A good night's sleep",
+   "Staying up late gaming",
+   "Skipping breakfast",
+   "Lots of soda",
+   "Sleep helps your brain remember what you learned."
+  ],
+  [
+   "The Iowa National Guard helps...",
+   "Both Iowa and the whole nation",
+   "Only other countries",
+   "Only during holidays",
+   "Only farmers",
+   "The Guard helps Iowa in emergencies and also serves the nation."
+  ],
+  [
+   "Feeling two feelings at once (like proud AND sad) is...",
+   "Normal and okay",
+   "Impossible",
+   "Wrong",
+   "Weird",
+   "It's normal to have mixed feelings, especially during changes."
+  ],
+  [
+   "Resilience is...",
+   "Bouncing back after hard times",
+   "Never having problems",
+   "Being the strongest",
+   "Never crying",
+   "Resilience means you can bounce back, like a rubber ball!"
+  ],
+  [
+   "If you feel stressed, a quick body break could be...",
+   "Stretching or a short walk",
+   "Holding your breath",
+   "Eating only candy",
+   "Yelling",
+   "Moving your body helps stress melt away."
+  ],
+  [
+   "A good teammate who loses a game...",
+   "Says \"good game\" and learns",
+   "Blames the ref",
+   "Quits the team",
+   "Pouts all day",
+   "Good sports learn from losses and stay kind."
+  ],
+  [
+   "Which is an \"I\" statement?",
+   "\"I feel upset when I'm left out.\"",
+   "\"You always ruin everything!\"",
+   "\"Whatever.\"",
+   "\"You're so annoying.\"",
+   "\"I\" statements share how you feel without blaming."
+  ],
+  [
+   "Writing in a journal can help you...",
+   "Sort out your feelings",
+   "Forget how to spell",
+   "Make problems bigger",
+   "Get in trouble",
+   "Writing feelings down helps your brain sort them out."
+  ],
+  [
+   "Flexibility means...",
+   "Adjusting when plans change",
+   "Only doing things your way",
+   "Doing nothing",
+   "Being bendy",
+   "Flexible thinkers can roll with changes."
+  ],
+  [
+   "When a service member comes home, it's normal to...",
+   "Need time to get used to new routines",
+   "Feel nothing",
+   "Act like they never left",
+   "Be mad forever",
+   "Families need a little time to adjust after a homecoming."
+  ],
+  [
+   "Which is something you CAN control?",
+   "How you respond",
+   "The weather",
+   "What others think",
+   "Traffic",
+   "You can't control everything, but you can control your choices."
+  ],
+  [
+   "Asking for help is a sign of...",
+   "Strength",
+   "Weakness",
+   "Laziness",
+   "Giving up",
+   "Strong people know when to ask for help."
+  ],
+  [
+   "Being kind online means...",
+   "Posting things that are respectful",
+   "Sharing mean memes",
+   "Joining in teasing",
+   "Leaving people out",
+   "Treat people online the same way you would in person."
+  ],
+  [
+   "Box breathing (in 4, hold 4, out 4, hold 4) helps...",
+   "Calm your body",
+   "Make you sleepy forever",
+   "Make you run faster",
+   "Make you hungry",
+   "Slow, steady breathing tells your body it's safe."
+  ]
+ ],
+ "teen": [
+  [
+   "Which best describes resilience?",
+   "Adapting well in the face of stress or adversity",
+   "Avoiding all stress",
+   "Never showing emotion",
+   "Being physically strong",
+   "Resilience is a skill you can build, not a trait you're born with."
+  ],
+  [
+   "Which is a healthy coping strategy for anxiety?",
+   "Grounding and slow breathing",
+   "Avoiding everything uncomfortable",
+   "Scrolling all night",
+   "Energy drinks",
+   "Grounding and breathing calm the nervous system. Avoidance tends to make anxiety grow."
+  ],
+  [
+   "The National Guard's dual mission means it serves...",
+   "Both the state and the nation",
+   "Only the federal government",
+   "Only local police",
+   "Only other states",
+   "Guard members serve their state in emergencies and can be called to federal service."
+  ],
+  [
+   "Reintegration after a deployment often involves...",
+   "Re-adjusting roles and routines as a family",
+   "Everything instantly going back to normal",
+   "Avoiding talk about changes",
+   "One person making all the decisions",
+   "Everyone changes during a deployment. Reintegration takes time and communication."
+  ],
+  [
+   "Which is an example of a growth mindset?",
+   "\"I haven't mastered this yet.\"",
+   "\"I'm just not smart.\"",
+   "\"Talent is all that matters.\"",
+   "\"Mistakes mean failure.\"",
+   "The word \"yet\" turns a dead end into a path."
+  ],
+  [
+   "Active listening includes...",
+   "Reflecting back what you heard",
+   "Planning your reply while they talk",
+   "Checking your phone",
+   "Interrupting with advice",
+   "Reflecting back shows the other person you really heard them."
+  ],
+  [
+   "A sign a friend might need support is...",
+   "Pulling away from things they used to enjoy",
+   "Getting a new haircut",
+   "Liking a new band",
+   "Joining a club",
+   "Withdrawing from favorite activities can be a sign someone is struggling. Check in."
+  ],
+  [
+   "If a friend says they might hurt themselves, you should...",
+   "Tell a trusted adult right away",
+   "Keep it secret to be loyal",
+   "Change the subject",
+   "Wait to see if it passes",
+   "Getting a trusted adult involved is the loyal and caring choice. You can also call or text 988."
+  ],
+  [
+   "Which is a SMART goal?",
+   "Study 20 minutes every weekday this month",
+   "Be better at school",
+   "Never get a bad grade",
+   "Try harder somehow",
+   "SMART goals are Specific, Measurable, Achievable, Relevant, and Time-bound."
+  ],
+  [
+   "Cognitive reframing means...",
+   "Looking at a situation from a more helpful angle",
+   "Ignoring problems",
+   "Blaming yourself",
+   "Repeating the same thought",
+   "Reframing doesn't deny the problem. It finds a more useful way to see it."
+  ],
+  [
+   "A healthy boundary online is...",
+   "Muting or blocking people who are hurtful",
+   "Replying to every comment",
+   "Sharing your location publicly",
+   "Giving friends your passwords",
+   "You control who gets access to you online."
+  ],
+  [
+   "Which helps sleep the most?",
+   "Putting screens away before bed",
+   "Gaming until midnight",
+   "Caffeine late at night",
+   "Sleeping until noon on weekends",
+   "Screen light and late caffeine both keep your brain awake."
+  ],
+  [
+   "Integrity means...",
+   "Doing the right thing even when no one is watching",
+   "Always getting your way",
+   "Following the crowd",
+   "Never making mistakes",
+   "Integrity is one of the seven Army Values."
+  ],
+  [
+   "A good way to handle conflict with a sibling is...",
+   "Use calm \"I\" statements and find a compromise",
+   "The silent treatment",
+   "Getting even",
+   "Getting others to take your side",
+   "Calm words and compromise solve conflicts. Payback keeps them going."
+  ],
+  [
+   "Practicing gratitude has been linked to...",
+   "Better mood and well-being",
+   "Lower grades",
+   "More stress",
+   "Nothing at all",
+   "Research links regular gratitude practice with better mood and sleep."
+  ],
+  [
+   "When a parent deploys, teens often take on extra responsibilities. A healthy approach is...",
+   "Help out, but still make time for yourself",
+   "Do everything alone without help",
+   "Refuse all chores",
+   "Hide how you feel",
+   "Stepping up matters, and so does taking care of yourself."
+  ],
+  [
+   "Which is a reliable source of support for military families?",
+   "Military OneSource or your Guard CYP team",
+   "A random comment section",
+   "An anonymous rumor",
+   "A chain message",
+   "Military OneSource and CYP offer real, trusted support."
+  ],
+  [
+   "The fight-flight-freeze response is your body's...",
+   "Automatic reaction to threat or stress",
+   "Way of being lazy",
+   "Choice to be dramatic",
+   "Sign of weakness",
+   "It's automatic. Knowing that helps you respond with calm skills."
+  ],
+  [
+   "Self-advocacy means...",
+   "Speaking up for what you need",
+   "Always putting yourself last",
+   "Demanding others do your work",
+   "Staying quiet to avoid trouble",
+   "Respectfully asking for what you need is a life skill."
+  ],
+  [
+   "Leadership is best shown by...",
+   "Setting an example and lifting others up",
+   "Being the loudest",
+   "Bossing people around",
+   "Taking all the credit",
+   "Great leaders make the people around them better."
+  ],
+  [
+   "Exercise helps mental health because it...",
+   "Releases chemicals that boost mood",
+   "Makes you forget everything",
+   "Only helps muscles",
+   "Makes you grumpy",
+   "Movement releases endorphins and lowers stress hormones."
+  ],
+  [
+   "Changing schools mid-year: which strategy helps most?",
+   "Join a club or team to meet people",
+   "Wait for others to find you",
+   "Only talk to old friends online",
+   "Skip lunch to avoid people",
+   "Shared activities are the fastest way to build new friendships."
+  ],
+  [
+   "Which is a sign of a healthy friendship?",
+   "You can be honest and still be respected",
+   "One person always decides",
+   "Jealousy over other friends",
+   "Keeping score of favors",
+   "Healthy friendships have honesty, respect, and room for other people."
+  ],
+  [
+   "Mindfulness is...",
+   "Paying attention to the present without judgment",
+   "Clearing your mind forever",
+   "Planning the future",
+   "Overthinking",
+   "Mindfulness means noticing what's happening right now, gently."
+  ],
+  [
+   "Delayed gratification means...",
+   "Waiting for a bigger reward later",
+   "Getting everything now",
+   "Never rewarding yourself",
+   "Forgetting your goals",
+   "Waiting now for a bigger payoff later is a key self-control skill."
+  ],
+  [
+   "Which is one of the seven Army Values?",
+   "Personal Courage",
+   "Popularity",
+   "Perfection",
+   "Speed",
+   "The Army Values: Loyalty, Duty, Respect, Selfless Service, Honor, Integrity, Personal Courage."
+  ]
+ ]
+}

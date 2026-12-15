@@ -1,0 +1,94 @@
+# CYP Arcade
+
+One signup page, one installable app, and every CYP game inside it. All games share one question bank, one Courage Coin wallet, and per-child profiles. Each child's monthly play is sent to cyp-admin for program reporting.
+
+- Signup page: `/arcade/` (`src/pages/arcade.njk`)
+- Arcade screen and games: `/arcade/game/` (behind the signup)
+- Question bank review page: `/arcade/game/questions.html` (behind the signup, not linked)
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `src/pages/arcade.njk` | Public signup page. Same form as the other games, plus a required checkbox to share each child's first name for program records. |
+| `netlify/functions/arcade.js` + `netlify/lib/arcade-access.js` | Signup, access cookie, installed-app sign-in, and serving the private pages. Like `game-access.js`, but the cookie also carries the family's cyp-admin contact id. |
+| `netlify/functions/arcade-play.js` | Receives play records from the arcade (`/arcade/play`), checks the family cookie, and forwards them to cyp-admin, signed like signups. |
+| `netlify/private/arcade/` | The private pages: `index.html` (arcade screen), one HTML file per game, `questions.html`, `manifest.webmanifest`. |
+| `src/arcade-app/` | Public static files, copied to `/arcade/game/`: `arcade-core.js`, `questions.js`, `sw.js`, the arcade icons, and each game's icons. |
+| `netlify.toml` | Routes for `/arcade/game/...` and `/arcade/play`. |
+
+Hold Steady and Mission READY in the arcade are copies. The live versions at `/hold-steady/` and `/mission-ready/` are unchanged.
+
+## How a game joins the arcade
+
+1. Put the game page in `netlify/private/arcade/<game>.html` and its icons in `src/arcade-app/<game>/`.
+2. In the page, load the shared files: `<script src="../arcade-core.js"></script><script src="../questions.js"></script>`.
+3. Use `window.CYPArcade` for questions, coins, and saving (see the comments at the top of `arcade-core.js`). Calling `CYPArcade.loadGame('<gameKey>')` or `CYPArcade.markPlayed('<gameKey>')` once when the game opens records the monthly play.
+4. Remove the game's own `<link rel="manifest">` and Install button, register `../sw.js` instead of its own worker, and add a "Back to the Arcade" link (`href="../"`) on its title screen.
+5. Add the page to `PAGES` in `arcade-access.js`, the page-name pattern in `pageFor()` and the trailing-slash check, a `[[redirects]]` rule in `netlify.toml`, the game key to `GAMES` in `arcade-play.js`, and a tile to `GAMES` in `netlify/private/arcade/index.html`.
+6. Bump `VERSION` in `src/arcade-app/sw.js`.
+
+Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `outerReach`.
+
+**Outer Reach** (`outer-reach.html`): open-world space RPG. Brave Questions appear as signal decoding at ports, lantern codes in the story, and some encounter choices. A play is recorded when a child starts flying, not when the title screen opens. Bonus Courage Coins: 25 per lantern (9 in all), 10 per outpost, 10 per 10 star systems found.
+
+## Questions
+
+`src/arcade-app/questions.js` holds every question: `{ id, topic, ages, prompt, correct, wrong, teach, src }`. Never reuse or renumber an id, because missed-question tracking keys on it. 53 questions tagged `src: "new"` still need a content review. The review page at `/arcade/game/questions.html` filters by age, topic, and "new only".
+
+## Program reporting
+
+Each game counts as 1 hour of virtual programming for a month when it has signups, and play is recorded per child.
+
+When a child opens a game, the arcade records it on the device. Then it posts new or changed rows to `/arcade/play`:
+
+```json
+{ "records": [{ "child_id": "pk3x9a2b1cq", "child_name": "Sam", "age_group": "little", "game": "worryStorm",
+                "month": "2026-12", "sessions": 3, "first_played": "2026-12-01T15:02:11.000Z", "last_played": "2026-12-14T21:40:03.000Z" }] }
+```
+
+- A row is marked sent only after the server answers `{ "ok": true }`. Rows made offline, or while cyp-admin is down, are sent on a later visit. Only the current and previous month are retried.
+- Renaming a child sends that child's rows again with the new name.
+- `child_id` is random and stays the same for a child on that device. The same child on two devices shows up as two child ids with the same name under one family.
+- Age groups: `little` (5–7), `middle` (8–11), `teen` (12+).
+
+## cyp-admin endpoint (to build)
+
+`arcade-play.js` forwards to `ADMIN_ARCADE_PLAY_URL` (default `https://cyp-admin.netlify.app/.netlify/functions/public-arcade-play`).
+
+**Request** (POST, JSON), signed exactly like `public-subscribe`:
+
+- `x-subscribe-source`: e.g. `www.iowacyp.com`
+- `x-subscribe-timestamp`: milliseconds since epoch
+- `x-subscribe-signature`: `sha256=` + hex HMAC-SHA256 of `` `${timestamp}.${rawBody}` `` with `PUBLIC_SUBSCRIBE_SHARED_SECRET`
+
+```json
+{
+  "family_id": "<contact_id returned by public-subscribe at signup, or anon-... if none was returned>",
+  "source": "www.iowacyp.com",
+  "submitted_at": "2026-12-15T13:05:00.000Z",
+  "records": [
+    { "child_id": "pk3x9a2b1cq", "child_name": "Sam", "age_group": "little", "game": "worryStorm",
+      "month": "2026-12", "sessions": 3, "first_played": "...", "last_played": "..." }
+  ]
+}
+```
+
+**What it should do**
+
+1. Verify the signature, and reject timestamps more than 5 minutes old.
+2. Upsert each record on `(family_id, child_id, game, month)`: keep the latest `child_name` and `age_group`, `sessions = max(old, new)`, `first_played = min`, `last_played = max`.
+3. Answer `{ "ok": true }`. Any other answer makes the browser try again later.
+
+**Suggested table**: `arcade_plays(family_id, child_id, child_name, age_group, game, month, sessions, first_played, last_played, updated_at)`, unique on `(family_id, child_id, game, month)`.
+
+**Monthly report**: for the selected month, each game with at least one row counts 1 hour. The per-child list shows child name, age group, family (via `family_id` → contact), and the games played.
+
+## Launch checklist
+
+- [ ] Build the cyp-admin endpoint above and set `ADMIN_ARCADE_PLAY_URL` if it differs from the default
+- [ ] Review the 53 `new` questions
+- [ ] Add the arcade to the site (homepage games section, Resources) and to `docs/game-program-reporting.md`
+- [ ] Decide what happens to `/hold-steady/` and `/mission-ready/`: keep them as they are, or point them to the arcade. Families who signed up for those games would sign up once more for the arcade.
+- [ ] Deploy, then test on a phone: sign up, add two kids, play each game, install, and open the installed app
+- [ ] Leadership review links (`leadership-review.json`) aren't wired into the arcade yet. Add them if leadership needs a preview link.

@@ -1,0 +1,19 @@
+{
+  "name": "CYP Arcade",
+  "short_name": "CYP Arcade",
+  "description": "Free learning games for military-connected kids, from the Iowa Army National Guard Child & Youth Program.",
+  "start_url": "/arcade/game/",
+  "scope": "/arcade/game/",
+  "id": "/arcade/game/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2f6b3a",
+  "theme_color": "#2f6b3a",
+  "categories": ["games", "education", "kids"],
+  "icons": [
+    { "src": "/arcade/game/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/arcade/game/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/arcade/game/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/arcade/game/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

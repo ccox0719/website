@@ -1,0 +1,43 @@
+{
+  "name": "Hold Steady",
+  "short_name": "Hold Steady",
+  "description": "A tower defense game about getting through hard stuff, from the Iowa Army National Guard Child & Youth Program.",
+  "start_url": "/arcade/hold-steady/",
+  "scope": "/arcade/hold-steady/",
+  "id": "/arcade/hold-steady/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05060d",
+  "theme_color": "#05060d",
+  "categories": [
+    "games",
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "/arcade/hold-steady/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/arcade/hold-steady/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/arcade/hold-steady/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/arcade/hold-steady/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
