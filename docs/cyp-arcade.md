@@ -28,7 +28,7 @@ CYP Arcade is the entry point from Home, Resources, and the site navigation. The
 5. Add the page to `PAGES` in `arcade-access.js`, the page-name pattern in `pageFor()` and the trailing-slash check, a `[[redirects]]` rule in `netlify.toml`, the game key to `GAMES` in `arcade-play.js`, and a tile to `GAMES` in `netlify/private/arcade/index.html`.
 6. Bump `VERSION` in `src/arcade-app/sw.js`.
 
-Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `outerReach`, `lightFingers`, `clearstone`.
+Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `outerReach`, `bridgeWorks`, `lightFingers`, `clearstone`.
 
 **Arcade names.** Inside the arcade the games use names chosen to appeal to kids and teens. File names, web addresses, game keys, and saved progress keep the original names, so nothing breaks and no progress is lost.
 
@@ -39,10 +39,23 @@ Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `out
 | Storm Breaker | Worry Storm | `worry-storm` | `worryStorm` |
 | Loot Legends | Brave Quest | `brave-quest` | `braveQuest` |
 | Outer Reach | (same) | `outer-reach` | `outerReach` |
+| Bridge Works | (same) | `bridge-works` | `bridgeWorks` |
 | Light Fingers | (same) | `light-fingers` | `lightFingers` |
 | Clearstone | (same) | `clearstone` | `clearstone` |
 
 **Outer Reach** (`outer-reach.html`): open-world space RPG. Brave Questions appear as signal decoding at ports, lantern codes in the story, and some encounter choices. A play is recorded when a child starts flying, not when the title screen opens. Bonus Courage Coins: 25 per lantern (9 in all), 10 per outpost, 10 per 10 star systems found.
+
+**Bridge Works** (`bridge-works.html`): STEM bridge-building game. **No question bank, by design:** the page doesn't load `questions.js`, and nothing is gated behind a question. Kids learn by designing, testing, reading the report, and rebuilding.
+
+- A play is recorded the first time a child opens a challenge or free build in a visit, not when the title screen opens.
+- The physics is a real simulation of pinned pieces under pull and push, including buckling. Materials and vehicles are `MATS` and `VEH`; challenges are `LEVELS`. Strengths, weights and prices are tuned for play, not taken from building codes.
+- `BASE` holds the price of a proven working design for each challenge. Budgets and Lean targets come from it, so re-prove a challenge before changing its span, vehicle, or materials.
+- Age groups (`EASE`): younger players get bigger budgets and stronger materials, and ages 5–7 start with the road laid.
+- Load test: once a design passes, heavier vehicles (`VEH`, up to a 500 t rocket) cross until something breaks. Then cargo is added to the last one that held, to find the limit. The score is the weight on the bridge at one time, so long vehicles on short spans don't inflate it.
+- Failures: the first break slows time and zooms in on that piece, then pulls back for the collapse (`cine()`). Tapping skips it, and devices set to reduce motion get no zoom or shake. Pieces that break after the vehicle has fallen are only for show and aren't counted in the report. Test vehicles are described as remote controlled, so no one is inside.
+- Records board (`CATS`): nine categories, plus the cheapest bridge and most weight held per challenge. It covers every child on the device, shows their age group, and is never sent anywhere. Each child's top three per category are saved under `games.bridgeWorks.rec`.
+- Courage Coins: 15 for passing a challenge, 5 each for the Lean and Safe medals, 10 per achievement. XP, ranks and notebook pages are separate from coins.
+- Engagement data is saved per child under `games.bridgeWorks`: challenges passed and medals (`done`), `tests`, `improved`, achievements. Only the monthly play record is sent to cyp-admin.
 
 **Light Fingers** (`light-fingers.html`): logic puzzle. Place each suspect and a stolen gem on a floor plan, one per row and column, to find the thief. Cases come from a code such as `M-4821`; changing the engine block (between `/*ENGINE*/` and `/*END*/`) changes existing codes. A play is recorded when the game opens. Courage Coins: 10, 15, 20 or 25 by level, once per case, plus one optional Brave Question after each paid case.
 
