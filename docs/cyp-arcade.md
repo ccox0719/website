@@ -85,6 +85,14 @@ On phones, Hold the Line, Storm Breaker, Loot Legends, Outer Reach and Bridge Wo
 - Basic attack strength is `BASIC` and `BASIC_CLS`. Skills use full power.
 - Gear art: `drawHero()` and `itemCanvas()` share the same drawings, so the hero wears what the bag shows. Looks run from 0 (rags) to 5 (Legendary).
 
+**Loot Legends: skills.** Also all in `brave-quest.html`.
+
+- Skill tree: `TREE`, five paths per hero, eight nodes each, all the same shape. The two middle nodes are a fork: learning one closes the other. Every node keeps its coping skill or strength. Starting over costs gold (free for ages 5-7).
+- Abilities: `TACTICS` holds ten tactical abilities (Slow Time, Decoy, Ice Wall and so on). A hero learns one at each level in `PICK_LVLS`, choosing from three. The first choice always includes Slow Time. Heroes carry three skills at a time (`hero.slots`) and swap outside of fights.
+- Leveling: `xpNeed()`, max level 30. Older heroes are converted once in `upgradeSave()`: same experience on the new curve, all points returned.
+- Buddy: caged on Floor 7 and below (`DOG_FLOOR`; Floor 6 for ages 5-7) until freed. That opens the Buddy path.
+- Controls: `BIND` lists the actions. Changes are saved on the device under `keys`.
+
 ## Questions
 
 `src/arcade-app/questions.js` holds every question: `{ id, topic, ages, prompt, correct, wrong, teach, src }`. Never reuse or renumber an id, because missed-question tracking keys on it. 53 questions tagged `src: "new"` still need a content review. The review page at `/arcade/game/questions.html` filters by age, topic, and "new only".
