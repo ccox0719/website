@@ -1,6 +1,6 @@
 # CYP Arcade
 
-One signup page, one installable app, and every CYP game inside it. All games share one question bank, one Courage Coin wallet, and per-child profiles. Each child's monthly play is sent to cyp-admin for program reporting.
+One signup page, one installable app, and every CYP game inside it. All games share one Courage Coin wallet and per-child profiles. Bridge Works, Light Fingers and Clearstone play without the shared question bank. Each child's monthly play is sent to cyp-admin for program reporting.
 
 - Signup page: `/arcade/` (`src/pages/arcade.njk`)
 - Arcade screen and games: `/arcade/game/` (behind the signup)
@@ -42,6 +42,8 @@ Game keys in use: `holdSteady`, `missionReady`, `worryStorm`, `braveQuest`, `out
 | Bridge Works | (same) | `bridge-works` | `bridgeWorks` |
 | Light Fingers | (same) | `light-fingers` | `lightFingers` |
 | Clearstone | (same) | `clearstone` | `clearstone` |
+
+On phones, Hold the Line, Storm Breaker, Loot Legends, Outer Reach and Bridge Works open with a landscape prompt and offer a portrait option. Pop Squad, Light Fingers and Clearstone open directly in portrait.
 
 **Outer Reach** (`outer-reach.html`): open-world space RPG. Brave Questions appear as signal decoding at ports, lantern codes in the story, and some encounter choices. A play is recorded when a child starts flying, not when the title screen opens. Bonus Courage Coins: 25 per lantern (9 in all), 10 per outpost, 10 per 10 star systems found.
 
